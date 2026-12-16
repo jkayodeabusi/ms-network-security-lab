@@ -1,0 +1,5 @@
+# Your real tenant values (tenant ID, UPNs, subscription ID). Never pushed.
+**/config.local.psd1
+# run-time snapshots and outputs (may contain tenant object IDs)
+**/state/
+*.parameters.local.json
