@@ -1,0 +1,21 @@
+T1·01 · two Microsoft Graph refusals met during the real deploy, dev tenant, 2026-12-16.
+Request IDs, client request IDs and timestamps removed. Both changed the lab design (facts F11).
+
+1) POST https://graph.microsoft.com/beta/identity/conditionalAccess/policies
+   policy: "T1-01 Strict CAE (claims)", state = enabledForReportingButNotEnforced,
+   with a sessionControls.continuousAccessEvaluation setting
+
+   {"error":{"code":"BadRequest","message":"The server could not process the request because it is malformed or incorrect.",
+    "innerError":{"message":"1085: Continuous Access Evaluation (CAE) controls cannot be set in report-only mode."}}}
+
+   → A policy with a CAE session control can't be report-only. The lab creates it with state = disabled (Off);
+     deploy.ps1 -Enforce turns it on.
+
+2) Same policy with state = disabled and continuousAccessEvaluation.mode = strictEnforcement
+
+   innerError message: "1138: ... strictEnforcement ... is currently not supported and has been rolled back"
+   (message shortened)
+
+   → The strictEnforcement mode was withdrawn. The lab uses mode = strictLocation, which Graph accepts together
+     with a block grant and an IP named location. The portal shows the same two choices only:
+     "Disable" and "Strictly enforce location policies (Preview)".

@@ -1,0 +1,26 @@
+T1·01 · verify.ps1 after deploy.ps1, dev tenant, 2026-12-16 (Conditional Access in report-only).
+PowerShell transcript header (machine and user names) removed. Nothing else edited.
+
+Step Check                                                  Result Detail
+---- -----                                                  ------ ------
+   1 Claims pilot group has members                         PASS   2 member(s)
+   1 Break-glass group has members                          PASS   2 account(s)
+   2 Passkeys enabled for claims pilot                      PASS   state = enabled
+   3 TAP enabled, one-time, short-lived                     PASS   usableOnce = True, max = 480 min
+   4 Voice not available to claims pilot                    PASS   state = disabled
+   4 Sms not available to claims pilot                      PASS   state = disabled
+   5 Custom banned password list                            MANUAL Portal only: Entra ID > Authentication methods > ...
+   6 SSPR uses strong methods only                          MANUAL Portal only: Entra ID > Password reset (facts F20)
+   7 Compliance assigned to claims pilot                    PASS   1 assignment(s)
+   7 Compliance: BitLocker, Secure Boot, code integrity     PASS   min OS 10.0.22631
+   8 T1-01 Block legacy authentication                      PASS   state = enabledForReportingButNotEnforced
+   9 T1-01 Require phishing-resistant MFA (claims + admins) PASS   state = enabledForReportingButNotEnforced
+  10 T1-01 Require compliant device (claims, Windows)       PASS   state = enabledForReportingButNotEnforced
+  11 T1-01 Risky sign-in: phishing-resistant MFA            PASS   state = enabledForReportingButNotEnforced
+  12 T1-01 High user risk: secure password change           PASS   state = enabledForReportingButNotEnforced
+  13 T1-01 Strict CAE (claims)                              PASS   state = disabled
+  13 Trusted office named location                          PASS   1 range(s)
+  14 Help-desk Face Check before resets                     MANUAL Portal only in this lab: Verified ID > Add-ons (f...
+
+
+All automated checks PASS. Complete the MANUAL steps from the guide.

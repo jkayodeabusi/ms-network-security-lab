@@ -3,6 +3,14 @@
 **Track 1, Microsoft · Cloud, AI and Data Security · Block A · Identity and access**
 Episode: *(YouTube link goes here)* · Code tag: `t1-01-v1`
 
+**Interactive solution report:** [open it in your browser](https://jkayodeabusi.github.io/ms-network-security-lab/track1-cloud-ai-data/01-phishing-resistant-sign-in/architecture/solution-report.html) (architecture diagram, build phases and the real test results)
+
+- [Architecture diagram (Mermaid) and trust boundaries](architecture/diagram.md)
+- [Solution report](architecture/solution-report.md)
+- [ADR-001](architecture/adr-001-auth-strength-vs-require-mfa.md)
+- [Threat notes](architecture/threat-notes.md)
+- [Evidence: real output](evidence/)
+
 > **COST / LICENCE**
 > - Run in a **dev or trial tenant**.
 > - **Entra ID P2** is needed for the risk policies (Steps 11–12); P1 covers the rest of CA.

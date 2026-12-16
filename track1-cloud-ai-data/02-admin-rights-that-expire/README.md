@@ -4,6 +4,14 @@
 solution.** Track 1 · Block A · Identity and access. The video: *Admin rights that expire: PIM in Microsoft Entra
 and Azure* on SecureTechWithJKA.
 
+**Interactive solution report:** [open it in your browser](https://jkayodeabusi.github.io/ms-network-security-lab/track1-cloud-ai-data/02-admin-rights-that-expire/architecture/solution-report.html) (architecture diagram, build phases and the dry-run results; not deployed yet)
+
+- [Architecture diagram (Mermaid) and trust boundaries](architecture/diagram.md)
+- [Solution report](architecture/solution-report.md)
+- [ADR-001](architecture/adr-001-eligible-vs-standing-admin.md)
+- [Threat notes](architecture/threat-notes.md)
+- [Evidence: real output](evidence/)
+
 > **COST / LICENCE**
 > - Run in a **dev or trial tenant** and a **test subscription**. PIM settings for Global Administrator apply to the
 >   whole tenant.
