@@ -1,4 +1,4 @@
-# T1·01 · Phishing-resistant sign-in · every value the scripts use lives here.
+# T1·01 · Phishing-Resistant Sign-In with Microsoft Entra Passkeys and Conditional Access · every value the scripts use lives here.
 # Edit this file, not the scripts. Run in a DEV / TRIAL tenant only.
 @{
     Prefix          = 'T1-01'

@@ -1,4 +1,4 @@
-# T1·01 · Phishing-resistant sign-in for a company that keeps getting phished
+# T1·01 · Phishing-Resistant Sign-In with Microsoft Entra Passkeys and Conditional Access
 
 **Solution report** · status: **deployed to a dev tenant 2026-12-16**, Conditional Access in report-only · `verify.ps1`: all automated checks PASS · every exhibit is real output in [`../evidence/`](../evidence/) or a guide screenshot · Steps 5, 6 and 14 are portal-only and were not run
 

@@ -9,6 +9,33 @@ Same end state as `scripts/deploy.ps1`, step for step. Each step names its match
 **Before you start:** the test users from `config.psd1` exist (run `deploy.ps1 -WhatIf` for the list, or create them
 by hand), and you are a Global Administrator of the dev tenant and Owner of the test subscription.
 
+> **Screenshots: pending.** This lab hasn't been deployed yet, and the screenshots are taken after the first deploy so
+> every page shows the lab's real objects (never an empty page). The list below is what will be captured; each image
+> is embedded under its step, redacted, once the lab runs. Until then, follow the click paths as written.
+
+### Screenshot list
+
+| Step | File | Shows | Status |
+|---|---|---|---|
+| 01 | `img/t1-02-step-01-break-glass-ga-assignments.png` | Global Administrator assignments: the two break-glass accounts, Active, permanent | pending |
+| 01b | `img/t1-02-step-01b-signin-diagnostic-setting.png` | Entra diagnostic setting: SignInLogs to law-t102-* | pending |
+| 01b | `img/t1-02-step-01b-breakglass-alert-rule.png` | Log Analytics alert rule: every break-glass sign-in, every 5 minutes | pending |
+| 02 | `img/t1-02-step-02-auth-context-c1.png` | Authentication contexts: c1 T1-02 PIM activation, published | pending |
+| 02 | `img/t1-02-step-02-ga-pim-settings.png` | PIM role settings for Global Administrator: 2 h, approval, context c1 | pending |
+| 02 | `img/t1-02-step-02-ga-eligible-assignments.png` | Global Administrator: t102.admin1 Eligible, no Active members besides break-glass | pending |
+| 03 | `img/t1-02-step-03-owner-pim-settings.png` | PIM for Azure resources, Owner on rg-t102-prod: 2 h, approval | pending |
+| 03 | `img/t1-02-step-03-owner-eligible-contractor.png` | Owner: t102.contractor Eligible, ends 2027-03-31 | pending |
+| 04 | `img/t1-02-step-04-app-operator-permissions.png` | Custom role T1-02 App Operator: restart, slot swap, read | pending |
+| 05 | `img/t1-02-step-05-dublin-au-helpdesk.png` | Administrative unit T1-02 Dublin: Helpdesk Administrator scoped to the AU | pending |
+| 05 | `img/t1-02-step-05-executives-restricted-au.png` | T1-02 Executives: Restricted management = Yes | pending |
+| 06 | `img/t1-02-step-06-cspm-identity-recommendations.png` | Defender for Cloud recommendations filtered to Identity and access | pending |
+| 07 | `img/t1-02-step-07-pim-access-review.png` | Access review for the privileged roles: quarterly, auto-apply | pending |
+| 08 | `img/t1-02-step-08-protected-actions-c2.png` | Protected actions: CA create/update/delete bound to c2 | pending |
+| 09 | `img/t1-02-step-09-rg-delete-lock.png` | Resource group Locks: lock-t102-production, Delete | pending |
+| 09 | `img/t1-02-step-09-delete-blocked.png` | Delete attempt on rg-t102-prod refused by the lock | pending |
+| 10 | `img/t1-02-step-10-bulk-convert-whatif.png` | convert-to-eligible.ps1 -WhatIf output (terminal) | pending |
+| 11 | `img/t1-02-step-11-ca-agent-suggestions.png` | CA optimization agent suggestions, new policies in report-only | pending |
+
 ## Step 1 · Break-glass accounts and the sign-in alert
 
 *Code: you create the accounts yourself (the lab never does); `bicep/main.bicep` (workspace + alert rule).*

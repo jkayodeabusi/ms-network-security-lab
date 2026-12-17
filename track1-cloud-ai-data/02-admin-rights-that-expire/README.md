@@ -1,8 +1,7 @@
-# T1·02 · Admin rights that expire on their own
+# T1·02 · Just-in-Time Admin Access with Microsoft Entra Privileged Identity Management
 
 **Microsoft Entra PIM, administrative units, custom roles, protected actions and a resource lock, built as one
-solution.** Track 1 · Block A · Identity and access. The video: *Admin rights that expire: PIM in Microsoft Entra
-and Azure* on SecureTechWithJKA.
+solution.** Track 1 · Block A · Identity and access. The video: *Just-in-Time Admin Access with Microsoft Entra Privileged Identity Management* on SecureTechWithJKA.
 
 **Interactive solution report:** [open it in your browser](https://jkayodeabusi.github.io/ms-network-security-lab/track1-cloud-ai-data/02-admin-rights-that-expire/architecture/solution-report.html) (architecture diagram, build phases and the dry-run results; not deployed yet)
 

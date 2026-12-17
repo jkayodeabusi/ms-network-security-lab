@@ -1,4 +1,4 @@
-# T1·01 · Click-through guide: phishing-resistant sign-in
+# T1·01 · Click-through guide: Phishing-Resistant Sign-In with Microsoft Entra Passkeys and Conditional Access
 
 These steps reach **the same end state as `scripts/deploy.ps1`**. Each step names its matching code. Run
 `scripts/verify.ps1` at the end, whichever path you took.

@@ -1,4 +1,4 @@
-# T1·01 · Phishing-resistant sign-in: architecture
+# T1·01 · Phishing-Resistant Sign-In with Microsoft Entra Passkeys and Conditional Access: architecture
 
 **Interactive version:** [open the solution report](https://jkayodeabusi.github.io/ms-network-security-lab/track1-cloud-ai-data/01-phishing-resistant-sign-in/architecture/solution-report.html). It uses the official Azure icons, and lets you pick a path or a phase, or play the story.
 

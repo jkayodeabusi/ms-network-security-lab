@@ -1,4 +1,4 @@
-// T1·01 · Phishing-resistant sign-in · Step 1 · the groups every policy targets
+// T1·01 · Phishing-Resistant Sign-In with Microsoft Entra Passkeys and Conditional Access · Step 1 · the groups every policy targets
 //
 // Microsoft Graph Bicep (v1.0). It deploys Entra groups, not Azure resources. The resource group you deploy into only
 // runs the deployment and stays empty.

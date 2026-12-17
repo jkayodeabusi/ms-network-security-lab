@@ -1,4 +1,4 @@
-# T1·02 · Admin rights that expire on their own
+# T1·02 · Just-in-Time Admin Access with Microsoft Entra Privileged Identity Management
 
 **Solution report** · status: **dry run only** (`deploy.ps1 -WhatIf` in a dev tenant, 2026-12-16) · **not deployed yet** · the dry-run exhibits are real output in [`../evidence/`](../evidence/); the rest are marked *not run* until the lab is deployed
 

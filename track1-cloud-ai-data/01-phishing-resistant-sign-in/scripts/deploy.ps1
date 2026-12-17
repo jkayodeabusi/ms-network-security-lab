@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    T1·01 · Phishing-resistant sign-in. Builds the same end state as guide/click-through.md, step for step.
+    T1·01 · Phishing-Resistant Sign-In with Microsoft Entra Passkeys and Conditional Access. Builds the same end state as guide/click-through.md, step for step.
 
 .DESCRIPTION
     Safe by default:

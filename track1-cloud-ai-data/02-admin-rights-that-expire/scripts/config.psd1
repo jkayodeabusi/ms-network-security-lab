@@ -1,4 +1,4 @@
-# T1·02 · Admin rights that expire on their own · every value the lab uses lives here.
+# T1·02 · Just-in-Time Admin Access with Microsoft Entra Privileged Identity Management · every value the lab uses lives here.
 # RUN IN A DEV OR TRIAL TENANT. PIM role settings for Global Administrator apply to the WHOLE tenant.
 @{
     Prefix         = 'T1-02'

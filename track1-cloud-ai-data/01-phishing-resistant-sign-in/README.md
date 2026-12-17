@@ -1,4 +1,4 @@
-# T1·01 · Phishing-resistant sign-in for a company that keeps getting phished
+# T1·01 · Phishing-Resistant Sign-In with Microsoft Entra Passkeys and Conditional Access
 
 **Track 1, Microsoft · Cloud, AI and Data Security · Block A · Identity and access**
 Episode: *(YouTube link goes here)* · Code tag: `t1-01-v1`

@@ -1,4 +1,4 @@
-# T1·02 · Admin rights that expire on their own: architecture
+# T1·02 · Just-in-Time Admin Access with Microsoft Entra Privileged Identity Management: architecture
 
 **Interactive version:** [open the solution report](https://jkayodeabusi.github.io/ms-network-security-lab/track1-cloud-ai-data/02-admin-rights-that-expire/architecture/solution-report.html). It uses the official Azure icons, and lets you pick a path or a phase, or play the story.
 

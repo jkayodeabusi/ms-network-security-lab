@@ -18,20 +18,53 @@ Every lab has a `verify.ps1` that reads the tenant back and prints PASS / FAIL /
 > Conditional Access, PIM and device compliance fail. Each `deploy.ps1` checks the tenant's licences first and stops
 > with the missing plan names (AAD_PREMIUM, AAD_PREMIUM_P2, INTUNE_A).
 
-> **Status:** T1·01 deployed to a dev tenant 2026-12-16 (report-only): `verify.ps1` all automated checks PASS. **T1·02 is
-> dry-run only, not deployed yet.** Each episode's open questions are listed as CHECK items and settled on the first
+> **Status:** 4 of 48 labs built. T1·01 deployed to a dev tenant 2026-12-16 (report-only): `verify.ps1` all automated
+> checks PASS. **T1·02 is dry-run only, not deployed yet.** T2·05 and T2·06 ran in a test GitHub org: all checks PASS. Each episode's open questions are listed as CHECK items and settled on the first
 > live run.
 
 ## Track 1 · Microsoft · Cloud, AI and Data Security
 
-| Code | Lab | Needs | Report | Status |
-|---|---|---|---|---|
-| T1·01 | [Phishing-resistant sign-in](track1-cloud-ai-data/01-phishing-resistant-sign-in/) | Entra ID P1/P2, Intune | [interactive](https://jkayodeabusi.github.io/ms-network-security-lab/track1-cloud-ai-data/01-phishing-resistant-sign-in/architecture/solution-report.html) | Deployed to a dev tenant 2026-12-16 (CA report-only; all automated checks PASS) |
-| T1·02 | [Admin rights that expire: PIM in Entra and Azure](track1-cloud-ai-data/02-admin-rights-that-expire/) | Entra ID P2 or ID Governance, Defender CSPM | [interactive](https://jkayodeabusi.github.io/ms-network-security-lab/track1-cloud-ai-data/02-admin-rights-that-expire/architecture/solution-report.html) | Dry run 2026-12-16; not deployed yet |
+28 episodes in five blocks; each block ends in an architecture checkpoint (ARCH), and the track ends in a capstone.
+Episodes marked *Coming soon* get their lab folder when the episode is built.
+
+| Code | Episode | Block | Needs | Report | Status |
+|---|---|---|---|---|---|
+| T1·01 | [Phishing-Resistant Sign-In with Microsoft Entra Passkeys and Conditional Access](track1-cloud-ai-data/01-phishing-resistant-sign-in/) | A · Identity and access | Entra ID P1/P2, Intune | [interactive](https://jkayodeabusi.github.io/ms-network-security-lab/track1-cloud-ai-data/01-phishing-resistant-sign-in/architecture/solution-report.html) | Deployed to a dev tenant 2026-12-16 (CA report-only; all automated checks PASS) |
+| T1·02 | [Just-in-Time Admin Access with Microsoft Entra Privileged Identity Management](track1-cloud-ai-data/02-admin-rights-that-expire/) | A · Identity and access | Entra ID P2 or ID Governance, Defender CSPM | [interactive](https://jkayodeabusi.github.io/ms-network-security-lab/track1-cloud-ai-data/02-admin-rights-that-expire/architecture/solution-report.html) | Dry run 2026-12-16; not deployed yet |
+| T1·03 | Securing Azure Workload Identities with Managed Identities and Federated Credentials | A · Identity and access | — | — | Coming soon |
+| T1·04 | Securing AI Agent Identities with Microsoft Entra Agent ID | A · Identity and access | — | — | Coming soon |
+| T1·05 | ARCH 1 · Designing a Zero Trust Identity Architecture with Microsoft Entra | A · Identity and access | — | — | Coming soon |
+| T1·06 | Building a Secure Azure Hub-and-Spoke Network with Virtual Network Manager and Azure Firewall | B · Network | — | — | Coming soon |
+| T1·07 | Connecting Factories to Azure with VPN, ExpressRoute and Entra Private Access | B · Network | — | — | Coming soon |
+| T1·08 | Protecting Public Web Apps on Azure with Front Door WAF and DDoS Protection | B · Network | — | — | Coming soon |
+| T1·09 | Removing Public Access to Azure PaaS with Private Endpoints and Network Security Perimeter | B · Network | — | — | Coming soon |
+| T1·10 | ARCH 2 · Designing Azure Hybrid and Multicloud Network Security with SSE | B · Network | — | — | Coming soon |
+| T1·11 | Governing Azure Subscriptions at Scale with Management Groups and Azure Policy | C · Platform, workloads and AI apps | — | — | Coming soon |
+| T1·12 | Securing Azure Storage, SQL and Key Vault with Entra Auth and Microsoft Defender | C · Platform, workloads and AI apps | — | — | Coming soon |
+| T1·13 | Securing Azure VMs with Bastion, Defender for Servers and Immutable Backups | C · Platform, workloads and AI apps | — | — | Coming soon |
+| T1·14 | Securing AKS, Container Apps and Azure Functions with Defender for Containers | C · Platform, workloads and AI apps | — | — | Coming soon |
+| T1·15 | Securing an Azure AI App with AI Gateway, Prompt Shields and Defender for AI | C · Platform, workloads and AI apps | — | — | Coming soon |
+| T1·16 | ARCH 3 · Designing Azure Workload Security Baselines with MCSB and Threat Modelling | C · Platform, workloads and AI apps | — | — | Coming soon |
+| T1·17 | Classifying Sensitive Data with Microsoft Purview Sensitivity Labels | D · Data security and Microsoft 365 | — | — | Coming soon |
+| T1·18 | Preventing Data Leaks with Microsoft Purview DLP Across Microsoft 365 and Endpoints | D · Data security and Microsoft 365 | — | — | Coming soon |
+| T1·19 | Detecting Data Theft by Departing Employees with Purview Insider Risk Management | D · Data security and Microsoft 365 | — | — | Coming soon |
+| T1·20 | Managing Data Retention and Deletion with Microsoft Purview Data Lifecycle Management | D · Data security and Microsoft 365 | — | — | Coming soon |
+| T1·21 | Preparing Microsoft 365 for Copilot by Fixing Oversharing with Purview DSPM for AI | D · Data security and Microsoft 365 | — | — | Coming soon |
+| T1·22 | Protecting Email and SaaS Apps with Defender for Office 365 and Defender for Cloud Apps | D · Data security and Microsoft 365 | — | — | Coming soon |
+| T1·23 | ARCH 4 · Designing a Data Protection Architecture with Microsoft Purview | D · Data security and Microsoft 365 | — | — | Coming soon |
+| T1·24 | Managing Multicloud Exposure Across Azure, AWS and GCP with Defender for Cloud | E · Detect and respond | — | — | Coming soon |
+| T1·25 | Building a Cost-Effective SIEM with Microsoft Sentinel | E · Detect and respond | — | — | Coming soon |
+| T1·26 | Automating Incident Response with Defender XDR, Sentinel Playbooks and Security Copilot | E · Detect and respond | — | — | Coming soon |
+| T1·27 | ARCH 5 · Designing a Modern SOC with Microsoft Sentinel and Defender XDR | E · Detect and respond | — | — | Coming soon |
+| T1·28 | CAPSTONE · Designing a Ransomware-Resilient Zero Trust Reference Architecture on Microsoft | E · Detect and respond | — | — | Coming soon |
 
 Every lab has an `architecture/` folder: a Mermaid diagram with trust boundaries, a solution report, an ADR, threat
 notes and the interactive report (official Azure icons; pick a path or a phase, or play the story). Real output
 behind the exhibits sits in each lab's `evidence/`.
+
+Every click-through guide has a real, redacted screenshot for each step, captured on the lab's first run so pages
+show the lab's own objects. A guide whose lab hasn't run yet says so at the top and lists the shots to come
+(T1·02 today; T2·05's and T2·06's are in).
 
 GitHub shows `.html` files as source code. The interactive reports are served by GitHub Pages from this repo (the
 root `.nojekyll` file makes Pages serve every file as it is). Use the **Report** links above, or open any
@@ -39,7 +72,36 @@ root `.nojekyll` file makes Pages serve every file as it is). Use the **Report**
 
 ## Track 2 · Microsoft · DevOps and DevSecOps Security
 
-Coming as the episodes are built.
+Track 2 labs are code-led: the repo's own YAML (workflows, actions, templates) plus PowerShell scripts that call the
+GitHub REST API through the GitHub CLI. They run **only in a test GitHub organization** (the scripts refuse an org
+whose name doesn't contain `test`), and every repo they create is tagged so teardown removes only its own.
+
+20 episodes in four blocks, same pattern as Track 1. Episodes marked *Coming soon* get their lab folder when the
+episode is built.
+
+| Code | Episode | Block | Needs | Report | Status |
+|---|---|---|---|---|---|
+| T2·01 | Setting Up a Secure GitHub Enterprise with Entra ID SSO and SCIM | A · Own the platform | — | — | Coming soon |
+| T2·02 | Protecting GitHub Branches with Rulesets, CODEOWNERS and Merge Queue | A · Own the platform | — | — | Coming soon |
+| T2·03 | Replacing Personal Access Tokens with GitHub Apps and Workload Identity Federation | A · Own the platform | — | — | Coming soon |
+| T2·04 | ARCH 1 · Designing a Secure DevOps Platform on GitHub Enterprise and Azure DevOps | A · Own the platform | — | — | Coming soon |
+| T2·05 | [Building Reusable GitHub Actions Workflows for 200 Repositories](track2-devops-devsecops/05-reusable-github-actions-workflows/) | B · Pipelines | GitHub Free org (public repos), GitHub CLI | [interactive](https://jkayodeabusi.github.io/ms-network-security-lab/track2-devops-devsecops/05-reusable-github-actions-workflows/architecture/solution-report.html) | Run in a test org 2026-12-16: verify all PASS, break-it reproduced and restored; guide screenshots in |
+| T2·06 | [Hardening GitHub Actions Runners and Workflows Against Supply Chain Attacks](track2-devops-devsecops/06-hardening-github-actions/) | B · Pipelines | GitHub org (Free plan runs every step, policies API included); Team/Enterprise Cloud + Azure only for optional private networking | [interactive](https://jkayodeabusi.github.io/ms-network-security-lab/track2-devops-devsecops/06-hardening-github-actions/architecture/solution-report.html) | Run in a test org 2026-12-16: verify all PASS, tag rewrite replayed with the policy off and on, then restored; org settings torn down (repos kept); guide screenshots in |
+| T2·07 | Deploying to Azure from GitHub Actions Without Secrets Using OIDC | B · Pipelines | — | — | Coming soon |
+| T2·08 | Zero-Downtime Azure App Deployments with Slots, Feature Flags and Release Gates | B · Pipelines | — | — | Coming soon |
+| T2·09 | Securing Packages and Build Provenance with Azure Artifacts and GitHub Attestations | B · Pipelines | — | — | Coming soon |
+| T2·10 | ARCH 2 · Designing Pipeline Trust Boundaries for GitHub Actions and Azure Pipelines | B · Pipelines | — | — | Coming soon |
+| T2·11 | Stopping Leaked Secrets with GitHub Secret Scanning and Push Protection | C · Guardrails in code | — | — | Coming soon |
+| T2·12 | Finding Code Vulnerabilities with GitHub CodeQL and Copilot Autofix | C · Guardrails in code | — | — | Coming soon |
+| T2·13 | Securing Open Source Dependencies with Dependabot and Dependency Review | C · Guardrails in code | — | — | Coming soon |
+| T2·14 | Rolling Out GitHub Advanced Security Across 1,400 Repositories | C · Guardrails in code | — | — | Coming soon |
+| T2·15 | Prioritising Code-to-Cloud Risk with Microsoft Defender for Cloud DevOps Security | C · Guardrails in code | — | — | Coming soon |
+| T2·16 | ARCH 3 · Designing a DevSecOps Scanning Strategy: Prevention-First or Gate-Based | C · Guardrails in code | — | — | Coming soon |
+| T2·17 | Securing the GitHub Copilot Coding Agent Against Prompt Injection | D · Agentic DevOps | — | — | Coming soon |
+| T2·18 | Building Safe AI Automation with GitHub Agentic Workflows and MCP | D · Agentic DevOps | — | — | Coming soon |
+| T2·19 | AI-Assisted Incident Response on Azure with Application Insights and SRE Agent | D · Agentic DevOps | — | — | Coming soon |
+| T2·20 | CAPSTONE · Designing a Code-to-Cloud Reference Architecture for Agentic DevOps on Microsoft | D · Agentic DevOps | — | — | Coming soon |
+
 
 ## Your tenant values stay on your machine
 

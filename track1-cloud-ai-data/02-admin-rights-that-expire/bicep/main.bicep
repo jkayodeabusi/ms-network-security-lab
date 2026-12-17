@@ -1,4 +1,4 @@
-// T1·02 · Admin rights that expire on their own
+// T1·02 · Just-in-Time Admin Access with Microsoft Entra Privileged Identity Management
 // One deployment, two planes:
 //   - Microsoft Graph (Graph Bicep): the PIM approvers group.                     -> Steps 2 and 3
 //   - Azure: a stand-in "payment API" on a FREE App Service plan, the break-glass  -> Step 1

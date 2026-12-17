@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    T1·02 · Admin rights that expire on their own. Builds the same end state as guide/click-through.md, step for step.
+    T1·02 · Just-in-Time Admin Access with Microsoft Entra Privileged Identity Management. Builds the same end state as guide/click-through.md, step for step.
 
 .DESCRIPTION
     Safe by default:
