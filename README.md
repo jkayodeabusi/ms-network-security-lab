@@ -19,7 +19,7 @@ Every lab has a `verify.ps1` that reads the tenant back and prints PASS / FAIL /
 > with the missing plan names (AAD_PREMIUM, AAD_PREMIUM_P2, INTUNE_A).
 
 > **Status:** 4 of 48 labs built. T1·01 deployed to a dev tenant 2026-12-16 (report-only): `verify.ps1` all automated
-> checks PASS. **T1·02 is dry-run only, not deployed yet.** T2·05 and T2·06 ran in a test GitHub org: all checks PASS. Each episode's open questions are listed as CHECK items and settled on the first
+> checks PASS, then torn down and read back (nothing left in the tenant or subscription). **T1·02 is dry-run only, not deployed yet.** T2·05 and T2·06 ran in a test GitHub org: all checks PASS. Each episode's open questions are listed as CHECK items and settled on the first
 > live run.
 
 ## Track 1 · Microsoft · Cloud, AI and Data Security
@@ -29,7 +29,7 @@ Episodes marked *Coming soon* get their lab folder when the episode is built.
 
 | Code | Episode | Block | Needs | Report | Status |
 |---|---|---|---|---|---|
-| T1·01 | [Phishing-Resistant Sign-In with Microsoft Entra Passkeys and Conditional Access](track1-cloud-ai-data/01-phishing-resistant-sign-in/) | A · Identity and access | Entra ID P1/P2, Intune | [interactive](https://jkayodeabusi.github.io/ms-network-security-lab/track1-cloud-ai-data/01-phishing-resistant-sign-in/architecture/solution-report.html) | Deployed to a dev tenant 2026-12-16 (CA report-only; all automated checks PASS) |
+| T1·01 | [Phishing-Resistant Sign-In with Microsoft Entra Passkeys and Conditional Access](track1-cloud-ai-data/01-phishing-resistant-sign-in/) | A · Identity and access | Entra ID P1/P2, Intune | [interactive](https://jkayodeabusi.github.io/ms-network-security-lab/track1-cloud-ai-data/01-phishing-resistant-sign-in/architecture/solution-report.html) | Deployed to a dev tenant 2026-12-16 (CA report-only; all automated checks PASS); torn down and read back the same day |
 | T1·02 | [Just-in-Time Admin Access with Microsoft Entra Privileged Identity Management](track1-cloud-ai-data/02-admin-rights-that-expire/) | A · Identity and access | Entra ID P2 or ID Governance, Defender CSPM | [interactive](https://jkayodeabusi.github.io/ms-network-security-lab/track1-cloud-ai-data/02-admin-rights-that-expire/architecture/solution-report.html) | Dry run 2026-12-16; not deployed yet |
 | T1·03 | Securing Azure Workload Identities with Managed Identities and Federated Credentials | A · Identity and access | — | — | Coming soon |
 | T1·04 | Securing AI Agent Identities with Microsoft Entra Agent ID | A · Identity and access | — | — | Coming soon |

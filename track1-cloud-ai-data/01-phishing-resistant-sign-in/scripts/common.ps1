@@ -36,7 +36,7 @@ function Assert-TenantPlans {
 }
 
 function Connect-LabGraph {
-    param([Parameter(Mandatory)] $Config, [switch] $ReadOnly)
+    param([Parameter(Mandatory)] $Config, [switch] $ReadOnly, [string[]] $ExtraScopes = @())
     # Least privilege: these are the only scopes the lab asks for.
     $scopes = if ($ReadOnly) {
         @('Policy.Read.All', 'Organization.Read.All', 'Group.Read.All', 'User.Read.All', 'DeviceManagementConfiguration.Read.All',
@@ -47,6 +47,7 @@ function Connect-LabGraph {
           'User.ReadWrite.All', 'Group.Read.All', 'UserAuthenticationMethod.ReadWrite.All', # users, TAP
           'DeviceManagementConfiguration.ReadWrite.All')                                   # Intune (F21)
     }
+    $scopes = @($scopes) + @($ExtraScopes)   # e.g. teardown adds Group.ReadWrite.All to delete the Bicep-made groups
     Connect-MgGraph -TenantId $Config.TenantId -Scopes $scopes -NoWelcome
     # Guard: stop if this session is signed in to the wrong tenant or as the wrong account.
     $ctx = Get-MgContext

@@ -12,7 +12,7 @@ param()
 
 . (Join-Path $PSScriptRoot 'common.ps1')
 $cfg = Import-LabConfig
-Connect-LabGraph -Config $cfg
+Connect-LabGraph -Config $cfg -ExtraScopes 'Group.ReadWrite.All'   # groups come from Graph Bicep; deleting them needs write
 $p = $cfg.Prefix
 
 # CA policies (Steps 8-13): every policy whose name starts with the prefix, on v1.0 and beta.
@@ -25,6 +25,11 @@ foreach ($api in 'v1.0', 'beta') {
 
 # Named location (Step 13), only after the CA policy that references it is gone
 foreach ($nl in @((Invoke-Graph -Method GET -Path 'v1.0/identity/conditionalAccess/namedLocations').value) | Where-Object { $_.displayName -like "$p *" }) {
+    # Graph refuses to delete a location marked Trusted (error 1177): unmark it first.
+    if ($nl.isTrusted) {
+        Invoke-Graph -Method PATCH -Path "v1.0/identity/conditionalAccess/namedLocations/$($nl.id)" -What "unmark trusted '$($nl.displayName)'" `
+            -Body @{ '@odata.type' = '#microsoft.graph.ipNamedLocation'; isTrusted = $false } | Out-Null
+    }
     Invoke-Graph -Method DELETE -Path "v1.0/identity/conditionalAccess/namedLocations/$($nl.id)" -What "named location '$($nl.displayName)'" | Out-Null
 }
 

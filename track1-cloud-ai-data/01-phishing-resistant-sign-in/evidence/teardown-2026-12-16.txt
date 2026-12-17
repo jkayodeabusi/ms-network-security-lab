@@ -1,0 +1,36 @@
+# T1·01 · teardown.ps1 and read-back · 2026-12-16 (local time)
+# Tenant and subscription IDs left out on purpose.
+
+Teardown passes
+  pass 1: CA policies deleted; stopped at the named location ("cannot be deleted because it is marked as a
+          Trusted location", Graph error 1177). Fixed: teardown now sets isTrusted=false before the delete.
+  pass 2: named location, compliance policy, method restore, pilot users done; stopped at the groups
+          (403 Authorization_RequestDenied: the lab signs in with Group.Read.All). Fixed: teardown adds
+          Group.ReadWrite.All for itself only (Connect-LabGraph -ExtraScopes).
+  pass 3: "Teardown done." No errors.
+
+Read back (Microsoft Graph, read-only scopes)
+  CA policies 'T1-01 *' (v1.0)               0
+  CA policies 'T1-01 *' (beta)               0
+  named locations 'T1-01 *'                  0
+  compliance policy                          0
+  pilot test users left                      0   (in the Entra recycle bin for 30 days)
+  lab groups left                            0   (in the Entra recycle bin for 30 days)
+  method Fido2 (before -> now)               enabled -> enabled    same as the pre-deploy snapshot
+  method TemporaryAccessPass                 enabled -> enabled    same
+  method Sms                                 disabled -> disabled  same
+  method Voice                               disabled -> disabled  same
+
+Read back (Azure CLI)
+  resource group rg-t101-graph-bicep         does not exist
+  resource groups in the subscription        0
+  resources in the subscription              0
+  soft-deleted Key Vaults                    0
+  Microsoft.Security provider                NotRegistered (Defender for Cloud plans never enabled)
+  usage, last 30 days                        0 rows, 0.00
+
+Not checked by script: the tenant's licence subscriptions (Microsoft 365 admin center > Billing > Your products).
+Manual steps (portal only, free unless noted)
+  Step 5  custom banned passwords            screenshot taken before it was set; Entra P1 feature, no charge
+  Step 6  SSPR scoped to the pilot group     the group is deleted, so SSPR targets no lab users; no charge
+  Step 14 Face Check (billed per check)      never enabled: verify shows MANUAL and no Step 14 screenshot exists

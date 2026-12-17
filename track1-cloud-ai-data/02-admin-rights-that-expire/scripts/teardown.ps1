@@ -20,7 +20,7 @@ param()
 
 . (Join-Path $PSScriptRoot 'common.ps1')
 $cfg = Import-LabConfig
-Connect-LabGraph -Config $cfg
+Connect-LabGraph -Config $cfg -ExtraScopes 'Group.ReadWrite.All'   # deleting the lab group needs write (T1·01 teardown hit 403 without it)
 az account set --subscription $cfg.SubscriptionId | Out-Null
 $R = $cfg.Roles
 $rgScope = "/subscriptions/$($cfg.SubscriptionId)/resourceGroups/$($cfg.ResourceGroup)"

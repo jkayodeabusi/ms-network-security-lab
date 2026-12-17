@@ -17,7 +17,8 @@ Episode: *(YouTube link goes here)* · Code tag: `t1-01-v1`
 > - **Intune** is needed for Step 7.
 > - **Face Check** (Step 14) needs Entra Suite or the Face Check add-on, which is billed per check.
 > - The Azure resource group is only used to run the Graph Bicep deployment and stays empty, so it costs nothing.
-> - Teardown: `scripts/teardown.ps1`.
+> - Teardown: `scripts/teardown.ps1`. Run 2026-12-16 after the screenshots and evidence were captured: nothing left in
+>   the tenant or the subscription ([evidence/teardown-2026-12-16.txt](evidence/teardown-2026-12-16.txt)).
 
 ## The problem
 

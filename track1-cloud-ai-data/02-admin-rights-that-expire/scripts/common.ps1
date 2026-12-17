@@ -39,7 +39,7 @@ function Assert-TenantPlans {
 }
 
 function Connect-LabGraph {
-    param([Parameter(Mandatory)] $Config, [switch] $ReadOnly)
+    param([Parameter(Mandatory)] $Config, [switch] $ReadOnly, [string[]] $ExtraScopes = @())
     # Least privilege: the only scopes this lab asks for.
     $scopes = if ($ReadOnly) {
         @('RoleManagement.Read.Directory', 'RoleManagementPolicy.Read.Directory', 'AdministrativeUnit.Read.All',
@@ -53,6 +53,7 @@ function Connect-LabGraph {
           'Policy.ReadWrite.ConditionalAccess', 'Policy.Read.All', 'Organization.Read.All', 'Application.Read.All',   # CA + auth contexts
           'User.ReadWrite.All', 'Group.Read.All', 'UserAuthenticationMethod.Read.All')
     }
+    $scopes = @($scopes) + @($ExtraScopes)   # e.g. teardown adds Group.ReadWrite.All to delete the lab group
     Connect-MgGraph -TenantId $Config.TenantId -Scopes $scopes -NoWelcome
     # Guard: stop if this session is signed in to the wrong tenant or as the wrong account.
     $ctx = Get-MgContext
