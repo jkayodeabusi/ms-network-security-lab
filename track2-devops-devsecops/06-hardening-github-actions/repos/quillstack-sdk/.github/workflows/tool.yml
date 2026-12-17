@@ -1,0 +1,16 @@
+# T2·06 · Step 3 / Step 10 · a caller that names the demo action by TAG.
+# quillstack-sdk is onboarded to the lockfile (deploy.ps1 runs `gh actions-lock`); quillstack-legacy is not.
+name: tool
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  tool:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: __ORG__/setup-tool@v1
+      - run: echo "T206-TOOL-DONE"

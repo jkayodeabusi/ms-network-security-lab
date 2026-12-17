@@ -1,0 +1,33 @@
+# T2·05 · Step 1 · A DRIFTED COPY, kept on purpose so the drift report has something to find.
+# This is what 37 of Brightwell's repos look like: a pasted pipeline, not a call. It is manual-only
+# (workflow_dispatch), so it never runs on its own: macos-14 is retired and ubuntu-22.04 retires 2027-04-17.
+name: ci (copied)
+
+on:
+  workflow_dispatch:
+
+permissions: write-all
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - run: npm test
+
+  build-linux:
+    needs: test
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "build"
+
+  build-mac:
+    needs: test
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "build"

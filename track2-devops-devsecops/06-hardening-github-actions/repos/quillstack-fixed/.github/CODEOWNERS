@@ -1,0 +1,2 @@
+# T2·06 · changing the lockfile needs the platform team's review. Create the team in your test org, or change the name.
+/.github/workflows/actions.lock  @__ORG__/platform-team

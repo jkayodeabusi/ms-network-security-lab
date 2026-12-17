@@ -1,0 +1,17 @@
+# T2·06 · Step 7 · VULNERABLE: the issue title is pasted into the shell script before bash runs.
+name: issue-triage
+on:
+  issues:
+    types: [opened]
+permissions:
+  issues: write
+jobs:
+  triage:
+    # LAB SAFETY RAIL, not part of the lesson: only you (deploy.ps1 sets LAB_TRIGGER_USER) can trigger this job.
+    # Not author_association: on 2026-12-16 a private org member's issue skipped a MEMBER/OWNER gate (facts P33).
+    if: github.event.sender.login == vars.LAB_TRIGGER_USER
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Log the new issue
+        run: |
+          echo "New issue: ${{ github.event.issue.title }}"

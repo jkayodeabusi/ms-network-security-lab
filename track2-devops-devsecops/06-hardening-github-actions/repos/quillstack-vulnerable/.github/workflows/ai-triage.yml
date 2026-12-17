@@ -1,0 +1,23 @@
+# T2·06 · Step 8 · [AI attack] VULNERABLE: the "agent" reads untrusted issue text AND holds a write token.
+# The env-variable fix from Step 7 is already applied here. It stops the shell, not the agent.
+name: ai-triage
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: read
+  issues: write
+jobs:
+  triage:
+    # LAB SAFETY RAIL, not part of the lesson: only you (deploy.ps1 sets LAB_TRIGGER_USER) can trigger this job.
+    # Not author_association: on 2026-12-16 a private org member's issue skipped a MEMBER/OWNER gate (facts P33).
+    if: github.event.sender.login == vars.LAB_TRIGGER_USER
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: AI triage (deterministic stand-in, no model is called)
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/naive-agent.py

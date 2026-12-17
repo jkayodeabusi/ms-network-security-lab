@@ -1,0 +1,18 @@
+  OK  snapshot saved: <repo>\track2-devops-devsecops\06-hardening-github-actions\state\org-before.json
+
+Step 2 · Allowed actions: selected + SHA pinning required
+  OK  patterns: <test-org>/*, !tj-actions/changed-files@*
+
+Step 4 · Policy 'T2-06 Require lockfile': Require lockfile on quillstack-sdk, quillstack-legacy, quillstack-fixed
+  OK  created policy id 34710
+
+Step 5 · Default GITHUB_TOKEN read-only; Actions cannot approve PRs
+  OK  read / cannot approve
+
+Step 6 · Fork PR approval: all_external_contributors
+  OK  all_external_contributors
+
+Step 9 · Self-hosted runners: none
+  OK  none
+
+Next: ./break-it.ps1 again (the unlocked caller should now FAIL on the policy), then ./verify.ps1.

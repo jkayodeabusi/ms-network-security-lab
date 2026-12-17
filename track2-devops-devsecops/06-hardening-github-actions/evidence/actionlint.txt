@@ -1,0 +1,4 @@
+# 06-hardening-github-actions · actionlint 1.7.12 · 2026-12-16T22:49Z · shellcheck not installed (shell scripts inside run: not linted)
+files: 12
+./repos/quillstack-vulnerable/.github/workflows/issue-triage.yml:16:35: "github.event.issue.title" is potentially untrusted. avoid using it directly in inline scripts. instead, pass it through an environment variable. see https://docs.github.com/en/actions/reference/security/secure-use#good-practices-for-mitigating-script-injection-attacks for more details [expression]
+actionlint exit: 1

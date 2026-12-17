@@ -1,0 +1,23 @@
+# T2·05 · Step 6 · Composite action: shared STEPS (not jobs). Runs inside the caller's job, on the caller's runner.
+name: setup-and-test
+description: Set up Node, install dependencies and run the service's tests.
+
+inputs:
+  node-version:
+    description: Node.js version to set up
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v7
+      with:
+        node-version: ${{ inputs.node-version }}
+
+    - name: Install
+      shell: bash
+      run: npm install --no-audit --no-fund
+
+    - name: Test
+      shell: bash
+      run: npm test

@@ -1,0 +1,16 @@
+# T2·06 · Step 5 · VULNERABLE: one job, a token that can write everything, the release secret in reach of every step.
+name: build
+on:
+  workflow_dispatch:
+permissions: write-all
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash build.sh
+      - name: Release
+        env:
+          RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN }}   # the lab never sets this secret
+        run: |
+          echo "release step: token in reach = ${RELEASE_TOKEN:+yes}${RELEASE_TOKEN:-no (lab sets none)}"

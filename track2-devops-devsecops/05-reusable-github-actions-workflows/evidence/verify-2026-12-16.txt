@@ -1,0 +1,25 @@
+﻿
+Step Check                                                 Result Detail                                                                                                                          
+---- -----                                                 ------ ------                                                                                                                          
+2    build-service.yml has on: workflow_call               PASS                                                                                                                                   
+2    release tag v1 exists                                 PASS   0df39f0                                                                                                                         
+8    <test-org>/orders-api calls build-service@v1    PASS                                                                                                                                   
+8    <test-org>/orders-api latest CI run succeeded   PASS   success · https://github.com/<test-org>/orders-api/actions/runs/49917220113                                               
+8    <test-org>/payments-api calls build-service@v1  PASS                                                                                                                                   
+8    <test-org>/payments-api latest CI run succeeded PASS   success · https://github.com/<test-org>/payments-api/actions/runs/49917248703                                             
+4    payments matrix expanded to 3 test jobs               PASS   build / test (22); build / test (26); build / test (24)                                                                         
+6    composite setup-and-test succeeded in every leg       PASS   3/3                                                                                                                             
+5    build artifact uploaded                               PASS   orders-api-de4afef                                                                                                              
+5    build cache saved                                     PASS   1 entr(ies)                                                                                                                     
+5    reusable workflow output reached the caller           PASS   orders-api-de4afef                                                                                                              
+7    built on the pinned label (ubuntu-24.04)              PASS   T205-IMAGE label=ubuntu-24.04 imageos=ubuntu24 version=20261129.29.1                                                            
+7    Set up job log names the runner image (facts A20)     INFO   yes: Image: ubuntu-24.04                                                                                                        
+3    YAML merge key (<<) on a real runner                  INFO   run concluded failure: merge keys not accepted (https://github.com/<test-org>/platform-workflows/actions/runs/49917153971)
+3    anchors (&/*) used in build-service.yml               PASS                                                                                                                                   
+9    org template + properties in .github repo             PASS                                                                                                                                   
+1    drifted copy present for the report (retired label)   PASS   macos-14                                                                                                                        
+10   re-run failed jobs                                    INFO   gh run rerun <run-id> --failed -R <repo>  (or POST /actions/runs/{id}/rerun-failed-jobs)                                        
+11   Azure Pipelines template + caller present             PASS   not deployed; parsed by the repo lint                                                                                           
+
+
+

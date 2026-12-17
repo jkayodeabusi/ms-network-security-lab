@@ -1,0 +1,32 @@
+
+Step 1 · Pin audit for <test-org> (read-only)
+
+Repo                  File              Uses                                                                       Pin Locked WriteAll Triggers           
+----                  ----              ----                                                                       --- ------ -------- --------           
+legacy-cart           ci.yml            actions/checkout@v4                                                        TAG  False     True                    
+legacy-cart           ci.yml            actions/setup-node@v4                                                      TAG  False     True                    
+legacy-cart           ci.yml            actions/checkout@v4                                                        TAG  False     True                    
+legacy-cart           ci.yml            actions/checkout@v4                                                        TAG  False     True                    
+orders-api            ci.yml            <test-org>/platform-workflows/.github/workflows/build-service.yml@v1 TAG  False    False                    
+payments-api          ci.yml            <test-org>/platform-workflows/.github/workflows/build-service.yml@v1 TAG  False    False                    
+platform-workflows    build-service.yml actions/checkout@v7                                                        TAG  False    False                    
+platform-workflows    build-service.yml actions/checkout@v7                                                        TAG  False    False                    
+platform-workflows    build-service.yml <test-org>/platform-workflows/.github/actions/setup-and-test@v1      TAG  False    False                    
+platform-workflows    build-service.yml actions/upload-artifact@v7                                                 TAG  False    False                    
+platform-workflows    build-service.yml actions/cache@v6                                                           TAG  False    False                    
+quillstack-fixed      ai-triage.yml     actions/checkout@v7.0.1                                                    TAG   True    False issues             
+quillstack-fixed      build.yml         actions/checkout@v7.0.1                                                    TAG   True    False                    
+quillstack-fixed      lock-verify.yml   actions/checkout@v7.0.1                                                    TAG   True    False                    
+quillstack-fixed      pr-ci.yml         actions/checkout@v7.0.1                                                    TAG   True    False                    
+quillstack-legacy     tool.yml          actions/checkout@v7                                                        TAG  False    False                    
+quillstack-legacy     tool.yml          <test-org>/setup-tool@v1                                             TAG  False    False                    
+quillstack-sdk        tool.yml          <test-org>/setup-tool@v1                                             TAG   True    False                    
+quillstack-sdk        tool.yml          actions/checkout@v7.0.1                                                    TAG   True    False                    
+quillstack-sdk        lock-verify.yml   actions/checkout@v7.0.1                                                    TAG   True    False                    
+quillstack-vulnerable pr-target.yml     actions/checkout@v7                                                        TAG  False    False pull_request_target
+quillstack-vulnerable ai-triage.yml     actions/checkout@v7                                                        TAG  False    False issues             
+quillstack-vulnerable build.yml         actions/checkout@v7                                                        TAG  False     True                    
+
+
+
+uses: lines 23 · movable refs (tag/branch) not covered by a lockfile: 16 · saved <repo>\track2-devops-devsecops\06-hardening-github-actions\state\audit-pins.csv

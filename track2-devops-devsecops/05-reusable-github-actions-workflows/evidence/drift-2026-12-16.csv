@@ -1,0 +1,6 @@
+﻿"Repo","File","Kind","RunsOn","Flags","RefKinds","WriteAll"
+"platform-workflows","anchors-merge-key-test.yml","TEST","ubuntu-24.04","","","False"
+"platform-workflows","build-service.yml","REUSABLE","${{ inputs.runner-label }}","","tag","False"
+"orders-api","ci.yml","CALLER","ubuntu-24.04","","tag","False"
+"payments-api","ci.yml","CALLER","","","tag","False"
+"legacy-cart","ci.yml","COPY","macos-14, ubuntu-22.04, ubuntu-latest","FLOATING:ubuntu-latest, DEPRECATED:ubuntu-22.04, RETIRED:macos-14","tag","True"

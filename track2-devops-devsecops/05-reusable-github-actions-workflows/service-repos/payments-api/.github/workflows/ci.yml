@@ -1,0 +1,19 @@
+# T2·05 · Step 8 · Second caller: same pipeline, different contract values (three Node versions).
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: __ORG__/platform-workflows/.github/workflows/build-service.yml@v1
+    with:
+      service-name: payments-api
+      node-versions: '["22","24","26"]'
+    secrets: inherit

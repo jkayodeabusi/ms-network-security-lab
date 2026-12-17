@@ -1,0 +1,34 @@
+# 06-hardening-github-actions offline checks · 2026-12-16T22:49Z · Node v24.16.0
+## YAML / JSON parse (PyYAML 6.0.4)
+OK   evidence/break-it-2026-12-16.json
+OK   repos/quillstack-fixed/.github/workflows/ai-triage.yml
+OK   repos/quillstack-fixed/.github/workflows/build.yml
+OK   repos/quillstack-fixed/.github/workflows/issue-triage.yml
+OK   repos/quillstack-fixed/.github/workflows/lock-verify.yml
+OK   repos/quillstack-fixed/.github/workflows/pr-ci.yml
+OK   repos/quillstack-legacy/.github/workflows/tool.yml
+OK   repos/quillstack-sdk/.github/workflows/lock-verify.yml
+OK   repos/quillstack-sdk/.github/workflows/tool.yml
+OK   repos/quillstack-vulnerable/.github/workflows/ai-triage.yml
+OK   repos/quillstack-vulnerable/.github/workflows/build.yml
+OK   repos/quillstack-vulnerable/.github/workflows/issue-triage.yml
+OK   repos/quillstack-vulnerable/.github/workflows/pr-target.yml
+OK   repos/setup-tool/action.yml
+yaml/json failures: 0
+## PowerShell parse (Windows PowerShell 5.1.26100.10248 parser)
+OK   GitHubLab.ps1
+OK   apply-org-policy.ps1
+OK   attack-sim.ps1
+OK   audit-pins.ps1
+OK   break-it.ps1
+OK   deploy.ps1
+OK   teardown.ps1
+OK   verify.ps1
+OK   config.local.psd1 (Import-PowerShellDataFile)
+OK   config.psd1 (Import-PowerShellDataFile)
+ps1 failures: 0
+## actionlint
+./repos/quillstack-vulnerable/.github/workflows/issue-triage.yml:16:35: "github.event.issue.title" is potentially untrusted. avoid using it directly in inline scripts. instead, pass it through an environment variable. see https://docs.github.com/en/actions/reference/security/secure-use#good-practices-for-mitigating-script-injection-attacks for more details [expression]
+actionlint exit: 1
+## bicep build
+OK   bicep/main.bicep

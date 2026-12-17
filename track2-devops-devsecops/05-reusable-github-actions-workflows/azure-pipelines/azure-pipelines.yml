@@ -1,0 +1,28 @@
+# T2·05 · Step 11 · Azure Pipelines caller ≈ service-repos/orders-api/.github/workflows/ci.yml
+# The service pipeline EXTENDS the platform template. Add a "Required template" check on the protected
+# resources (environment, service connection) so only pipelines that extend this template can use them.
+trigger:
+  branches:
+    include: [main]
+pr:
+  branches:
+    include: ['*']
+schedules:
+  - cron: "17 3 * * *"
+    displayName: Nightly drift check
+    branches:
+      include: [main]
+    always: true
+
+resources:
+  repositories:
+    - repository: platform
+      type: git
+      name: platform/platform-pipelines
+      ref: refs/tags/v1               # ≈ @v1: pin a tag, never the main branch
+
+extends:
+  template: templates/build-service.yml@platform
+  parameters:
+    serviceName: orders-api
+    nodeVersions: ['22', '24']

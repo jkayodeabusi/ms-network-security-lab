@@ -1,0 +1,11 @@
+# 05-reusable-github-actions-workflows · actionlint 1.7.12 · 2026-12-16T21:52Z · shellcheck not installed (shell scripts inside run: not linted)
+files: 5
+./platform-workflows/.github/workflows/anchors-merge-key-test.yml:18:7: GitHub Actions does not support YAML merge key "<<" [syntax-check]
+   |
+18 |       <<: &base
+   |       ^~~
+./platform-workflows/.github/workflows/anchors-merge-key-test.yml:18:11: anchor "base" is defined but not used [syntax-check]
+   |
+18 |       <<: &base
+   |           ^~~~~
+exit: 1

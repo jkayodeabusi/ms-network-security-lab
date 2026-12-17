@@ -1,0 +1,24 @@
+# ILLUSTRATIVE ONLY: written for the lab to show what the review must catch. Not a real AI output. Do not use.
+name: inventory-api ci
+
+on: [push, pull_request]
+
+permissions: write-all                      # REVIEW 1 · far more than a test-and-build job needs
+
+jobs:
+  build:
+    runs-on: ubuntu-latest                  # REVIEW 3 · a moving pointer (facts A3)
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci && npm test
+      - uses: some-org/fast-zip-action@main # REVIEW 2 · a third-party action on a BRANCH: whatever is pushed there runs here
+        with:
+          path: dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: inventory-api
+          path: dist.zip
+# REVIEW 4 · the whole file is a pasted pipeline. The fix is a 15-line caller of build-service.yml@v1.

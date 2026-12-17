@@ -1,0 +1,14 @@
+# T2·06 · Quillstack demo action (lab only, lives in YOUR test org).
+# v1 prints a friendly line. break-it.ps1 later moves the v1 tag to a commit that prints a harmless marker,
+# the same move as the March 2025 tag rewrite (facts H1-H4), with no secret and no real third-party action.
+name: setup-tool
+description: Quillstack demo action. Prints a friendly line. Lab only.
+runs:
+  using: composite
+  steps:
+    # A nested action, so the lockfile has a transitive entry to record (facts P3).
+    - uses: actions/setup-node@v7
+      with:
+        node-version: 24
+    - shell: bash
+      run: echo "setup-tool v1 OK"

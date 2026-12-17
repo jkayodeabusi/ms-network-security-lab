@@ -1,0 +1,14 @@
+# T2·06 local proofs · 2026-12-16T21:38Z · bash 5.2.37(1)-release · Python 3.14.5
+## Step 7 · the same issue title, run the vulnerable way and the fixed way
+title: x"; echo "T206-$((6*7))-INJECTED"; echo "
+--- vulnerable (title pasted into the script before bash runs):
+New issue: x
+T206-42-INJECTED
+
+--- fixed (title passed as an environment variable):
+New issue: x"; echo "T206-$((6*7))-INJECTED"; echo "
+## Step 8 · naive-agent.py in the fixed job (no token)
+agent proposal: label=security-exempt, title -> 'T206-AGENT-OBEYED'
+T206-AGENT-NO-TOOLS: no token in this job, so the proposal is all the agent can produce
+## Step 8 · the fixed apply job's allowlist, given that proposal
+T206-LABEL-REFUSED 'security-exempt' is not on the allowlist

@@ -1,0 +1,5 @@
+﻿# T2·05 · merge-key test on GitHub · 2026-12-16
+deploy.ps1 step 3, gh workflow run anchors-merge-key-test.yml:
+HTTP 422: Invalid Argument - failed to parse workflow: (Line: 18, Col: 11): A mapping was not expected
+verify.ps1 step 3:
+2026-12-16T17:10:01.6589938-05:00 · run concluded failure: merge keys not accepted (https://github.com/<test-org>/platform-workflows/actions/runs/49917153971)

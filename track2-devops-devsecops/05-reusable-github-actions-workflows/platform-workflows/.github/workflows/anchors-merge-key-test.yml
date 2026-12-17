@@ -1,0 +1,22 @@
+# T2·05 · Step 3 · Evidence test: does GitHub Actions accept a YAML MERGE KEY (<<) in a workflow?
+# The GH-200 study guide lists "merge <<"; GitHub's docs only show & anchors and * aliases.
+# Run it by hand (Actions tab → anchors-merge-key-test → Run workflow). verify.ps1 records the result:
+#   - run succeeds and prints both values  → merge keys work
+#   - "Invalid workflow file" / no run    → merge keys are not supported
+name: anchors-merge-key-test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  merge-key:
+    runs-on: ubuntu-24.04
+    env:
+      <<: &base
+        SHARED_VALUE: from-the-anchor
+      EXTRA_VALUE: set-locally
+    steps:
+      - run: echo "T205-MERGEKEY shared=$SHARED_VALUE extra=$EXTRA_VALUE"

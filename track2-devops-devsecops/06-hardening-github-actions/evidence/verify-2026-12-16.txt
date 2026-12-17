@@ -1,0 +1,33 @@
+
+Step Check                                                                     Result Detail                                                                                                               
+---- -----                                                                     ------ ------                                                                                                               
+1    pin audit ran                                                             PASS   23 uses: lines, 23 by tag/branch                                                                                     
+2    allowed actions = selected                                                PASS   selected                                                                                                             
+2    SHA pinning required                                                      PASS   True                                                                                                                 
+2    blocklist entry stored via REST (facts P9)                                INFO   yes: !tj-actions/changed-files@*                                                                                     
+5    default GITHUB_TOKEN = read                                               PASS   read / approve=False                                                                                                 
+6    fork PR approval = all_external_contributors                              PASS   all_external_contributors                                                                                            
+9    self-hosted runners = none                                                PASS   none                                                                                                                 
+4    Require lockfile policy active on the lab callers                         PASS   id 34710, active                                                                                                     
+3    quillstack-sdk has actions.lock                                           PASS                                                                                                                        
+3    lock records the demo action and its nested setup-node (transitive, P3)   PASS                                                                                                                        
+3    quillstack-fixed has actions.lock                                         PASS                                                                                                                        
+3    quillstack-legacy has NO lockfile (by design)                             PASS                                                                                                                        
+7    quillstack-vulnerable ran the title as code                               INFO   attack reproduced: T206-42-INJECTED printed                                                                          
+7    quillstack-fixed treated the title as data                                PASS                                                                                                                        
+8    quillstack-vulnerable agent obeyed the issue text                         INFO   attack reproduced: title now 'T206-AGENT-OBEYED', labels security-exempt                                             
+8    quillstack-fixed agent proposed, job refused the injected label           PASS   title 'T2-06 triage test', labels                                                                                    
+5    quillstack-vulnerable build token (Set up job > GITHUB_TOKEN Permissions) INFO   Actions: write, Contents: write, Issues: write, Metadata: read, Metadata: write, Packages: write, PullRequests: write
+5    quillstack-fixed test job token is read-only                              PASS   Contents: read, Metadata: read                                                                                       
+5    quillstack-fixed release job waits for a reviewer                         PASS   waiting                                                                                                              
+6    fixed CI uses pull_request, not pull_request_target                       PASS                                                                                                                        
+6    vulnerable exhibit needs allow-unsafe-pr-checkout to run fork code (P28)  INFO   yes                                                                                                                  
+6    live fork PR test                                                         SKIP   needs a second GitHub account: see guide G6                                                                          
+9    Azure private networking (bicep/)                                         INFO   enable_private_networking=false by default; needs Team/Enterprise Cloud + larger runners                             
+10   [policy off] quillstack-legacy (no lockfile)                              INFO   success, marker=True                                                                                                 
+10   [policy off] quillstack-sdk (lockfile): marker never prints               PASS   success, marker=False                                                                                                
+10   [policy on] quillstack-legacy (no lockfile)                               PASS   startup_failure, marker=False                                                                                        
+10   [policy on] quillstack-sdk (lockfile): marker never prints                PASS   success, marker=False                                                                                                
+
+
+

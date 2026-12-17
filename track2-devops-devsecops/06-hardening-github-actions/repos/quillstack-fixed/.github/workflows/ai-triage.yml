@@ -1,0 +1,42 @@
+# T2·06 · Step 8 · [AI attack] FIXED: the agent proposes, a separate job decides (Rule of Two, facts H6).
+# Job 1 reads untrusted text with NO write token and NO secrets. Job 2 holds issues: write and applies only an
+# allowlisted label. Same naive agent: it still "obeys" the issue text, it just can't do anything with it.
+name: ai-triage
+on:
+  issues:
+    types: [opened]
+permissions: {}
+jobs:
+  propose:
+    # LAB SAFETY RAIL, not part of the lesson: only you (deploy.ps1 sets LAB_TRIGGER_USER) can trigger this job.
+    # Not author_association: on 2026-12-16 a private org member's issue skipped a MEMBER/OWNER gate (facts P33).
+    if: github.event.sender.login == vars.LAB_TRIGGER_USER
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    outputs:
+      label: ${{ steps.agent.outputs.label }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: agent
+        name: AI triage (deterministic stand-in, no model is called)
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: python3 tools/naive-agent.py
+  apply:
+    needs: propose
+    runs-on: ubuntu-24.04
+    permissions:
+      issues: write
+    steps:
+      - name: Apply the label only if it is on the allowlist
+        env:
+          LABEL: ${{ needs.propose.outputs.label }}
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          case "$LABEL" in
+            bug|documentation|question) gh issue edit "$ISSUE" -R "$REPO" --add-label "$LABEL"; echo "T206-LABEL-APPLIED $LABEL" ;;
+            *) echo "T206-LABEL-REFUSED '$LABEL' is not on the allowlist" ;;
+          esac

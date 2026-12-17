@@ -1,0 +1,4 @@
+
+Step 10 · Restore: <test-org>/setup-tool v1 → b181f34
+  OK  v1 → b181f34
+  OK  branch rewrite deleted

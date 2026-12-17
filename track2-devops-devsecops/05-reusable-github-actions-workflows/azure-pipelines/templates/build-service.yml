@@ -1,0 +1,53 @@
+# T2·05 · Step 11 · Azure Pipelines equivalent of build-service.yml: an "extends" template with typed parameters.
+# Lives in the platform repo (Azure Repos project "platform", repo "platform-pipelines"), tagged refs/tags/v1.
+parameters:
+  - name: serviceName
+    type: string
+  - name: nodeVersions            # ≈ the matrix input
+    type: object
+    default: ['22', '24']
+  - name: vmImage                 # ≈ runner-label: pin the image production matches
+    type: string
+    default: ubuntu-24.04
+  - name: runTests
+    type: boolean
+    default: true
+
+variables:
+  - group: brightwell-build       # ≈ shared values/secrets; can be linked to Azure Key Vault (badge FF03)
+
+stages:
+  - stage: Test
+    condition: ${{ parameters.runTests }}
+    jobs:
+      - ${{ each v in parameters.nodeVersions }}:   # template expression expands one job per version
+          - job: test_node_${{ v }}
+            pool:
+              vmImage: ${{ parameters.vmImage }}
+            steps:
+              - task: UseNode@1
+                inputs:
+                  version: ${{ v }}.x
+              - script: npm install --no-audit --no-fund && npm test
+                displayName: Install and test
+
+  - stage: Build
+    dependsOn: Test               # ≈ needs
+    condition: not(or(failed(), canceled()))
+    jobs:
+      - job: build
+        pool:
+          vmImage: ${{ parameters.vmImage }}
+        steps:
+          - script: |
+              mkdir -p dist && cp -r src package.json dist/
+              echo "##vso[task.setvariable variable=artifactName;isOutput=true]${{ parameters.serviceName }}-$(Build.SourceVersion)"
+            name: name                                     # ≈ GITHUB_OUTPUT
+            displayName: Build
+          - publish: dist
+            artifact: ${{ parameters.serviceName }}        # ≈ upload-artifact
+          - script: |
+              echo "## ${{ parameters.serviceName }} build" > $(Agent.TempDirectory)/summary.md
+              echo "Image: ${ImageOS:-unknown} ${ImageVersion:-unknown}" >> $(Agent.TempDirectory)/summary.md
+              echo "##vso[task.uploadsummary]$(Agent.TempDirectory)/summary.md"
+            displayName: Summary with the agent image     # ≈ GITHUB_STEP_SUMMARY

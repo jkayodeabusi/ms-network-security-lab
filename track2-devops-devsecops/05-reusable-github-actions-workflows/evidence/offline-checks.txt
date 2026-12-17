@@ -1,0 +1,38 @@
+# 05-reusable-github-actions-workflows offline checks · 2026-12-16T21:41Z · Node v24.16.0
+## service-repos/legacy-cart: node --test
+tests 2
+pass 2
+fail 0
+## service-repos/orders-api: node --test
+tests 2
+pass 2
+fail 0
+## service-repos/payments-api: node --test
+tests 2
+pass 2
+fail 0
+## YAML / JSON parse (PyYAML 6.0.4)
+OK   ai-review/example-draft.yml
+OK   azure-pipelines/azure-pipelines.yml
+OK   azure-pipelines/templates/build-service.yml
+OK   org-dotgithub/workflow-templates/service-ci.properties.json
+OK   org-dotgithub/workflow-templates/service-ci.yml
+OK   platform-workflows/.github/actions/setup-and-test/action.yml
+OK   platform-workflows/.github/workflows/anchors-merge-key-test.yml
+OK   platform-workflows/.github/workflows/build-service.yml
+OK   service-repos/legacy-cart/package.json
+OK   service-repos/legacy-cart/.github/workflows/ci.yml
+OK   service-repos/orders-api/package.json
+OK   service-repos/orders-api/.github/workflows/ci.yml
+OK   service-repos/payments-api/package.json
+OK   service-repos/payments-api/.github/workflows/ci.yml
+yaml/json failures: 0
+## PowerShell parse (Windows PowerShell 5.1.26100.10248 parser)
+OK   GitHubLab.ps1
+OK   break-it.ps1
+OK   deploy.ps1
+OK   drift-report.ps1
+OK   teardown.ps1
+OK   verify.ps1
+OK   config.psd1 (Import-PowerShellDataFile)
+ps1 failures: 0

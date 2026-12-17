@@ -1,0 +1,22 @@
+# T2·06 · Step 6 · VULNERABLE (kept as an exhibit; this repo is PRIVATE in the lab so no stranger can fork it).
+# pull_request_target runs with this repo's token and secrets. Checking out the fork's head and running it hands
+# both to a stranger's build script. Since Dec 2, 2026 GitHub blocks this event by default in public repos (P14),
+# and checkout v7 refuses fork code here unless you add allow-unsafe-pr-checkout: true (P28). Both guards are
+# switched off below on purpose, which is exactly what it takes to be this unsafe.
+name: pr-target
+on:
+  pull_request_target:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  build:
+    # LAB SAFETY RAIL, not part of the lesson: only you (deploy.ps1 sets LAB_TRIGGER_USER) can trigger this job.
+    if: github.event.sender.login == vars.LAB_TRIGGER_USER
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          allow-unsafe-pr-checkout: true
+      - run: bash build.sh      # the fork's build.sh, with a write token

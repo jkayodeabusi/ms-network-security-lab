@@ -1,0 +1,22 @@
+﻿
+Step B1 · orders-api: @v1 → @main (the one-line diff)
+  OK  <test-org>/orders-api/.github/workflows/ci.yml · Always use the latest platform workflow (@main)
+
+Step B2 · platform main: rename input node-versions → node-matrix (no new tag)
+  OK  <test-org>/platform-workflows/.github/workflows/build-service.yml · Rename input node-versions to node-matrix
+
+Step B3 · Run both callers and compare
+  <test-org>/orders-api              startup_failure  https://github.com/<test-org>/orders-api/actions/runs/49917708352
+  <test-org>/payments-api            success  https://github.com/<test-org>/payments-api/actions/runs/49917715812
+
+Expected: orders-api (@main) failure with an input error · payments-api (@v1) success. Restore with: ./break-it.ps1 -Restore
+
+Annotation on the orders-api run (Summary page):
+Invalid workflow file: .github/workflows/ci.yml#L25
+The workflow is not valid. .github/workflows/ci.yml (Line: 25, Col: 22): Invalid input, node-versions is not defined in the referenced workflow.
+
+﻿
+Step R · Restore: revert the input rename on platform main, put orders-api back on the tag
+  OK  <test-org>/platform-workflows/.github/workflows/build-service.yml · Revert: rename node-matrix back to node-versions
+  OK  <test-org>/orders-api/.github/workflows/ci.yml · Pin the platform workflow to v1 again
+Restored. Wait for the orders-api run, then: ./verify.ps1

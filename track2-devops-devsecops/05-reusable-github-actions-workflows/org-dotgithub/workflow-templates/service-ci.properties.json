@@ -1,0 +1,7 @@
+{
+  "name": "Brightwell service CI",
+  "description": "Calls the platform team's reusable build workflow (pinned to v1). Do not copy the pipeline; call it.",
+  "iconName": "service-ci",
+  "categories": ["JavaScript", "Continuous integration"],
+  "filePatterns": ["package.json$"]
+}

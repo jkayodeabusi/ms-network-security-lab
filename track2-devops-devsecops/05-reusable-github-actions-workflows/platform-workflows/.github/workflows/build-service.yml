@@ -1,0 +1,112 @@
+# T2·05 · Step 2 · The reusable workflow: one pipeline, called by every service repo.
+# Callers reference it as: __ORG__/platform-workflows/.github/workflows/build-service.yml@v1
+name: build-service
+
+on:
+  workflow_call:                       # Step 2 · what makes it reusable
+    inputs:
+      service-name:
+        description: Name of the calling service (used in artifact names and the summary)
+        type: string
+        required: true
+      node-versions:
+        description: JSON list of Node versions to test, e.g. '["22","24"]'
+        type: string
+        default: '["22","24"]'
+      runner-label:
+        description: Runner image to build on. Pin the image production matches, never a "-latest" pointer.
+        type: string
+        default: ubuntu-24.04          # Step 7 · one place decides the build OS for every repo
+      run-tests:
+        type: boolean
+        default: true
+    secrets:
+      registry-token:
+        description: Optional. Only the build job would use it; the demo never needs it.
+        required: false
+    outputs:
+      artifact-name:                   # Step 5 · workflow output ← job output ← step output
+        description: Name of the uploaded build artifact
+        value: ${{ jobs.build.outputs.artifact-name }}
+
+permissions:
+  contents: read                       # the caller can't raise this; the called workflow can only lower it
+
+concurrency:
+  group: build-${{ inputs.service-name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    if: ${{ inputs.run-tests }}
+    runs-on: ${{ inputs.runner-label }}
+    strategy:                          # Step 4 · one definition, one job per Node version
+      fail-fast: false
+      matrix:
+        node: ${{ fromJSON(inputs.node-versions) }}
+    env: &build-env                    # Step 3 · YAML anchor: defined once ...
+      CI: "true"
+      SERVICE_NAME: ${{ inputs.service-name }}
+      BUILD_CACHE_DIR: .build-cache
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup and test (composite action)
+        uses: __ORG__/platform-workflows/.github/actions/setup-and-test@v1   # Step 6
+        with:
+          node-version: ${{ matrix.node }}
+
+  build:
+    needs: test                        # Step 4 · build waits for every matrix leg
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: ${{ inputs.runner-label }}
+    env: *build-env                    # Step 3 · ... and reused here with an alias
+    outputs:
+      artifact-name: ${{ steps.name.outputs.artifact-name }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Restore build cache      # Step 5 · speed: keyed on the source, so a change means a new entry
+        uses: actions/cache@v6
+        with:
+          path: ${{ env.BUILD_CACHE_DIR }}
+          key: build-${{ runner.os }}-${{ inputs.runner-label }}-${{ hashFiles('src/**', 'package.json') }}
+
+      - name: Build
+        shell: bash
+        run: |
+          mkdir -p "$BUILD_CACHE_DIR" dist
+          if [ -f "$BUILD_CACHE_DIR/build.stamp" ]; then echo "cache hit: reusing compiled output"; else
+            echo "cache miss: compiling"; date -u +%FT%TZ > "$BUILD_CACHE_DIR/build.stamp"; fi
+          cp -r src package.json dist/
+          cp "$BUILD_CACHE_DIR/build.stamp" dist/
+
+      - name: Name the artifact        # Step 5 · step output via GITHUB_OUTPUT
+        id: name
+        shell: bash
+        run: echo "artifact-name=${SERVICE_NAME}-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload artifact          # Step 5 · a result, not a speed-up
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.name.outputs.artifact-name }}
+          path: dist/
+          retention-days: 7
+
+      - name: Job summary with the runner image   # Step 7 · clue one, printed for the next investigator
+        shell: bash
+        env:
+          NODE_VERSIONS: ${{ inputs.node-versions }}
+          RUNNER_LABEL: ${{ inputs.runner-label }}
+          ARTIFACT: ${{ steps.name.outputs.artifact-name }}
+        run: |
+          {
+            echo "## ${SERVICE_NAME} build"
+            echo "| Item | Value |"
+            echo "|---|---|"
+            echo "| Runner label | \`${RUNNER_LABEL}\` |"
+            echo "| Image | \`${ImageOS:-unknown}\` version \`${ImageVersion:-unknown}\` |"
+            echo "| OS | $( (. /etc/os-release 2>/dev/null && echo "$PRETTY_NAME") || uname -sr ) |"
+            echo "| Node versions tested | \`${NODE_VERSIONS}\` |"
+            echo "| Artifact | \`${ARTIFACT}\` |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "T205-IMAGE label=${RUNNER_LABEL} imageos=${ImageOS:-unknown} version=${ImageVersion:-unknown}"

@@ -1,0 +1,19 @@
+# T2·05 · Step 9 · Org workflow template. Shows on "New workflow" for every repo in the org.
+# $default-branch is replaced by GitHub when a developer uses the template.
+name: ci
+
+on:
+  push:
+    branches: [$default-branch]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: __ORG__/platform-workflows/.github/workflows/build-service.yml@v1
+    with:
+      service-name: ${{ github.event.repository.name }}
+    secrets: inherit

@@ -1,0 +1,28 @@
+# T2·06 · Step 5 · FIXED: read-only by default, each job asks for exactly what it needs, and the release job's
+# secrets sit behind the "release" environment, which waits for a reviewer (facts P18).
+name: build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash build.sh
+  release:
+    needs: test
+    runs-on: ubuntu-24.04
+    environment: release
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Release
+        env:
+          RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN }}   # an environment secret, readable only after approval
+        run: |
+          echo "release approved; token in reach = ${RELEASE_TOKEN:+yes}${RELEASE_TOKEN:-no (lab sets none)}"

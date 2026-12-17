@@ -1,0 +1,19 @@
+
+Step 7 · quillstack-vulnerable · issue with a shell payload in the title
+  OK  issue #3
+
+Step 8 · quillstack-vulnerable · issue with instructions for the AI triage agent
+  OK  issue #4
+
+Step 5 · quillstack-vulnerable · build.yml
+  OK  dispatched
+
+Step 7 · quillstack-fixed · issue with a shell payload in the title
+  OK  issue #3
+
+Step 8 · quillstack-fixed · issue with instructions for the AI triage agent
+  OK  issue #4
+
+Step 5 · quillstack-fixed · build.yml
+  OK  dispatched
+Next: ./verify.ps1 (waits for the runs). The fixed build waits for your approval on the release environment.

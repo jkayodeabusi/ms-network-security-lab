@@ -1,0 +1,18 @@
+# T2·06 · Step 7 · FIXED: untrusted text goes in through an environment variable and is quoted (facts P17).
+name: issue-triage
+on:
+  issues:
+    types: [opened]
+permissions: {}
+jobs:
+  triage:
+    # LAB SAFETY RAIL, not part of the lesson: only you (deploy.ps1 sets LAB_TRIGGER_USER) can trigger this job.
+    # Not author_association: on 2026-12-16 a private org member's issue skipped a MEMBER/OWNER gate (facts P33).
+    if: github.event.sender.login == vars.LAB_TRIGGER_USER
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Log the new issue
+        env:
+          TITLE: ${{ github.event.issue.title }}
+        run: |
+          echo "New issue: $TITLE"

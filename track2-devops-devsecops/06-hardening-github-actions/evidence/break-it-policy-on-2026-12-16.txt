@@ -1,0 +1,6 @@
+
+Step 10 · Tag rewrite: move <test-org>/setup-tool@v1 to a commit that prints the marker
+  OK  v1 already rewritten (→ ee1259e); reusing it
+  quillstack-legacy    startup_failure marker=False  https://github.com/<test-org>/quillstack-legacy/actions/runs/49922297684
+  quillstack-sdk       success   marker=False  https://github.com/<test-org>/quillstack-sdk/actions/runs/49922302303
+  OK  phase recorded in <repo>\track2-devops-devsecops\06-hardening-github-actions\state\break-it.json (policy applied: True)

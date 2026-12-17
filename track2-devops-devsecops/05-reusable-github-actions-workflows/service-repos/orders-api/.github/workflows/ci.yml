@@ -1,0 +1,36 @@
+# T2·05 · Step 8 · A caller: the whole CI for this service is one call to the platform's reusable workflow.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 3 * * *"               # nightly, catches image and dependency drift without a code change
+  workflow_dispatch:
+    inputs:
+      run-tests:
+        description: Run the test matrix
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: __ORG__/platform-workflows/.github/workflows/build-service.yml@v1   # pin a release tag, never @main
+    with:
+      service-name: orders-api
+      node-versions: '["22","24"]'
+      run-tests: ${{ github.event_name != 'workflow_dispatch' || inputs.run-tests }}
+    secrets: inherit
+
+  report:
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Use the reusable workflow's output
+        env:
+          ARTIFACT: ${{ needs.build.outputs.artifact-name }}
+        run: echo "T205-OUTPUT artifact=$ARTIFACT"

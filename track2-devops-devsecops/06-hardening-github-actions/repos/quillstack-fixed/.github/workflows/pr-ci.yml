@@ -1,0 +1,14 @@
+# T2·06 · Step 6 · FIXED: CI on fork code uses pull_request: no secrets, read-only token (facts P15).
+# If you need to comment or label on fork PRs, do that in a separate pull_request_target workflow that never
+# checks out or runs the PR's code.
+name: pr-ci
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash build.sh
