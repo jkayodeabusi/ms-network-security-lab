@@ -1,0 +1,35 @@
+# T2·07 Step 7, move 5 · Prints a HARMLESS marker four ways to show what masking covers and what it misses.
+# Never do this with a real value. If a real one reaches a log: delete the log AND rotate the value.
+name: leak-demo
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  leak:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    permissions:
+      id-token: write
+    steps:
+      - name: Sign in to Azure (OIDC, no secret)
+        uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Read the marker, then print it four ways
+        env:
+          VAULT: ${{ vars.PIPELINE_VAULT }}
+        run: |
+          value=$(az keyvault secret show --vault-name "$VAULT" --name demo-canary --query value -o tsv --only-show-errors)
+          echo "::add-mask::$value"
+          echo "T207-1-RAW $value"
+          echo "T207-2-BASE64 $(printf %s "$value" | base64 -w0)"
+          spaced=$(printf %s "$value" | sed 's/./& /g; s/ $//')
+          echo "T207-3-SPACED $spaced"
+          echo "::add-mask::$spaced"
+          echo "T207-4-SPACED-REGISTERED $spaced"

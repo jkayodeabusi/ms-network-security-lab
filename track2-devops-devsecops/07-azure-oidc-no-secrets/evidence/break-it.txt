@@ -1,0 +1,13 @@
+# break-it.ps1 -Phase Open, then -Phase Restore (2026-12-24)
+
+Step 8 · Break it: Open
+  OK  credential break-it-org-wide added
+  ..  try 1: T207-OTHER-REPO-GOT-IN, T207-OTHER-REPO-SEES-PRODUCTION 
+  OK  T207-OTHER-REPO-GOT-IN
+
+The door is OPEN. Take your screenshots, then: ./break-it.ps1 -Phase Restore
+
+Step 8 · Break it: Restore
+  OK  credential break-it-org-wide is gone
+  ..  try 1: T207-OTHER-REPO-REFUSED AADSTS700213
+  OK  T207-OTHER-REPO-REFUSED

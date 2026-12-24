@@ -1,0 +1,45 @@
+# T2·07 Step 5 · Deploys the claims assistant with no stored credential.
+name: deploy
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production # the gate, and the last part of the OIDC subject
+    permissions:
+      id-token: write # only lets this job ask GitHub for its signed note
+    steps:
+      - name: Sign in to Azure (OIDC, no secret)
+        uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
+        with:
+          # Identifiers, not credentials. They sit in repo secrets only so the log masks them.
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Release this commit
+        env:
+          RG: ${{ vars.AZURE_RESOURCE_GROUP }}
+          APP: ${{ vars.APP_NAME }}
+        run: |
+          az config set extension.use_dynamic_install=yes_without_prompt --only-show-errors
+          az containerapp update -g "$RG" -n "$APP" --set-env-vars "RELEASE=${GITHUB_SHA::7}" --only-show-errors -o none
+          now=$(az containerapp show -g "$RG" -n "$APP" --query "properties.template.containers[0].env[?name=='RELEASE'].value | [0]" -o tsv --only-show-errors)
+          [ "$now" = "${GITHUB_SHA::7}" ] || { echo "T207-DEPLOY-FAILED"; exit 1; }
+          echo "T207-DEPLOYED"
+
+      - name: The app has a pointer, not a value
+        env:
+          RG: ${{ vars.AZURE_RESOURCE_GROUP }}
+          APP: ${{ vars.APP_NAME }}
+        run: |
+          kind=$(az containerapp show -g "$RG" -n "$APP" --query "properties.configuration.secrets[?name=='ai-endpoint'].keyVaultUrl | [0]" -o tsv --only-show-errors)
+          case "$kind" in https://*/secrets/ai-endpoint*) echo "T207-APP-USES-KEY-VAULT-REFERENCE" ;; *) echo "T207-NO-REFERENCE"; exit 1 ;; esac

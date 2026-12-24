@@ -1,0 +1,21 @@
+== Move-2-no-environment
+Try to sign in to Azure	 subject claim - repo:<test-org>@<id>/fernmoor-claims-assistant@<id>:ref:refs/heads/main
+Try to sign in to Azure	##[error]AADSTS700213: No matching federated identity record found for presented assertion subject 'repo:<test-org>@<id>/fernmoor-claims-assistant@<id>:ref:refs/heads/main'. Check your federated identity credential Subject, Audience and Issuer against the presented assertion. https://learn.microsoft.com/entra/workload-id/workload-identity-federation Trace ID: <guid> Correlation ID: <guid> Timestamp: 2026-12-24 13:53:38Z
+Result	T207-NOENV-REFUSED
+== Move-4-other-repo
+Try to sign in to Azure	 subject claim - repo:<test-org>@<id>/fernmoor-playground@<id>:environment:production
+Try to sign in to Azure	##[error]AADSTS700213: No matching federated identity record found for presented assertion subject 'repo:<test-org>@<id>/fernmoor-playground@<id>:environment:production'. Check your federated identity credential Subject, Audience and Issuer against the presented assertion. https://learn.microsoft.com/entra/workload-id/workload-identity-federation Trace ID: <guid> Correlation ID: <guid> Timestamp: 2026-12-24 13:54:05Z
+Result (looks, changes nothing)	T207-OTHER-REPO-REFUSED
+== Break-it-wildcard-open
+Try to sign in to Azure	 subject claim - repo:<test-org>@<id>/fernmoor-playground@<id>:environment:production
+Result (looks, changes nothing)	T207-OTHER-REPO-GOT-IN
+Result (looks, changes nothing)	T207-OTHER-REPO-SEES-PRODUCTION
+== Restored
+Try to sign in to Azure	 subject claim - repo:<test-org>@<id>/fernmoor-playground@<id>:environment:production
+Try to sign in to Azure	##[error]AADSTS700213: No matching federated identity record found for presented assertion subject 'repo:<test-org>@<id>/fernmoor-playground@<id>:environment:production'. Check your federated identity credential Subject, Audience and Issuer against the presented assertion. https://learn.microsoft.com/entra/workload-id/workload-identity-federation Trace ID: <guid> Correlation ID: <guid> Timestamp: 2026-12-24 14:03:24Z
+Result (looks, changes nothing)	T207-OTHER-REPO-REFUSED
+== Move-5-leak-demo
+Read the marker, then print it four ways	T207-1-RAW ***
+Read the marker, then print it four ways	T207-2-BASE64 ***
+Read the marker, then print it four ways	T207-3-SPACED C A N A R Y - N O T - A - S E C R E T - 0 8 9 6 1 9 a 2 6 1 d c
+Read the marker, then print it four ways	T207-4-SPACED-REGISTERED ***

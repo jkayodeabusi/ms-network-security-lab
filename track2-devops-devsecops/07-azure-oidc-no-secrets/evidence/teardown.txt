@@ -1,0 +1,7 @@
+# T2·07 teardown · run 2026-12-24 · random name endings removed
+  OK  deleted rg-t207-fernmoor
+  OK  purged kv-t207-pipe-<suffix>
+  OK  purged kv-t207-app-<suffix>
+
+Read back: resource group exists = False; deleted lab vaults left = 0
+The two GitHub repos cost nothing, so they stay. The IDs in them point at an identity that no longer exists.

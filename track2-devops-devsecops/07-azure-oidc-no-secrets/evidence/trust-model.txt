@@ -1,0 +1,15 @@
+# T2·07 trust model · 2026-12-24T13:41Z · a model of the documented rules
+
+run                                                 GitHub gate  Entra    deploys?
+the real deploy, from main                          yes          yes      YES
+move 2: same repo, no environment                   yes          NO       no
+move 3: environment, from branch quick-fix          NO           yes      no
+move 4: another repo, same environment name         yes          NO       no
+a pull request job that names the environment       NO           yes      no
+a stranger who took over the old org name           yes          NO       no
+name-only subject copied from an older tutorial     yes          NO       no
+exam trap: branch trust, then environment added     yes          NO       no
+BREAK IT: org-wide wildcard, move 4 again           yes          yes      YES
+BREAK IT: org-wide wildcard, move 2 again           yes          yes      YES
+
+10 of 10 as documented

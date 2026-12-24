@@ -1,0 +1,27 @@
+# T2·07 Step 6, move 2 · The right repo and the right IDs, but no environment. The subject says the branch, so Entra refuses.
+name: attack-no-environment
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  attack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      id-token: write
+    steps:
+      - id: login
+        name: Try to sign in to Azure
+        continue-on-error: true
+        uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Result
+        env:
+          OUTCOME: ${{ steps.login.outcome }}
+        run: |
+          if [ "$OUTCOME" = success ]; then echo "T207-NOENV-GOT-IN"; else echo "T207-NOENV-REFUSED"; fi

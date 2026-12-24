@@ -1,0 +1,25 @@
+# 07-azure-oidc-no-secrets offline checks · 2026-12-24T13:44Z · Node v24.16.0
+## YAML / JSON parse (PyYAML 6.0.4)
+OK   azure-pipelines/deploy.yml
+OK   bicep/bicepconfig.json
+OK   repos/fernmoor-claims-assistant/.github/workflows/attack-no-environment.yml
+OK   repos/fernmoor-claims-assistant/.github/workflows/deploy.yml
+OK   repos/fernmoor-claims-assistant/.github/workflows/leak-demo.yml
+OK   repos/fernmoor-playground/.github/workflows/attack-other-repo.yml
+yaml/json failures: 0
+## PowerShell parse (Windows PowerShell 5.1.26100.10248 parser)
+OK   GitHubLab.ps1
+OK   azure.ps1
+OK   break-it.ps1
+OK   deploy.ps1
+OK   run-moves.ps1
+OK   teardown.ps1
+OK   verify.ps1
+OK   config.local.psd1 (Import-PowerShellDataFile)
+OK   config.psd1 (Import-PowerShellDataFile)
+ps1 failures: 0
+## actionlint
+actionlint exit: 0
+## bicep build
+OK   bicep/break-it.bicep
+OK   bicep/main.bicep

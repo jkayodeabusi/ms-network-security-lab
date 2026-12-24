@@ -1,0 +1,47 @@
+# Moves 2 to 5 and the deploy, as recorded by run-moves.ps1 (2026-12-24)
+{
+    "NoEnvironment":  {
+                          "conclusion":  "success",
+                          "marks":  [
+                                        "T207-NOENV-REFUSED"
+                                    ],
+                          "aadsts":  [
+                                         "AADSTS700213"
+                                     ],
+                          "ran":  "2026-12-24T08:53:48.4353063-05:00"
+                      },
+    "OtherRepo":  {
+                      "conclusion":  "success",
+                      "marks":  [
+                                    "T207-OTHER-REPO-REFUSED"
+                                ],
+                      "aadsts":  [
+                                     "AADSTS700213"
+                                 ],
+                      "ran":  "2026-12-24T08:54:13.3488510-05:00"
+                  },
+    "Branch":  {
+                   "conclusion":  "failure",
+                   "blockedBeforeStart":  true,
+                   "annotations":  [
+                                       "Branch \"quick-fix\" is not allowed to deploy to production due to environment protection rules.",
+                                       "The deployment was rejected or didn\u0027t satisfy other protection rules."
+                                   ],
+                   "ran":  "2026-12-24T08:54:26.2473689-05:00"
+               },
+    "deploy":  {
+                   "conclusion":  "success",
+                   "marks":  [
+                                 "T207-DEPLOYED",
+                                 "T207-APP-USES-KEY-VAULT-REFERENCE"
+                             ],
+                   "ran":  "2026-12-24T09:00:33.0032195-05:00"
+               },
+    "Leak":  {
+                 "raw":  true,
+                 "base64":  true,
+                 "spacedReadable":  true,
+                 "spacedRegistered":  true,
+                 "ran":  "2026-12-24T09:00:53.8351274-05:00"
+             }
+}
