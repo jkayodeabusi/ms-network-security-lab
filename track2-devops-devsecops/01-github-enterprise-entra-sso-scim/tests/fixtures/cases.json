@@ -1,0 +1,18 @@
+[
+  { "name": "A. personal accounts, SAML only: Tomas left, nobody removed him", "source": "facts S5",
+    "members": ["dev-amara", "dev-tomas", "dev-priya"],
+    "credentials": [ { "login": "dev-tomas", "credential_type": "personal access token" }, { "login": "dev-tomas", "credential_type": "SSH key" }, { "login": "dev-amara", "credential_type": "SSH key" } ],
+    "expect": ["dev-tomas:LEAVER-STILL-HAS-ACCESS:2"] },
+  { "name": "B. personal accounts, SAML + org SCIM: Tomas is removed from the org", "source": "facts S4",
+    "members": ["dev-amara", "dev-priya"], "credentials": [ { "login": "dev-amara", "credential_type": "SSH key" } ],
+    "expect": [] },
+  { "name": "C. managed users + SCIM: Tomas's account is suspended", "source": "facts S2",
+    "members": ["dev-amara", "dev-priya"], "credentials": [],
+    "expect": [] },
+  { "name": "D. a personal account was 'just added to the org'", "source": "the hook",
+    "members": ["dev-amara", "dev-priya", "gh-coolcoder77"], "credentials": [],
+    "expect": ["gh-coolcoder77:UNKNOWN-MEMBER:0"] },
+  { "name": "E. login case differs between Entra and GitHub", "source": "GitHub logins are case-insensitive",
+    "members": ["Dev-Amara", "DEV-TOMAS"], "credentials": [],
+    "expect": ["DEV-TOMAS:LEAVER-STILL-HAS-ACCESS:0"] }
+]

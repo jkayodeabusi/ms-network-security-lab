@@ -8,6 +8,8 @@ $script:ApiVersion = '2026-03-10'   # X-GitHub-Api-Version the REST docs ask for
 $OutputEncoding = New-Object System.Text.UTF8Encoding $false   # JSON piped to gh keeps non-ASCII characters (PS 5.1)
 # PS 5.1: arrays read back from JSON re-serialize as {"value": [...], "Count": n} unless this type data is removed
 Remove-TypeData System.Array -ErrorAction SilentlyContinue
+# A UTF-8 console (code page 65001) puts a BOM in front of piped text, and GitHub answers 400 'Problems parsing JSON' (seen live 2026-12-24)
+try { [Console]::InputEncoding = New-Object System.Text.UTF8Encoding $false } catch { }
 try { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding $false } catch { }   # and gh's UTF-8 output reads back correctly
 
 function Invoke-Native {

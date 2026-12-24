@@ -1,0 +1,8 @@
+# T2·03 federation policy model · 2026-12-24T11:41Z · Node v24.16.0
+PASS  trusted  the release workflow on main
+PASS  refused  a copy of it under another file name
+PASS  refused  the same file on a feature branch
+PASS  refused  the same file in another repo
+PASS  refused  pull_request_target, which a stranger can trigger
+PASS  refused  a token from another issuer
+failures: 0 of 6

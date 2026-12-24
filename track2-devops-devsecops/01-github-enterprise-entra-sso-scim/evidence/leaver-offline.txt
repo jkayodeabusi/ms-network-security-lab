@@ -1,0 +1,12 @@
+# T2·01 leaver comparison on fixtures · 2026-12-24T11:26Z
+PASS  A. personal accounts, SAML only: Tomas left, nobody removed him
+      found: dev-tomas:LEAVER-STILL-HAS-ACCESS:2
+PASS  B. personal accounts, SAML + org SCIM: Tomas is removed from the org
+      found: nobody
+PASS  C. managed users + SCIM: Tomas's account is suspended
+      found: nobody
+PASS  D. a personal account was 'just added to the org'
+      found: gh-coolcoder77:UNKNOWN-MEMBER:0
+PASS  E. login case differs between Entra and GitHub
+      found: DEV-TOMAS:LEAVER-STILL-HAS-ACCESS:0
+failures: 0 of 5

@@ -1,0 +1,26 @@
+# 02-rulesets-codeowners-merge-queue offline checks · 2026-12-24T12:01Z · Node v24.16.0
+## YAML / JSON parse (PyYAML 6.0.4)
+OK   repos/payments/package.json
+OK   repos/payments/.github/workflows/ci.yml
+OK   rulesets/main-protection.json
+OK   rulesets/merge-queue.json
+OK   rulesets/org-baseline.json
+OK   rulesets/push-rules.json
+OK   rulesets/release-tags.json
+OK   rulesets/signed-commits.json
+yaml/json failures: 0
+## PowerShell parse (Windows PowerShell 5.1.26100.10248 parser)
+OK   GitHubLab.ps1
+OK   apply-rulesets.ps1
+OK   azure-repos-policies.ps1
+OK   break-it.ps1
+OK   bypass-audit.ps1
+OK   deploy.ps1
+OK   prove-rules.ps1
+OK   teardown.ps1
+OK   verify.ps1
+OK   config.local.psd1 (Import-PowerShellDataFile)
+OK   config.psd1 (Import-PowerShellDataFile)
+ps1 failures: 0
+## actionlint
+actionlint exit: 0

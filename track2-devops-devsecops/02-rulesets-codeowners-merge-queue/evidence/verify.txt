@@ -1,0 +1,30 @@
+﻿
+Step Check                                                 Result Detail
+---- -----                                                 ------ ------
+2    CODEOWNERS has no errors                              PASS   0 error(s)
+3    main: deletion                                        PASS
+3    main: non_fast_forward                                PASS
+3    main: required_linear_history                         PASS
+3    main: review by a code owner                          PASS   approvals 1
+3    main: last push needs another person                  PASS
+3    main: new commits dismiss approvals                   PASS
+4    main: check 'test' required, only from GitHub Actions PASS
+5    main: merge queue                                     PASS
+3    main: signed commits                                  SKIP   EnableSignedCommits is off
+3    release tags protected                                PASS
+6    push rules / org ruleset                              SKIP   need GitHub Team or Enterprise Cloud
+7    direct push to main: refused                          PASS   error: GH013: Repository rule violations found for refs/heads/main. | - Changes must be made through the merge queue | - Changes must be made through a
+                                                                  pull request. | - Required status check "test" is expected.
+7    force-push to main: refused                           PASS   error: GH013: Repository rule violations found for refs/heads/main. | - Changes must be made through the merge queue | - Cannot force-push to this branch
+                                                                  | - Changes must be made through a pull request. | - Required status check "test" is expected.
+7    delete main: refused                                  PASS   ! [remote rejected] main (refusing to delete the current branch: refs/heads/main)
+7    move release tag v1.0.0: refused                      PASS   error: GH013: Repository rule violations found for refs/tags/v1.0.0. | - Cannot force-push to this tag | - Cannot update this protected ref.
+7    merge the PR that removes the fix: refused            PASS   Changes must be made through the merge queue | Waiting on code owner review from <test-org>/t202-payments-owners.
+7    CI fails on the PR that removes the fix               PASS   merge state BLOCKED, review REVIEW_REQUIRED
+8    force-push, phase Before                              PASS   pushed True, fix still on main False
+8    force-push, phase After                               PASS   pushed False, fix still on main True
+8    force-push, phase Bypass                              PASS   pushed True, fix still on main False
+9    nobody on a bypass list                               PASS   0 actor(s)
+
+
+

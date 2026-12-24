@@ -1,0 +1,52 @@
+# T2·02 live run · 2026-12-24 · GitHub Free test org, public repo · org name replaced with <test-org>
+
+== deploy.ps1
+  OK  created <test-org>/tillbridge-payments (public)
+  OK  pushed @ 03eb471 (the bug), then @ 6aec469 (the security fix)
+  OK  CODEOWNERS has no errors
+
+== break-it.ps1 -Phase Before
+  + 6aec469...471db15 HEAD -> main (forced update)
+  pushed: True · security fix on main: False
+  OK  main restored at 6aec469
+
+== apply-rulesets.ps1
+  OK  main-protection: active, 5 rule(s), 0 bypass
+  OK  main-merge-queue: active, 1 rule(s), 0 bypass
+  OK  release-tags: active, 3 rule(s), 0 bypass
+
+== prove-rules.ps1: five tries, five refusals. Full answers in verify.txt, step 7.
+== GitHub's full answer to the merge (PUT /repos/<test-org>/tillbridge-payments/pulls/2/merge, HTTP 405)
+  Changes must be made through the merge queue
+  Waiting on code owner review from <test-org>/t202-payments-owners.
+  Required status check "test" is failing.
+
+== break-it.ps1 -Phase After
+  remote: error: GH013: Repository rule violations found for refs/heads/main.
+  remote: - Changes must be made through the merge queue
+  remote: - Cannot force-push to this branch
+  remote: - Changes must be made through a pull request.
+  remote: - Required status check "test" is expected.
+  ! [remote rejected] HEAD -> main (push declined due to repository rule violations)
+  pushed: False · security fix on main: True
+
+== break-it.ps1 -Phase Bypass
+  remote: Bypassed rule violations for refs/heads/main:
+  remote: - Changes must be made through the merge queue
+  remote: - Cannot force-push to this branch
+  remote: - Changes must be made through a pull request.
+  remote: - Required status check "test" is expected.
+  + 6aec469...988a0aa HEAD -> main (forced update)
+  pushed: True · security fix on main: False
+  OK  bypass list is empty again
+  OK  main restored at 6aec469
+
+== bypass-audit.ps1 -Period day   (exit code 1, as intended). The second line is the script putting main back.
+  2026-12-24T06:59:10-05:00 refs/heads/main 6aec469 988a0aa bypass
+  2026-12-24T06:59:14-05:00 refs/heads/main 988a0aa 6aec469 bypass
+
+== Fixed during this run
+  - the shared helper sent a BOM before the JSON on a UTF-8 console (HTTP 400)
+  - prove-rules.ps1 read a gh hint as the pull request number
+  - prove-rules.ps1 used `gh pr merge`, which failed on the auto-merge setting and not on our rules; it now calls the merge API
+  - verify.ps1: loop variable $t overwrote the results table $T

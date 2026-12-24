@@ -1,0 +1,6 @@
+# The LAST matching line wins, so the broad rule comes first and the strict ones below it.
+*                 @__ORG__/t202-developers
+/src/             @__ORG__/t202-payments-owners
+/infra/           @__ORG__/t202-payments-owners
+# Whoever can edit these files can change who reviews and what "green" means.
+/.github/         @__ORG__/t202-payments-owners

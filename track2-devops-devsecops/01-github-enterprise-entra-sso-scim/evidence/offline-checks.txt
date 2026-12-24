@@ -1,0 +1,20 @@
+# 01-github-enterprise-entra-sso-scim offline checks · 2026-12-24T11:45Z · Node v24.16.0
+## YAML / JSON parse (PyYAML 6.0.4)
+OK   tests/fixtures/cases.json
+yaml/json failures: 0
+## PowerShell parse (Windows PowerShell 5.1.26100.10248 parser)
+OK   GitHubLab.ps1
+OK   _leaver.ps1
+OK   apply-baseline.ps1
+OK   audit-org.ps1
+OK   entra-provisioning-status.ps1
+OK   leaver-audit.ps1
+OK   teardown.ps1
+OK   verify.ps1
+OK   run-offline.ps1
+OK   config.psd1 (Import-PowerShellDataFile)
+ps1 failures: 0
+## actionlint
+no workflows in this lab
+## bicep build
+OK   bicep/main.bicep

@@ -1,0 +1,13 @@
+#!/bin/sh
+# Refuses to rewrite or delete main from this machine. A courtesy: `git push --no-verify` skips it.
+# The ruleset on GitHub is the control; this only saves you the round trip.
+zero=$(git hash-object --stdin </dev/null | tr '0-9a-f' '0')
+while read -r _local local_sha remote_ref remote_sha; do
+  [ "$remote_ref" = "refs/heads/main" ] || continue
+  if [ "$local_sha" = "$zero" ]; then echo "pre-push: refusing to delete main" >&2; exit 1; fi
+  [ "$remote_sha" = "$zero" ] && continue
+  if ! git merge-base --is-ancestor "$remote_sha" "$local_sha" 2>/dev/null; then
+    echo "pre-push: refusing to rewrite main ($remote_sha is not in your history). Pull first." >&2; exit 1
+  fi
+done
+exit 0

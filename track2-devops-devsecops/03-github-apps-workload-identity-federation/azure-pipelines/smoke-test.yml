@@ -1,0 +1,12 @@
+# T2·03 Step 8 · proves a converted service connection still signs in. Read-only. Replace the connection name.
+trigger: none
+pool:
+  vmImage: ubuntu-latest
+steps:
+  - task: AzureCLI@2
+    displayName: Who am I in Azure?
+    inputs:
+      azureSubscription: larkfield-prod-reader   # the service connection
+      scriptType: bash
+      scriptLocation: inlineScript
+      inlineScript: az account show --query "{type:user.type}" -o tsv

@@ -1,0 +1,21 @@
+# 03-github-apps-workload-identity-federation offline checks · 2026-12-24T11:45Z · Node v24.16.0
+## YAML / JSON parse (PyYAML 6.0.4)
+OK   app/expected-installation.json
+OK   app/federation-policy.json
+OK   azure-pipelines/smoke-test.yml
+OK   repos/larkfield-release-bot/.github/workflows/release-notes.yml
+OK   repos/larkfield-release-bot/.github/workflows/untrusted-copy.yml
+yaml/json failures: 0
+## PowerShell parse (Windows PowerShell 5.1.26100.10248 parser)
+OK   GitHubLab.ps1
+OK   convert-service-connections.ps1
+OK   deploy.ps1
+OK   prove-app.ps1
+OK   replay-leak.ps1
+OK   teardown.ps1
+OK   token-inventory.ps1
+OK   verify.ps1
+OK   config.psd1 (Import-PowerShellDataFile)
+ps1 failures: 0
+## actionlint
+actionlint exit: 0

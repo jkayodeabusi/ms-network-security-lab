@@ -1,0 +1,21 @@
+# T2·02 local proofs · 2026-12-24T11:36Z · git version 2.51.2.windows.1 · Node v24.16.0
+## 1 · One force-push from an old clone
+PASS  tests on main with the fix (pass)
+PASS  normal push from the old laptop (refused)
+PASS  git push --force, no protection (accepted)
+PASS  security fix on main (gone)
+PASS  tests on what would ship (fail)
+PASS  same push, server refuses rewrites (refused)
+PASS  security fix on main (present)
+## 2 · A client-side hook is a courtesy
+PASS  force-push with the pre-push hook (refused)
+PASS  same push with --no-verify (accepted)
+## 3 · Two green pull requests, one red main (why a merge queue exists)
+PASS  PR A alone: rename the function (pass)
+PASS  PR B alone: new code that calls it (pass)
+PASS  Git conflicts between A and B (0)
+PASS  A and B together, what the queue tests (fail)
+## 4 · Deleting a secret in a new commit doesn't remove it
+PASS  file in the working tree (gone)
+PASS  marker still in history (present)
+failures: 0

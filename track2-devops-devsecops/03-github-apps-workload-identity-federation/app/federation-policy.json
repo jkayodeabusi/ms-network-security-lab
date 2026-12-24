@@ -1,0 +1,8 @@
+{
+  "_comment": "The reviewed copy of what you type in the GitHub App's Workload federation page (guide G5). The page is the source GitHub uses; keep both the same.",
+  "issuer": "https://token.actions.githubusercontent.com",
+  "repository": "__ORG__/larkfield-release-bot",
+  "workflow_file": ".github/workflows/release-notes.yml",
+  "ref": "refs/heads/main",
+  "event_name": ["workflow_dispatch"]
+}

@@ -1,0 +1,5 @@
+{
+  "_comment": "verify.ps1 compares the live installation with this file.",
+  "repository_selection": "selected",
+  "permissions": { "contents": "read", "metadata": "read" }
+}

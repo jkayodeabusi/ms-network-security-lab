@@ -1,0 +1,15 @@
+name: ci
+on:
+  pull_request:
+    branches: [main]
+  merge_group:            # without this, the queue waits for a check that never reports
+permissions:
+  contents: read
+jobs:
+  test:                   # the ruleset requires a check with exactly this name
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: npm test
