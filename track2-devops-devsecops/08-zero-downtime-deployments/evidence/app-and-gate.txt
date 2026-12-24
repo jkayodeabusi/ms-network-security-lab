@@ -1,0 +1,15 @@
+✔ version 2 without its column: gate says stop, and says why (4208.0724ms)
+✔ after expand, version 1 and version 2 both pass (200.376ms)
+✔ the wrong build in the slot does not pass (4135.9189ms)
+✔ a broken build answers, but not with 200 (71.9064ms)
+✔ one failed request is enough to stop a release (0.1733ms)
+✔ slow is a failure too (0.096ms)
+✔ 5% is about 5%, and the same customer keeps the same answer (35.9305ms)
+✔ staff see it at 0%, and the switch turns it off for them too (0.1579ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0

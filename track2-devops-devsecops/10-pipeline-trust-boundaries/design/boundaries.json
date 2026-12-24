@@ -1,0 +1,30 @@
+{
+  "note": "Who can get to what. An arrow means: whoever holds the left side can also use the right side. Change it to match your own platform.",
+  "starts": {
+    "a pull request on the poster site": "pr",
+    "a stolen deploy identity, tier 3": "deploy3",
+    "a stolen deploy identity, tier 2": "deploy2",
+    "a bad package in a release build": "build"
+  },
+  "targets": { "posters": "poster site", "app": "ticket app", "gates": "station gates", "sign": "the signature on a release" },
+  "designs": {
+    "A · one box": {
+      "pr": ["pool"], "build": ["pool"], "pool": ["identity", "sign"],
+      "deploy3": ["identity"], "deploy2": ["identity"], "identity": ["posters", "app", "gates"]
+    },
+    "B · everything locked": {
+      "pr": [], "build": ["unsigned file"], "deploy3": ["posters"], "deploy2": ["app"], "deploy1": ["gates"]
+    },
+    "C · tiers": {
+      "pr": [], "build": ["unsigned file"], "deploy3": ["posters"], "deploy2": ["app"], "deploy1": ["gates"]
+    }
+  },
+  "month": {
+    "note": "Made-up but ordinary numbers for Northgate Rail. Prices: GitHub's runner price list, 2026-12-24, before included minutes.",
+    "smallChecks": { "jobs": 50000, "seconds": 20 },
+    "builds": { "jobs": 12000, "seconds": 380 },
+    "deploys": { "tier3": 900, "tier2": 260, "tier1": 24, "seconds": 200 },
+    "perMinute": { "slim": 0.002, "standard": 0.006, "private4core": 0.012 },
+    "approvalMinutes": 25
+  }
+}

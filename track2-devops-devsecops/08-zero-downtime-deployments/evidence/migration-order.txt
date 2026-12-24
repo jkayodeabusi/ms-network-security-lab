@@ -1,0 +1,7 @@
+OK    the incident: rename first, new code later           rename:DOWN  v2:ok
+OK    the other way round: new code first, rename later    v2:DOWN  rename:ok
+OK    roll the app back after a rename                     rename:DOWN  v2:ok  v1:DOWN
+OK    expand, new code, contract                           expand:ok  v2:ok  contract:ok
+OK    expand, new code, roll back: still up                expand:ok  v2:ok  v1:ok
+OK    contract too early, then roll back                   expand:ok  v2:ok  contract:ok  v1:DOWN
+6 of 6. A rename has no safe order. Add, move, remove does.

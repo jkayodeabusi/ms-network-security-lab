@@ -1,0 +1,9 @@
+{
+  "name": "@orrin/dose-units",
+  "version": "1.2.0",
+  "description": "T2·09 · Orrin's own package. Converts infusion rates. Lab only, not for medical use.",
+  "license": "MIT",
+  "type": "module",
+  "exports": "./index.js",
+  "files": ["index.js"]
+}

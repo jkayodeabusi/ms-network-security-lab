@@ -1,0 +1,6 @@
+{
+  "readyWithinSeconds": 240,
+  "requests": 60,
+  "maxErrorPercent": 0,
+  "p95Milliseconds": 1500
+}

@@ -1,0 +1,27 @@
+# 08-zero-downtime-deployments offline checks · 2026-12-24T14:44Z · Node v24.16.0
+## YAML / JSON parse (PyYAML 6.0.4)
+OK   azure-pipelines/release.yml
+OK   bicep/bicepconfig.json
+OK   repos/tiffinlane-checkout/.github/workflows/contract.yml
+OK   repos/tiffinlane-checkout/.github/workflows/panic-swap.yml
+OK   repos/tiffinlane-checkout/.github/workflows/release.yml
+OK   repos/tiffinlane-checkout/.github/workflows/rollout.yml
+OK   repos/tiffinlane-checkout/app/package.json
+OK   repos/tiffinlane-checkout/app/version.json
+OK   repos/tiffinlane-checkout/flags/new-checkout.json
+OK   repos/tiffinlane-checkout/gates/gate.json
+yaml/json failures: 0
+## PowerShell parse (Windows PowerShell 5.1.26100.10248 parser)
+OK   GitHubLab.ps1
+OK   azure.ps1
+OK   break-it.ps1
+OK   deploy.ps1
+OK   run-releases.ps1
+OK   teardown.ps1
+OK   verify.ps1
+OK   config.psd1 (Import-PowerShellDataFile)
+ps1 failures: 0
+## actionlint
+actionlint exit: 0
+## bicep build
+OK   bicep/main.bicep

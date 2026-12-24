@@ -1,0 +1,12 @@
+✔ approved packages install from the view (700.4899ms)
+✔ the made-up package: the view answers 404 (671.9351ms)
+✔ break-it: one line in .npmrc and it installs (721.1306ms)
+✔ the lockfile keeps fingerprints, not addresses (678.4854ms)
+✔ npm ci refuses a package whose bytes changed (1348.8415ms)
+✔ npm ci refuses a package.json that the lockfile does not know (1325.3668ms)
+✔ the questions: old enough, has a source, runs nothing (0.3627ms)
+✔ the questions say no, with a reason (0.2857ms)
+✔ the product itself: tests, build, and one changed byte (338.038ms)
+ℹ tests 9
+ℹ pass 9
+ℹ fail 0

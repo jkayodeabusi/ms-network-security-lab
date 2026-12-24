@@ -1,0 +1,64 @@
+# T2·08 · The same release in Azure Pipelines. For reading: it has not been run.
+# The gate isn't in this file on purpose. On the environment "checkout-production", under Approvals and checks, add:
+#   1. Query Azure Monitor alerts  (resource group rg-t208-tiffinlane): no alert may be firing when the stage starts
+#   2. Exclusive lock: one release at a time
+#   3. Branch control: refs/heads/main
+# Whoever edits this pipeline can't edit those checks (facts G1 to G3).
+trigger: none
+pool: { vmImage: ubuntu-24.04 }
+lockBehavior: sequential            # with the exclusive lock: queue, don't skip
+
+stages:
+  - stage: staging
+    jobs:
+      - deployment: to_slot
+        environment: checkout-staging
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                - task: AzureCLI@2
+                  displayName: Add the column, then deploy to the slot
+                  inputs:
+                    azureSubscription: sc-tiffinlane-release     # workload identity federation (T2·03)
+                    scriptType: bash
+                    scriptLocation: inlineScript
+                    inlineScript: |
+                      set -e
+                      (cd app && zip -qr ../app.zip .)
+                      az webapp deploy -g "$(resourceGroup)" -n "$(appName)" --slot staging --src-path app.zip --type zip
+                - script: node gates/gate.mjs "https://$(stagingHost)" --version 2
+                  displayName: The gate asks staging
+  - stage: production
+    dependsOn: staging
+    jobs:
+      - deployment: swap
+        environment: checkout-production                          # the checks above run before this job
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                - task: AzureCLI@2
+                  displayName: Swap
+                  inputs:
+                    azureSubscription: sc-tiffinlane-release
+                    scriptType: bash
+                    scriptLocation: inlineScript
+                    inlineScript: az webapp deployment slot swap -g "$(resourceGroup)" -n "$(appName)" --slot staging --target-slot production
+            postRouteTraffic:
+              steps:
+                - checkout: self
+                - script: node gates/gate.mjs "https://$(productionHost)" --version 2
+                  displayName: Watch production
+            on:
+              failure:
+                steps:
+                  - task: AzureCLI@2
+                    displayName: Swap back
+                    inputs:
+                      azureSubscription: sc-tiffinlane-release
+                      scriptType: bash
+                      scriptLocation: inlineScript
+                      inlineScript: az webapp deployment slot swap -g "$(resourceGroup)" -n "$(appName)" --slot staging --target-slot production

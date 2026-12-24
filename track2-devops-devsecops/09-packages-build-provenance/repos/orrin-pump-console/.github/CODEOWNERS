@@ -1,0 +1,4 @@
+# Where packages come from, and how we build and ship: not a detail in somebody's pull request.
+/.npmrc              @__ORG__/platform
+/package-lock.json   @__ORG__/platform
+/.github/            @__ORG__/platform

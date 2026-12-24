@@ -18,8 +18,8 @@ Every lab has a `verify.ps1` that reads the tenant back and prints PASS / FAIL /
 > Conditional Access, PIM and device compliance fail. Each `deploy.ps1` checks the tenant's licences first and stops
 > with the missing plan names (AAD_PREMIUM, AAD_PREMIUM_P2, INTUNE_A).
 
-> **Status:** 8 of 48 labs built. T1·01 deployed to a dev tenant 2026-12-16 (report-only): `verify.ps1` all automated
-> checks PASS, then torn down and read back (nothing left in the tenant or subscription). **T1·02 is dry-run only, not deployed yet.** T2·02, T2·03, T2·05 and T2·06 ran in a test GitHub org: all checks PASS (T2·03 without its optional Azure DevOps step). T2·01 is checked offline only, not run live yet; T2·04 is a design with nothing to deploy. Each episode's open questions are listed as CHECK items and settled on the first
+> **Status:** 12 of 48 labs built. T1·01 deployed to a dev tenant 2026-12-16 (report-only): `verify.ps1` all automated
+> checks PASS, then torn down and read back (nothing left in the tenant or subscription). **T1·02 is dry-run only, not deployed yet.** T2·02, T2·03, T2·05, T2·06 and T2·07 ran in a test GitHub org: all checks PASS (T2·03 without its optional Azure DevOps step; T2·07 also in the Azure test subscription, torn down after). T2·01, T2·08 and T2·09 are checked offline only, not run live yet; T2·04 and T2·10 are designs with nothing to deploy. Each episode's open questions are listed as CHECK items and settled on the first
 > live run.
 
 ## Track 1 · Microsoft · Cloud, AI and Data Security
@@ -64,7 +64,7 @@ behind the exhibits sits in each lab's `evidence/`.
 
 Every click-through guide has a real, redacted screenshot for each step, captured on the lab's first run so pages
 show the lab's own objects. A guide whose lab hasn't run yet says so at the top and lists the shots to come
-(T1·02 and T2·01 today; T2·02's, T2·03's, T2·05's and T2·06's are in).
+(T1·02, T2·01, T2·08 and T2·09 today; T2·02's, T2·03's, T2·05's, T2·06's and T2·07's are in).
 
 GitHub shows `.html` files as source code. The interactive reports are served by GitHub Pages from this repo (the
 root `.nojekyll` file makes Pages serve every file as it is). Use the **Report** links above, or open any
@@ -87,10 +87,10 @@ episode is built.
 | T2·04 | [ARCH 1 · Designing a Secure DevOps Platform on GitHub Enterprise and Azure DevOps](track2-devops-devsecops/04-secure-devops-platform-design/) | A · Own the platform | Nothing: a design, no deploy | [interactive](https://jkayodeabusi.github.io/ms-network-security-lab/track2-devops-devsecops/04-secure-devops-platform-design/architecture/solution-report.html) | Design complete |
 | T2·05 | [Building Reusable GitHub Actions Workflows for 200 Repositories](track2-devops-devsecops/05-reusable-github-actions-workflows/) | B · Pipelines | GitHub Free org (public repos), GitHub CLI | [interactive](https://jkayodeabusi.github.io/ms-network-security-lab/track2-devops-devsecops/05-reusable-github-actions-workflows/architecture/solution-report.html) | Run in a test org 2026-12-16: verify all PASS, break-it reproduced and restored; guide screenshots in |
 | T2·06 | [Hardening GitHub Actions Runners and Workflows Against Supply Chain Attacks](track2-devops-devsecops/06-hardening-github-actions/) | B · Pipelines | GitHub org (Free plan runs every step, policies API included); Team/Enterprise Cloud + Azure only for optional private networking | [interactive](https://jkayodeabusi.github.io/ms-network-security-lab/track2-devops-devsecops/06-hardening-github-actions/architecture/solution-report.html) | Run in a test org 2026-12-16: verify all PASS, tag rewrite replayed with the policy off and on, then restored; org settings torn down (repos kept); guide screenshots in |
-| T2·07 | Deploying to Azure from GitHub Actions Without Secrets Using OIDC | B · Pipelines | — | — | Coming soon |
-| T2·08 | Zero-Downtime Azure App Deployments with Slots, Feature Flags and Release Gates | B · Pipelines | — | — | Coming soon |
-| T2·09 | Securing Packages and Build Provenance with Azure Artifacts and GitHub Attestations | B · Pipelines | — | — | Coming soon |
-| T2·10 | ARCH 2 · Designing Pipeline Trust Boundaries for GitHub Actions and Azure Pipelines | B · Pipelines | — | — | Coming soon |
+| T2·07 | [Deploying to Azure from GitHub Actions Without Secrets Using OIDC](track2-devops-devsecops/07-azure-oidc-no-secrets/) | B · Pipelines | GitHub Free org (public repos), Azure test subscription (Owner) | [interactive](https://jkayodeabusi.github.io/ms-network-security-lab/track2-devops-devsecops/07-azure-oidc-no-secrets/architecture/solution-report.html) | Run live 2026-12-24: verify all PASS, four attacks refused, wildcard break-in reproduced and restored, Azure torn down; guide screenshots in |
+| T2·08 | [Zero-Downtime Azure App Deployments with Slots, Feature Flags and Release Gates](track2-devops-devsecops/08-zero-downtime-deployments/) | B · Pipelines | GitHub Free org (public repo), Azure test subscription (Owner); about $0.10 an hour while it runs | [interactive](https://jkayodeabusi.github.io/ms-network-security-lab/track2-devops-devsecops/08-zero-downtime-deployments/architecture/solution-report.html) | Built and checked offline 2026-12-24, not run live yet |
+| T2·09 | [Securing Packages and Build Provenance with Azure Artifacts and GitHub Attestations](track2-devops-devsecops/09-packages-build-provenance/) | B · Pipelines | GitHub Free org (public repos), Azure DevOps org connected to Entra ID, Azure test subscription (free identity) | [interactive](https://jkayodeabusi.github.io/ms-network-security-lab/track2-devops-devsecops/09-packages-build-provenance/architecture/solution-report.html) | Built and checked offline 2026-12-24, not run live yet |
+| T2·10 | [ARCH 2 · Designing Pipeline Trust Boundaries for GitHub Actions and Azure Pipelines](track2-devops-devsecops/10-pipeline-trust-boundaries/) | B · Pipelines | Nothing: a design, no deploy | [interactive](https://jkayodeabusi.github.io/ms-network-security-lab/track2-devops-devsecops/10-pipeline-trust-boundaries/architecture/solution-report.html) | Design complete |
 | T2·11 | Stopping Leaked Secrets with GitHub Secret Scanning and Push Protection | C · Guardrails in code | — | — | Coming soon |
 | T2·12 | Finding Code Vulnerabilities with GitHub CodeQL and Copilot Autofix | C · Guardrails in code | — | — | Coming soon |
 | T2·13 | Securing Open Source Dependencies with Dependabot and Dependency Review | C · Guardrails in code | — | — | Coming soon |

@@ -1,0 +1,20 @@
+# T2·09 Step 5 · A composite action: the question every deploy asks. Works on GitHub-hosted Linux, no build step, easy to read.
+name: Verify build
+description: Refuses a file unless Orrin's trusted build made it, from main, on a GitHub-hosted runner.
+inputs:
+  file: { description: The file to check, required: true }
+  repo: { description: "The repo it must come from, owner/name", required: true }
+  signer-workflow: { description: The only workflow allowed to have signed it, required: true }
+  token: { description: A token that can read attestations, required: true }
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        FILE: ${{ inputs.file }}
+        REPO: ${{ inputs.repo }}
+        SIGNER: ${{ inputs.signer-workflow }}
+        GH_TOKEN: ${{ inputs.token }}
+      run: |
+        sha256sum "$FILE"
+        gh attestation verify "$FILE" --repo "$REPO" --signer-workflow "$SIGNER" --source-ref refs/heads/main --deny-self-hosted-runners

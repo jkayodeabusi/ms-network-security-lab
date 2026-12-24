@@ -1,0 +1,39 @@
+# T2·08 · BREAK-IT ONLY. What someone writes at 2 a.m.: deploy, swap, no gate. The build is broken on purpose.
+# With the warm-up setting in place, App Service itself refuses the swap. Without it, the broken build goes live.
+name: panic-swap
+on: workflow_dispatch
+permissions: {}
+concurrency: { group: checkout-production, cancel-in-progress: false }
+defaults: { run: { shell: bash } }
+env: { RG: '${{ vars.AZURE_RESOURCE_GROUP }}', APP: '${{ vars.APP_NAME }}' }
+
+jobs:
+  swap:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: production
+    permissions: { id-token: write, contents: read }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Deploy a broken build to staging
+        run: |
+          echo '{ "version": "3", "needs": ["id","total_cents"], "broken": true }' > app/version.json
+          (cd app && zip -qr ../app.zip .)
+          az webapp deploy -g "$RG" -n "$APP" --slot staging --src-path app.zip --type zip --only-show-errors -o none
+          for i in {1..24}; do [ "$(curl -s "https://${{ vars.STAGING_HOST }}/version" | jq -r .version)" = 3 ] && break; sleep 5; done
+      - name: Swap, no questions asked
+        run: |
+          if az webapp deployment slot swap -g "$RG" -n "$APP" --slot staging --target-slot production --only-show-errors -o none; then
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://${{ vars.PRODUCTION_HOST }}/checkout"); echo "production /checkout answers $code"
+            if [ "$code" = 500 ]; then echo T208-BAD-BUILD-LIVE; fi
+          else
+            az webapp deployment slot swap -g "$RG" -n "$APP" --slot staging --target-slot production --action reset --only-show-errors -o none || true
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://${{ vars.PRODUCTION_HOST }}/checkout"); echo "production /checkout answers $code"
+            if [ "$code" = 200 ]; then echo T208-SWAP-REFUSED; fi
+          fi

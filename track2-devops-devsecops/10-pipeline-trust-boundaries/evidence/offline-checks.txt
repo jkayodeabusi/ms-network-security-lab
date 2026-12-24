@@ -1,0 +1,9 @@
+# 10-pipeline-trust-boundaries offline checks · 2026-12-24T14:44Z · Node v24.16.0
+## YAML / JSON parse (PyYAML 6.0.4)
+OK   design/boundaries.json
+yaml/json failures: 0
+## PowerShell parse (Windows PowerShell 5.1.26100.10248 parser)
+OK   GitHubLab.ps1
+ps1 failures: 0
+## actionlint
+no workflows in this lab

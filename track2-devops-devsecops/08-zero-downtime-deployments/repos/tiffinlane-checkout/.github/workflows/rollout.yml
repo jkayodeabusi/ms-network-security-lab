@@ -1,0 +1,38 @@
+# T2·08 · Step 5 · Who sees the new checkout. No build, no deploy, no swap.
+name: rollout
+on:
+  workflow_dispatch:
+    inputs:
+      percent: { description: Share of customers, type: choice, options: ['0', '5', '50', '100'], default: '5' }
+      enabled: { description: Untick to switch it off for everyone, type: boolean, default: true }
+permissions: {}
+concurrency: { group: new-checkout-flag, cancel-in-progress: false }
+defaults: { run: { shell: bash } }
+
+jobs:
+  rollout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: production
+    permissions: { id-token: write, contents: read }
+    env: { STORE: '${{ vars.FLAG_STORE }}', PERCENT: '${{ inputs.percent }}', ENABLED: '${{ inputs.enabled }}' }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24, package-manager-cache: false }
+      - uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Write the flag
+        run: |
+          jq -c --argjson p "$PERCENT" --argjson on "$ENABLED" '.enabled = $on | .conditions.client_filters[0].parameters.Audience.DefaultRolloutPercentage = $p' flags/new-checkout.json > flag.json
+          az appconfig kv set -n "$STORE" --auth-mode login --key .appconfig.featureflag/new-checkout --value "$(cat flag.json)" \
+            --content-type 'application/vnd.microsoft.appconfig.ff+json;charset=utf-8' --yes -o none
+      - name: Count who gets it
+        run: |
+          want=$PERCENT; [ "$ENABLED" = true ] || want=0
+          node gates/share.mjs "https://${{ vars.PRODUCTION_HOST }}" "$want"
+          if [ "$ENABLED" = true ]; then echo "T208-FLAG-$PERCENT"; else echo T208-FLAG-OFF; fi

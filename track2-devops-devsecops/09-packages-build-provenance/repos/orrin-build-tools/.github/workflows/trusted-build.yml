@@ -1,0 +1,92 @@
+# T2·09 Step 4 · The one build Orrin trusts. Product repos call it; they can't change it.
+# Three jobs, so the code that signs never runs next to code from a package:
+#   build    downloads packages and compiles. Can't sign.
+#   attest   signs. Runs nothing from the product repo.
+#   release  publishes the file and its evidence together, and locks them.
+name: trusted-build
+on:
+  workflow_call:
+    inputs:
+      feed-registry: { type: string, required: true }
+    secrets:
+      azure-client-id: { required: true }
+      azure-tenant-id: { required: true }
+    outputs:
+      version: { value: "${{ jobs.build.outputs.version }}" }
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions: { contents: read, id-token: write }
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      file: ${{ steps.version.outputs.file }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24 }
+      - name: Name it by date (CalVer)
+        id: version
+        env: { RUN: "${{ github.run_number }}" }
+        run: |
+          V="$(date -u +%Y.%-m.%-d)-$RUN"
+          { echo "version=$V"; echo "file=pump-console-$V.tgz"; } >> "$GITHUB_OUTPUT"
+      - uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
+        with:
+          client-id: ${{ secrets.azure-client-id }}
+          tenant-id: ${{ secrets.azure-tenant-id }}
+          allow-no-subscriptions: true      # it has no Azure role. It can only read one feed
+      - name: Get the packages, only what the lockfile says, and run none of their install scripts
+        env: { REGISTRY: "${{ inputs.feed-registry }}" }
+        run: |
+          TOKEN="$(az account get-access-token --resource 499b84ac-1321-427f-aa17-267ca6975798 --query accessToken -o tsv)"
+          echo "::add-mask::$TOKEN"
+          printf '%s:_authToken=%s\n' "${REGISTRY#https:}" "$TOKEN" > "$RUNNER_TEMP/npmrc"
+          NPM_CONFIG_USERCONFIG="$RUNNER_TEMP/npmrc" npm ci --ignore-scripts --no-audit --no-fund
+          rm "$RUNNER_TEMP/npmrc"; az logout
+      - name: Build
+        env: { VERSION: "${{ steps.version.outputs.version }}", FILE: "${{ steps.version.outputs.file }}" }
+        run: |
+          npm test
+          node scripts/build.mjs "$VERSION"
+          tar --sort=name --mtime='UTC 2026-01-01' --owner=0 --group=0 --numeric-owner -czf "$FILE" dist
+          sha256sum "$FILE"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: build, path: "${{ steps.version.outputs.file }}", if-no-files-found: error, retention-days: 7 }
+
+  attest:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions: { contents: read, id-token: write, attestations: write }
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: build }
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        id: attest
+        with: { subject-path: "${{ needs.build.outputs.file }}" }
+      - name: Keep the signed statement next to the file
+        env: { BUNDLE: "${{ steps.attest.outputs.bundle-path }}" }
+        run: cp "$BUNDLE" provenance.jsonl
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: provenance, path: provenance.jsonl, if-no-files-found: error, retention-days: 7 }
+
+  release:
+    needs: [build, attest]
+    runs-on: ubuntu-24.04
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { merge-multiple: true }
+      - name: Draft, attach, then publish. Publishing locks it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.build.outputs.version }}
+          FILE: ${{ needs.build.outputs.file }}
+        run: |
+          gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --title "$TAG" --notes "Built by trusted-build from $GITHUB_SHA"
+          gh release upload "$TAG" -R "$GITHUB_REPOSITORY" "$FILE" provenance.jsonl
+          gh release edit "$TAG" -R "$GITHUB_REPOSITORY" --draft=false
+          echo "T209-RELEASED"

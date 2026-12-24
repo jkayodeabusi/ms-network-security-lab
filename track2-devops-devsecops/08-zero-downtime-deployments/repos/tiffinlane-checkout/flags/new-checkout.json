@@ -1,0 +1,10 @@
+{
+  "id": "new-checkout",
+  "description": "The new checkout. Owner: checkout team. Remove by: two weeks after 100%.",
+  "enabled": true,
+  "conditions": {
+    "client_filters": [
+      { "name": "Microsoft.Targeting", "parameters": { "Audience": { "Users": [], "Groups": [{ "Name": "staff", "RolloutPercentage": 100 }], "DefaultRolloutPercentage": 0, "Exclusion": { "Users": [], "Groups": [] } } } }
+    ]
+  }
+}

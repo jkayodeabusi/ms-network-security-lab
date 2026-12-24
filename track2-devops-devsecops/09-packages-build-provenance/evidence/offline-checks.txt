@@ -1,0 +1,28 @@
+# 09-packages-build-provenance offline checks · 2026-12-24T14:44Z · Node v24.16.0
+## YAML / JSON parse (PyYAML 6.0.4)
+OK   bicep/bicepconfig.json
+OK   packages/dose-units/package.json
+OK   repos/orrin-build-tools/.github/workflows/trusted-build.yml
+OK   repos/orrin-build-tools/actions/verify-build/action.yml
+OK   repos/orrin-pump-console/package.json
+OK   repos/orrin-pump-console/.github/workflows/ai-suggestion.yml
+OK   repos/orrin-pump-console/.github/workflows/deploy.yml
+OK   repos/orrin-pump-console/.github/workflows/release.yml
+OK   repos/orrin-pump-console/.github/workflows/side-door.yml
+yaml/json failures: 0
+## PowerShell parse (Windows PowerShell 5.1.26100.10248 parser)
+OK   GitHubLab.ps1
+OK   approve-package.ps1
+OK   azure.ps1
+OK   break-it.ps1
+OK   deploy.ps1
+OK   run-moves.ps1
+OK   teardown.ps1
+OK   verify.ps1
+OK   config.psd1 (Import-PowerShellDataFile)
+ps1 failures: 0
+## actionlint
+actionlint exit: 0
+## bicep build
+OK   bicep/identity.bicep
+OK   bicep/main.bicep

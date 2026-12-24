@@ -1,0 +1,28 @@
+
+A · one box
+  a pull request on the poster site    → poster site, ticket app, station gates, the signature on a release
+  a stolen deploy identity, tier 3     → poster site, ticket app, station gates
+  a stolen deploy identity, tier 2     → poster site, ticket app, station gates
+  a bad package in a release build     → poster site, ticket app, station gates, the signature on a release
+
+B · everything locked
+  a pull request on the poster site    → nothing in production
+  a stolen deploy identity, tier 3     → poster site
+  a stolen deploy identity, tier 2     → ticket app
+  a bad package in a release build     → only its own file (which is signed and deployed later, so it still hurts)
+
+C · tiers
+  a pull request on the poster site    → nothing in production
+  a stolen deploy identity, tier 3     → poster site
+  a stolen deploy identity, tier 2     → ticket app
+  a bad package in a release build     → only its own file (which is signed and deployed later, so it still hurts)
+
+A month of runner minutes, before included minutes
+  A · one box (hosted, standard)   $832
+  B · everything locked            $1,665
+  C · tiers                        $633
+
+People waiting for approval in a month
+  A                                0 h (nobody asks)
+  B                                493 h (1184 approvals)
+  C                                10 h (24 approvals)

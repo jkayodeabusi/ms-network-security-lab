@@ -1,0 +1,14 @@
+# T2·09 Step 4 · The product's whole build: call the trusted one.
+name: release
+on: workflow_dispatch
+permissions: {}
+concurrency: { group: release, cancel-in-progress: false }
+jobs:
+  build:
+    permissions: { contents: write, id-token: write, attestations: write }
+    uses: __ORG__/orrin-build-tools/.github/workflows/trusted-build.yml@v1.0.0   # an immutable release: this tag can't move
+    with:
+      feed-registry: ${{ vars.FEED_REGISTRY }}
+    secrets:
+      azure-client-id: ${{ secrets.AZURE_CLIENT_ID }}
+      azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}

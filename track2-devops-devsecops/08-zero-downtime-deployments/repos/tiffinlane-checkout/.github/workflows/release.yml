@@ -1,0 +1,65 @@
+# T2·08 · One release, always in this order: database (add only) > staging > gate > swap > watch.
+# A hotfix uses this same file. It's a smaller change, not a shorter road.
+name: release
+on:
+  workflow_dispatch:
+    inputs:
+      version: { description: Which build, type: choice, options: ['1', '2'], default: '2' }
+      migrate: { description: Add the new column first, type: boolean, default: true }
+permissions: {}
+concurrency: { group: checkout-production, cancel-in-progress: false }   # one release at a time
+defaults: { run: { shell: bash } }
+env:
+  RG: ${{ vars.AZURE_RESOURCE_GROUP }}
+  APP: ${{ vars.APP_NAME }}
+  STORE: ${{ vars.FLAG_STORE }}
+  PRODUCTION: https://${{ vars.PRODUCTION_HOST }}
+  STAGING: https://${{ vars.STAGING_HOST }}
+  VERSION: ${{ inputs.version }}
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: { name: production, url: 'https://${{ vars.PRODUCTION_HOST }}' }
+    permissions: { id-token: write, contents: read }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24, package-manager-cache: false }
+      - uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: 1 · Database first, and only ADD
+        if: inputs.migrate && inputs.version == '2'
+        run: |
+          now=$(az appconfig kv show -n "$STORE" --auth-mode login --key orders-db:columns --query value -o tsv)
+          case ",$now," in *,total_cents,*) echo "already there: $now" ;; *)
+            az appconfig kv set -n "$STORE" --auth-mode login --key orders-db:columns --value "$now,total_cents" --yes -o none
+            echo "columns: $now,total_cents" ;; esac
+          echo T208-EXPANDED
+
+      - name: 2 · The new build goes to staging
+        run: |
+          if [ "$VERSION" = 1 ]; then needs='["id","total"]'; else needs='["id","total_cents"]'; fi
+          printf '{ "version": "%s", "needs": %s, "broken": false }\n' "$VERSION" "$needs" > app/version.json
+          (cd app && zip -qr ../app.zip .)
+          az webapp deploy -g "$RG" -n "$APP" --slot staging --src-path app.zip --type zip --only-show-errors -o none
+
+      - name: 3 · The gate asks staging
+        run: |
+          node gates/gate.mjs "$STAGING" --version "$VERSION" || { echo T208-GATE-STOPPED; exit 1; }
+          echo T208-GATE-PASSED
+
+      - name: 4 · Swap
+        run: az webapp deployment slot swap -g "$RG" -n "$APP" --slot staging --target-slot production --only-show-errors -o none
+
+      - name: 5 · Watch production, and swap back if it is bad
+        run: |
+          if node gates/gate.mjs "$PRODUCTION" --version "$VERSION"; then echo "T208-LIVE-V$VERSION"; exit 0; fi
+          az webapp deployment slot swap -g "$RG" -n "$APP" --slot staging --target-slot production --only-show-errors -o none
+          echo T208-ROLLED-BACK; exit 1
