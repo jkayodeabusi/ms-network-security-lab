@@ -2,7 +2,7 @@
 
 **Interactive version:** [open the solution report](https://jkayodeabusi.github.io/ms-network-security-lab/track2-devops-devsecops/01-github-enterprise-entra-sso-scim/architecture/solution-report.html). Pick a path or a phase, or play the story.
 
-> Status: built and checked offline on 2026-12-24 ([evidence](../evidence/)). **Not run in an enterprise yet.**
+> Status: the organization steps and the event hub **ran live on 2026-12-24** ([evidence](../evidence/)). **Not run in an enterprise yet.**
 
 ```mermaid
 flowchart LR

@@ -23,16 +23,33 @@ jobs:
           TOKEN="$(az account get-access-token --resource 499b84ac-1321-427f-aa17-267ca6975798 --query accessToken -o tsv)"
           echo "::add-mask::$TOKEN"
           printf '%s:_authToken=%s\n' "${REGISTRY#https:}" "$TOKEN" > "$RUNNER_TEMP/npmrc"
-          echo "NPM_CONFIG_USERCONFIG=$RUNNER_TEMP/npmrc" >> "$GITHUB_ENV"
+          export NPM_CONFIG_USERCONFIG="$RUNNER_TEMP/npmrc"                          # for this step
+          echo "NPM_CONFIG_USERCONFIG=$NPM_CONFIG_USERCONFIG" >> "$GITHUB_ENV"       # for the next one
           npm view semver@7.8.6 version --registry "$REGISTRY"
           echo "T209-APPROVED-PACKAGE-OK"
       - name: Now the suggestion
         run: |
-          grep '^registry=' .npmrc | sed 's#azure.com/[^/]*#azure.com/<org>#'
+          grep 'registry=' .npmrc | sed 's#azure.com/[^/]*#azure.com/<org>#'
           if npm install left-pad@1.3.0 --ignore-scripts --no-audit --no-fund --no-save --package-lock=false 2> npm.err; then
             echo "T209-PACKAGE-IN"
           else
             grep -oE 'E40[0-9]|ETARGET' npm.err | head -1
-            grep -qE 'E404|ETARGET' npm.err || { echo "failed for another reason"; exit 1; }
+            # A 404 only counts if it's about the suggestion. A 404 for our own package would be a broken setup, not a control
+            grep -E 'E?404|ETARGET|No matching' npm.err | grep -q 'left-pad' || { echo "failed for another reason"; exit 1; }
+            echo "refused: left-pad"
             echo "T209-PACKAGE-REFUSED"
           fi
+      - name: Skip the list and ask the whole feed. Is it the view that stops it, or the role?
+        env: { REGISTRY: "${{ vars.FEED_REGISTRY }}" }
+        run: |
+          FEED="${REGISTRY/@Release/}"
+          sed "s#@Release/#/#" "$NPM_CONFIG_USERCONFIG" >> "$NPM_CONFIG_USERCONFIG.feed"
+          export NPM_CONFIG_USERCONFIG="$NPM_CONFIG_USERCONFIG.feed"
+          npm pack semver@7.8.6 --registry "$FEED" > /dev/null        # already in the feed: a Reader may have it
+          if npm pack left-pad@1.3.0 --registry "$FEED" > /dev/null 2> feed.err; then
+            echo "T209-READER-LET-IT-IN"; exit 1
+          fi
+          grep -oE 'E40[0-9]|ETARGET' feed.err | head -1
+          sed -E 's#azure.com/[^/]*#azure.com/<org>#g' feed.err | grep -iE 'upstream|permission|left-pad' | head -3
+          grep -q 'left-pad' feed.err || { echo "failed for another reason"; exit 1; }
+          echo "T209-READER-REFUSED"

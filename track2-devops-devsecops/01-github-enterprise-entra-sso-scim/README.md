@@ -58,6 +58,7 @@ Your org name goes in `scripts/config.local.psd1` (git-ignored): `@{ Org = '<you
 ./scripts/apply-baseline.ps1                 # Step 4: snapshot, change, read back
 ./scripts/entra-provisioning-status.ps1      # Step 3, read-only, only after guide G3
 az deployment group create -g <rg> -f bicep/main.bicep    # Step 6, optional, bills by the hour
+./scripts/prove-stream-key.ps1 -ResourceGroup <rg>        # Step 6: what a leaked stream key can do
 ./scripts/leaver-audit.ps1                   # Step 9, read-only: needs state/roster.csv (guide G9)
 ./scripts/verify.ps1                         # PASS / FAIL / INFO / SKIP per step
 ./scripts/teardown.ps1                       # settings back from the snapshot
@@ -72,7 +73,7 @@ az deployment group create -g <rg> -f bicep/main.bicep    # Step 6, optional, bi
 | 3 | OIDC sign-in and SCIM with Entra | `scripts/entra-provisioning-status.ps1` (read-back) | [G3](guide/click-through.md#g3) |
 | 4 | Member privileges baseline | `scripts/apply-baseline.ps1` | [G4](guide/click-through.md#g4) |
 | 5 | Teams from Entra groups, custom repository role | portal only | [G5](guide/click-through.md#g5) |
-| 6 | Audit log streaming | `bicep/main.bicep` | [G6](guide/click-through.md#g6) |
+| 6 | Audit log streaming | `bicep/main.bicep`, `scripts/prove-stream-key.ps1` | [G6](guide/click-through.md#g6) |
 | 7 | Copilot enterprise policies | portal only | [G7](guide/click-through.md#g7) |
 | 8 | Break-glass: setup user and recovery codes | portal only | [G8](guide/click-through.md#g8) |
 | 9 | Break it: SAML without SCIM | `scripts/leaver-audit.ps1`, `tests/` | [break-it.md](break-it.md) |
@@ -89,5 +90,12 @@ az deployment group create -g <rg> -f bicep/main.bicep    # Step 6, optional, bi
 
 ## Tested
 
-Offline on 2026-12-24: every script, YAML/JSON and Bicep file parsed, and `tests/run-offline.ps1` 5 of 5
-([evidence](evidence/README.md)). **Not run against a GitHub org, an Entra tenant or Azure yet.**
+**Run live on 2026-12-24** ([evidence](evidence/README.md)): steps 1, 4 and 9 in a test GitHub organization on the Free plan, and step 6's
+Bicep in an Azure test subscription (created in under two minutes, deleted the same hour). `verify.ps1`: 8 PASS, 1 INFO, 4 SKIP.
+
+- **Internal repositories don't exist on the Free plan.** GitHub refuses that one setting, and the script says so and goes on.
+- **The stream key:** adding an event worked (201). Reading the hub's settings didn't (401).
+- **The leaver:** with a roster that says the only member has left, the audit finds them.
+
+**Not run: steps 2, 3, 5, 7, 8 and GitHub's side of step 6.** They need a GitHub Enterprise Cloud trial with managed users.
+Offline too: every file parsed, and `tests/run-offline.ps1` 5 of 5.

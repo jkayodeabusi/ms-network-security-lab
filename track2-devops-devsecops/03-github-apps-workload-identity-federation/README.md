@@ -9,7 +9,7 @@
 > **COST / LICENCE**
 > - GitHub part: runs in a **Free** org with private repos (a few Actions minutes from the free allowance).
 > - **Workload federation for GitHub Apps is a public preview** (2026-12): the pages and limits can change.
-> - Azure DevOps part (Step 8, optional): an Azure DevOps organization and an Azure subscription. No Azure resources are created.
+> - Azure DevOps part (Step 8, optional): an Azure DevOps organization and an Azure subscription. The practice connection creates one empty resource group. Free.
 
 > ⚠️ **Test organization only.** Step 2 changes an org-wide setting **by hand** (note the old value first). Step 7 uses a
 > **throwaway classic token that you make and delete**. The scripts never create, print or store a token.
@@ -52,6 +52,7 @@ node tests/policy-match.mjs                    # no sign-in: which runs would th
 ./scripts/deploy.ps1                           # Step 5: APP_CLIENT_ID variable
 ./scripts/prove-app.ps1                        # Step 6: the trusted workflow, and the copy that gets a 401
 ./scripts/replay-leak.ps1                      # Step 7: asks for your throwaway classic token, then waits while you do guide G2, then tries again (G7)
+./scripts/new-secret-connection.ps1 -Organization <url> -Project <name>          # Step 8, a connection to practise on
 ./scripts/convert-service-connections.ps1 -Organization <url> -Project <name>    # Step 8, lists only
 ./scripts/verify.ps1                           # PASS / FAIL / INFO / SKIP per step
 ./scripts/teardown.ps1                         # asks before each delete, then lists what to remove by hand
@@ -77,10 +78,12 @@ node tests/policy-match.mjs                    # no sign-in: which runs would th
 - **A federation policy can't reduce permissions** (facts F5). The workflow narrows its own token with `permission-contents: read`;
   the app itself must be small.
 - The inventory sees **names that look like tokens**. A token saved as `DEPLOY_THING` isn't counted.
-- `convert-service-connections.ps1` only converts connections Azure DevOps made itself. It hasn't been run.
+- `convert-service-connections.ps1` only converts connections Azure DevOps made itself.
 - Scanning for tokens that were already committed is T2·11's job.
 
 ## Tested
 
 Offline on 2026-12-24: PowerShell, YAML and JSON parsed; actionlint clean; policy model 6 of 6
-([evidence](evidence/README.md)). Steps 1 to 7 ran in a test GitHub org on 2026-12-24: all checks PASS. **Not run yet: Azure DevOps (step 8).**
+([evidence](evidence/README.md)). Steps 1 to 7 ran in a test GitHub org on 2026-12-24: all checks PASS.
+Step 8 ran the same day in a test Azure DevOps project: converted, taken back to the secret, converted again, and the same pipeline
+signed in first with `--password`, then with `--federated-token` ([both lines](evidence/live/pipeline-sign-in.txt)).

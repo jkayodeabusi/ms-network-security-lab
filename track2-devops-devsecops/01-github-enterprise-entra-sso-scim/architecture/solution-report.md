@@ -1,6 +1,6 @@
 # T2·01 · Setting Up a Secure GitHub Enterprise with Entra ID SSO and SCIM
 
-**Solution report** · status: **built and checked offline 2026-12-24** · **not run live yet** · output in [`../evidence/`](../evidence/)
+**Solution report** · status: **organization steps and event hub run live 2026-12-24** · **enterprise steps not run** · output in [`../evidence/`](../evidence/)
 
 | | |
 |---|---|
@@ -37,10 +37,10 @@
 | A | every script, JSON and Bicep file checked offline | PASS (2026-12-24; `evidence/offline-checks.txt`) |
 | B | leaver comparison on five sample cases | 5 of 5 (`evidence/leaver-offline.txt`) |
 | C | case A, SAML without SCIM | finds the leaver with 2 credentials (a model built from the docs) |
-| D | org baseline applied and read back | **not run** |
+| D | org baseline applied and read back | 6 of 7 settings; the seventh needs Enterprise (`evidence/live/scripts.txt`) |
 | E | Entra provisioning job healthy | **not run** (needs a GHEC trial) |
-| F | audit stream endpoint verified | **not run** |
-| G | leaver audit on a live org | **not run** |
+| F | the event hub and its send-only key | sends: 201; reads the settings: 401. GitHub's own stream **not run** (needs a GHEC trial) |
+| G | leaver audit on a live org | finds the member the roster says has left; finds nobody with the right roster |
 
 ## 4. Decisions and limits
 - [ADR-001](adr-001-managed-users-oidc.md): managed users on GitHub.com with OIDC.

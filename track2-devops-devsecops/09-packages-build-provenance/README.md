@@ -47,7 +47,7 @@ node --test tests/packages.test.mjs         # no sign-in: real npm against two s
 node scripts/judge-package.mjs semver 7.8.6 # no sign-in: the questions before a package gets in
 ./scripts/deploy.ps1 -WhatIf                # changes nothing
 ./scripts/deploy.ps1                        # Steps 1 to 4
-./scripts/run-moves.ps1                     # Steps 4 to 8, about 10 minutes
+./scripts/run-moves.ps1                     # Steps 4 to 8, about 3 minutes
 ./scripts/break-it.ps1 -Phase Open          # Step 9: one line in .npmrc. Asks first
 ./scripts/break-it.ps1 -Phase Restore       # do this right after
 ./scripts/verify.ps1                        # PASS / FAIL / INFO / SKIP per step
@@ -80,4 +80,10 @@ node scripts/judge-package.mjs semver 7.8.6 # no sign-in: the questions before a
 ## Tested
 
 Offline on 2026-12-24: Bicep compiles, PowerShell, YAML and JSON parsed, actionlint clean, npm and product tests 9 of 9
-([evidence](evidence/README.md)). **Not run live yet.**
+([evidence](evidence/README.md)). 
+
+**Run live on 2026-12-24** in test organizations ([evidence](evidence/live/)): every step PASS in `verify.ps1`. The live run changed the lab:
+
+- `.npmrc` got a second line for our own `@orrin` packages. Without it, the break-it failed for the wrong reason ([why](break-it.md)).
+- `ai-suggestion.yml` signs in before its first question, says **which** package was refused, and also asks the feed without the view.
+- The scripts wait for a new feed, can run twice, and no longer cut addresses at `&` on Windows.

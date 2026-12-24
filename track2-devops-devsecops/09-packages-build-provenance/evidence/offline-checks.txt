@@ -1,6 +1,7 @@
-# 09-packages-build-provenance offline checks · 2026-12-24T14:44Z · Node v24.16.0
+# 09-packages-build-provenance offline checks · 2026-12-24T23:49Z · Node v24.16.0
 ## YAML / JSON parse (PyYAML 6.0.4)
 OK   bicep/bicepconfig.json
+OK   evidence/live/bicep-deploy.json
 OK   packages/dose-units/package.json
 OK   repos/orrin-build-tools/.github/workflows/trusted-build.yml
 OK   repos/orrin-build-tools/actions/verify-build/action.yml
@@ -19,6 +20,7 @@ OK   deploy.ps1
 OK   run-moves.ps1
 OK   teardown.ps1
 OK   verify.ps1
+OK   config.local.psd1 (Import-PowerShellDataFile)
 OK   config.psd1 (Import-PowerShellDataFile)
 ps1 failures: 0
 ## actionlint

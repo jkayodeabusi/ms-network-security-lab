@@ -2,7 +2,7 @@
 
 **Interactive version:** [open the solution report](https://jkayodeabusi.github.io/ms-network-security-lab/track2-devops-devsecops/09-packages-build-provenance/architecture/solution-report.html). Pick a path or a phase, or play the story.
 
-> Status: built and checked offline on 2026-12-24 ([evidence](../evidence/)). **Not run live yet.**
+> Status: built, checked offline and **run live on 2026-12-24** ([evidence](../evidence/)).
 
 ```mermaid
 flowchart LR

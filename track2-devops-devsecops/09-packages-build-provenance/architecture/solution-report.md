@@ -1,6 +1,6 @@
 # T2·09 · Securing Packages and Build Provenance with Azure Artifacts and GitHub Attestations
 
-**Solution report** · status: **built and checked offline 2026-12-24, not run live yet** · output in [`../evidence/`](../evidence/)
+**Solution report** · status: **built and run live 2026-12-24** · output in [`../evidence/`](../evidence/)
 
 | | |
 |---|---|
@@ -31,9 +31,10 @@
 | A | Bicep, PowerShell, YAML, JSON; actionlint | PASS (2026-12-24; `evidence/offline-checks.txt`) |
 | B | real npm against an approved list and an open registry, on one machine | 9 of 9 (`evidence/npm-behaviour.txt`) |
 | C | the questions asked about two real packages | `semver` passes, `left-pad` is refused: deprecated (`evidence/approval-questions.txt`) |
-| D | a proven release deployed; one byte changed | not run live yet |
-| E | the side door | not run live yet |
-| F | the suggested package, before and after the one line | not run live yet |
+| D | a proven release deployed; one byte changed | deployed; refused (`evidence/live/moves.txt`) |
+| E | the side door | passes the repo check, fails the signer check (`evidence/live/moves.txt`) |
+| F | the suggested package, before and after the one line | refused, 404; installed; refused again (`evidence/live/suggestion-and-break-it.txt`) |
+| G | the whole feed, without the approved list | a Reader is refused too (same file) |
 
 ## 4. Decisions and limits
 - [ADR-001](adr-001-reader-view-trusted-build.md): builds read an approved list, and only one workflow may sign.

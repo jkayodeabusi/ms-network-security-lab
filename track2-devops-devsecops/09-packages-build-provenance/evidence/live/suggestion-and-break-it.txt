@@ -1,0 +1,34 @@
+=== 1. The suggestion, with the approved list
+T209-APPROVED-PACKAGE-OK
+registry=https://pkgs.dev.azure.com/<org>/_packaging/orrin-packages@Release/npm/registry/
+@orrin:registry=https://pkgs.dev.azure.com/<org>/_packaging/orrin-packages@Release/npm/registry/
+E404
+refused: left-pad
+T209-PACKAGE-REFUSED
+
+=== 2. The registry line changed
+T209-APPROVED-PACKAGE-OK
+registry=https://registry.npmjs.org/
+@orrin:registry=https://pkgs.dev.azure.com/<org>/_packaging/orrin-packages@Release/npm/registry/
+T209-PACKAGE-IN
+
+=== 3. The line restored
+T209-APPROVED-PACKAGE-OK
+registry=https://pkgs.dev.azure.com/<org>/_packaging/orrin-packages@Release/npm/registry/
+@orrin:registry=https://pkgs.dev.azure.com/<org>/_packaging/orrin-packages@Release/npm/registry/
+E404
+refused: left-pad
+T209-PACKAGE-REFUSED
+
+=== 4. The same, plus the whole feed without the view
+T209-APPROVED-PACKAGE-OK
+registry=https://pkgs.dev.azure.com/<org>/_packaging/orrin-packages@Release/npm/registry/
+@orrin:registry=https://pkgs.dev.azure.com/<org>/_packaging/orrin-packages@Release/npm/registry/
+E404
+refused: left-pad
+T209-PACKAGE-REFUSED
+E404
+npm error 404 Not Found - GET https://pkgs.dev.azure.com/<org>/_packaging/orrin-packages/npm/registry/left-pad - The package 'left-pad' was not found in feed 'orrin-packages'
+npm error 404  The requested resource 'left-pad@1.3.0' could not be found or you do not have permission to access it.
+T209-READER-REFUSED
+

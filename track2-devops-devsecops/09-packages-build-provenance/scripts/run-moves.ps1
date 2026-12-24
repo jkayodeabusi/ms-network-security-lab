@@ -2,10 +2,11 @@
 .SYNOPSIS
     T2·09 Steps 4 to 8 · one good release, then three that must be refused.
 .DESCRIPTION
-    Needs: gh with repo, workflow. About 10 minutes, nearly all of it waiting.
+    Needs: gh with repo, workflow. About 3 minutes, nearly all of it waiting.
+    -OnlySuggestion repeats step 8 alone. Every full run adds a release and two signed statements to the public log.
 #>
 [CmdletBinding()]
-param([switch] $IUnderstandThisIsNotATestOrg)
+param([switch] $OnlySuggestion, [switch] $IUnderstandThisIsNotATestOrg)
 
 . (Join-Path $PSScriptRoot '..\..\_common\GitHubLab.ps1')
 . (Join-Path $PSScriptRoot 'azure.ps1')
@@ -13,6 +14,13 @@ $cfg = Import-LabConfig -ScriptsDir $PSScriptRoot
 Assert-Gh -Scopes @('repo', 'workflow')
 Assert-TestOrg -Config $cfg -IUnderstandThisIsNotATestOrg:$IUnderstandThisIsNotATestOrg
 $repo = "$($cfg.Org)/$($cfg.AppRepo)"; $R = [ordered]@{ ran = (Get-Date).ToString('o') }
+if ($OnlySuggestion) {
+    $f = Join-Path $cfg.StateDir 'moves.json'; if (-not (Test-Path $f)) { throw 'Run ./run-moves.ps1 once without -OnlySuggestion first.' }
+    $m = Get-Content $f -Raw | ConvertFrom-Json
+    Write-Step '8' 'The package an assistant suggested'
+    $m.suggestion = Start-LabRun -Repo $repo -Workflow 'ai-suggestion.yml'; Write-Note "$($m.suggestion.conclusion): $($m.suggestion.marks -join ', ')"
+    $m | ConvertTo-Json -Depth 5 | Set-Content $f -Encoding UTF8; return
+}
 function Show($Run) { Write-Note "$($Run.conclusion): $($Run.marks -join ', ')" }
 
 Write-Step '4' 'The trusted build: approved packages in, a signed and locked release out'

@@ -1,0 +1,17 @@
+Note: The result may contain false positive predictions (noise).
+
+Resource and property changes are indicated with this symbol:
+  = Nochange
+
+The deployment will update the following scopes:
+
+Scope: /subscriptions/<id>
+
+  = resourceGroups/rg-t209-orrin [2024-03-01]
+
+Scope: /subscriptions/<id>/resourceGroups/rg-t209-orrin
+
+  = Microsoft.ManagedIdentity/userAssignedIdentities/id-t209-build [2023-01-31]
+  = Microsoft.ManagedIdentity/userAssignedIdentities/id-t209-build/federatedIdentityCredentials/orrin-pump-console-main [2023-01-31]
+
+Resource changes: 3 no change.

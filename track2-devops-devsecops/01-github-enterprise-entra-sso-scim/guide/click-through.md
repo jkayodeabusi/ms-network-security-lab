@@ -1,22 +1,12 @@
 # T2·01 · Click-through
 
 Each section has the same number as the script step and the video chip. Labels were checked against GitHub's docs and
-Microsoft Learn on 2026-12-24 (facts.md), **not yet against the live pages**. If a label differs, the **Where it lives**
-line says which area to search.
+Microsoft Learn on 2026-12-24 (facts.md). G1, G4, G6's Azure part and G9 were also checked on the live pages that day.
+If another label differs, the **Where it lives** line says which area to search.
 
-> **Screenshots: pending.** This lab hasn't run in an enterprise yet, so there are none to show. They're captured on the
-> first live run, before teardown, with names and IDs hidden.
-
-| Step | File to come | Shows |
-|---|---|---|
-| 01 | `img/t2-01-step-01-audit.png` | audit-org.ps1 output with the gaps |
-| 03 | `img/t2-01-step-03-oidc.png` · `…-provisioning.png` | Enable OIDC configuration; Entra provisioning job On |
-| 04 | `img/t2-01-step-04-member-privileges.png` | org member privileges after the baseline |
-| 05 | `img/t2-01-step-05-idp-group.png` | a team linked to an Entra group |
-| 06 | `img/t2-01-step-06-stream.png` | Log streaming, endpoint verified |
-| 07 | `img/t2-01-step-07-ai-controls.png` | AI controls: agents, models, MCP |
-| 08 | `img/t2-01-step-08-recovery.png` | Save your recovery codes (codes hidden) |
-| 09 | `img/t2-01-step-09-leaver.png` | leaver-audit.ps1 finding the disabled account |
+> **Screenshots:** from the live run on 2026-12-24 in a test organization on the Free plan, names and IDs hidden. The dark pictures are
+> the scripts' real output. **Still missing, because they need a GitHub Enterprise Cloud trial:** G2, G3, G5, G7, G8, and GitHub's own
+> side of G6.
 
 ---
 
@@ -26,6 +16,9 @@ line says which area to search.
 **Click path:** GitHub → your profile picture → **Organizations** → your test org → **People**.
 Look at the role column and at usernames you can't match to a person. `audit-org.ps1` reads the same list, plus what a
 member may do today.
+
+![The People page: one owner, and GitHub warns about it](img/g1-people.png)
+![The audit: five gaps](img/iac-audit.png)
 
 <a id="g2"></a>
 ## G2 · Create the enterprise with managed users  (step 2)
@@ -68,6 +61,13 @@ same values. With managed users, also stop members creating repositories in thei
 
 **Same thing as code:** `apply-baseline.ps1` (org level).
 
+![Before: a member can read every repo, and create new ones](img/g4-member-privileges-restored.png)
+![What the script would change](img/iac-baseline-whatif.png)
+![The script changes one setting at a time. Internal repositories need Enterprise](img/iac-baseline.png)
+![After: no permission, no new repos](img/g4-member-privileges.png)
+
+The "before" picture was taken after teardown put the settings back: they are the same values.
+
 <a id="g5"></a>
 ## G5 · Teams and a custom role  (step 5, portal only)
 
@@ -85,6 +85,16 @@ same values. With managed users, also stop members creating repositories in thei
 3. **GitHub → enterprise → Settings → Audit log → Log streaming → Configure stream → Azure Event Hubs**.
 4. Enter `github-audit` and the connection string → **Check endpoint** → **Save**.
 5. Rename a test repo, then look at the event hub's **Incoming Messages** metric.
+
+**Without an enterprise** you can still prove the key: `./scripts/prove-stream-key.ps1 -ResourceGroup <rg>` sends one test event.
+
+![What Bicep will create, before it does](img/iac-whatif.png)
+![The deployment in the portal: resource group → Deployments](img/iac-deployment.png)
+![The template Azure received](img/iac-template.png)
+![The key can only send](img/g6-policies.png)
+![The event hub](img/g6-hub.png)
+![One message arrived: our test event](img/g6-namespace.png)
+![A leaked key can add an event. It can not read the settings](img/iac-stream-key.png)
 
 <a id="g7"></a>
 ## G7 · Copilot policies  (step 7, portal only)
@@ -113,3 +123,6 @@ That code is now used up; note it on the sheet.
    record, or from the SAML identity shown on each member's page.
 2. Run `./scripts/leaver-audit.ps1`. Exit code 1 means someone needs removing.
 3. `state/` is git-ignored because the roster holds real names. Keep it there.
+
+![The roster says this person left, and GitHub still has them](img/iac-leaver.png)
+![Everything read back](img/iac-verify.png)

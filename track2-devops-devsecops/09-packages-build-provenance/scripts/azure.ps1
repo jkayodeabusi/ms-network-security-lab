@@ -33,7 +33,10 @@ $script:AdoResource = '499b84ac-1321-427f-aa17-267ca6975798'   # Azure DevOps it
 function Invoke-Ado {
     # One Azure DevOps REST call with your own az sign-in. The body goes through a file: PS 5.1 breaks the quotes otherwise.
     param([Parameter(Mandatory)] [string] $Url, [string] $Method = 'get', $Body, [switch] $AllowNotFound)
-    $a = @('rest', '--resource', $script:AdoResource, '--method', $Method, '--url', $Url)
+    # az is a .cmd on Windows: an & in an address would cut the command in two. So the part after ? goes in one by one
+    $u, $q = $Url -split '\?', 2
+    $a = @('rest', '--resource', $script:AdoResource, '--method', $Method, '--url', $u)
+    if ($q) { $a += '--url-parameters'; $a += @($q -split '&') }
     $f = $null
     try {
         if ($null -ne $Body) {
@@ -68,7 +71,10 @@ function Add-ToView {
     # Promote one version to the view. A promotion can't be taken back (facts F6).
     param([Parameter(Mandatory)] $Config, [Parameter(Mandatory)] [string] $Name, [Parameter(Mandatory)] [string] $Version)
     $u = "https://pkgs.dev.azure.com/$($Config.AdoOrg)/_apis/packaging/feeds/$($Config.Feed)/npm/$(Get-PackagePath $Name)/versions/${Version}?api-version=7.1"
-    $null = Invoke-Ado $u -Method patch -Body @{ views = @{ op = 'add'; path = '/views/-'; value = $Config.View } }
+    for ($i = 1; ; $i++) {   # a brand-new feed or version takes a moment to reach every part of Azure DevOps
+        try { $null = Invoke-Ado $u -Method patch -Body @{ views = @{ op = 'add'; path = '/views/-'; value = $Config.View } }; return }
+        catch { if ("$_" -notmatch 'Not Found|NotFound' -or $i -ge 12) { throw }; Start-Sleep -Seconds 10 }
+    }
 }
 function Start-LabRun {
     param([Parameter(Mandatory)] [string] $Repo, [Parameter(Mandatory)] [string] $Workflow, [hashtable] $Inputs = @{}, [int] $TimeoutSeconds = 900)

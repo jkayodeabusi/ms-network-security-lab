@@ -1,0 +1,24 @@
+What if: Performing the operation "Remove TypeData" on target "Name of the type that will be removed: System.Array".
+
+Name                  SignIn Issuer MadeBy    Shared
+----                  ------ ------ ------    ------
+larkfield-prod-reader SECRET -      Automatic  False
+
+
+
+What if: Performing the operation "convert from secret to workload identity federation" on target "larkfield-prod-reader".
+
+Name                  SignIn Issuer MadeBy    Shared
+----                  ------ ------ ------    ------
+larkfield-prod-reader SECRET -      Automatic  False
+
+
+
+  OK  larkfield-prod-reader now signs in with federation. Run azure-pipelines/smoke-test.yml, then delete the old secret after 7 days.
+
+Name                  SignIn Issuer MadeBy    Shared
+----                  ------ ------ ------    ------
+larkfield-prod-reader SECRET -      Automatic  False
+
+
+

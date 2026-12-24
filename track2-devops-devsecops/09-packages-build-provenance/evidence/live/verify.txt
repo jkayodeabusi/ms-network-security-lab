@@ -1,0 +1,20 @@
+
+Step Check                                                               Result Detail
+---- -----                                                               ------ ------
+1    one public source, npmjs, only through the feed                     PASS
+2    the Release view holds the approved list and nothing else           PASS   @orrin/dose-units@1.2.0, semver@7.8.6
+3    the build is Feed Reader, so it cannot let packages in              PASS   reader
+4    orrin-build-tools: releases are immutable                           PASS
+4    orrin-pump-console: releases are immutable                          PASS
+4    trusted build: signed and released                                  PASS   2026.12.24-1
+5    proven build: deployed                                              PASS
+6    one byte changed: refused                                           PASS
+7    side door: passes the repo check, fails the workflow check          PASS
+8    the whole feed, without the list: a Reader still cannot bring it in PASS
+8    unapproved package: refused, approved one: fine                     PASS
+9    one line in .npmrc: the package got in                              PASS
+9    line restored: refused again                                        PASS
+
+
+
+All checks PASS (INFO/SKIP lines are evidence, not failures).

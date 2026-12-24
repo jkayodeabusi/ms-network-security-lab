@@ -93,4 +93,22 @@ step is allowed to fail so the next step can report it. Open the step to see the
 3. Under **Security**, don't grant access to all pipelines.
 4. Going back: **seven days**. After that, delete the old secret from the app registration.
 
-**As code:** `convert-service-connections.ps1` lists all of them; `-Convert <name>` changes one.
+5. **Look at the role.** Manage service connection roles. In our run Azure DevOps gave the connection **Contributor**, although we had
+   called it `larkfield-prod-reader`. A name isn't a permission: lower it to what the pipeline needs.
+
+![Before: Azure DevOps offers Convert](img/g8-connection-secret.png)
+![After: federated, with a way back](img/g8-connection-federated.png)
+![The list shows how each connection signs in](img/g8-connections.png)
+![The smoke test in Azure Repos](img/g8-code.png)
+![Three runs, all green](img/g8-pipeline-runs.png)
+![Run 1 signs in with a password](img/g8-run-secret.png)
+![Run 3, after the conversion](img/g8-run-federated.png)
+![The two sign-in lines side by side](img/iac-login.png)
+
+**As code:** `new-secret-connection.ps1` makes one to practise on. `convert-service-connections.ps1` lists all of them; `-Convert <name>`
+changes one, and `-Back` returns it to its secret.
+
+![List, convert, list again](img/iac-convert.png)
+
+**Wait for it.** Our first conversion was accepted at once, but the next run, seconds later, **still used the password**. The script now
+reads the connection back before it says OK. Green doesn't mean converted: look at the sign-in line in the log.

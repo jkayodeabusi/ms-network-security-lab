@@ -34,6 +34,7 @@ else {
     Add-Bool '5' 'proven build: deployed' (@($m.deploy.marks) -contains 'T209-DEPLOYED')
     Add-Bool '6' 'one byte changed: refused' (@($m.tamper.marks) -contains 'T209-DEPLOY-REFUSED' -and @($m.tamper.marks) -notcontains 'T209-DEPLOYED')
     Add-Bool '7' 'side door: passes the repo check, fails the workflow check' (@($m.sideDoor.marks) -contains 'T209-REPO-CHECK-PASSED' -and @($m.sideDoor.marks) -contains 'T209-SIDE-DOOR-REFUSED')
+    Add-Bool '8' 'the whole feed, without the list: a Reader still cannot bring it in' (@($m.suggestion.marks) -contains 'T209-READER-REFUSED')
     Add-Bool '8' 'unapproved package: refused, approved one: fine' (@($m.suggestion.marks) -contains 'T209-PACKAGE-REFUSED' -and @($m.suggestion.marks) -contains 'T209-APPROVED-PACKAGE-OK')
 }
 $open = Read-State 'break-it-Open.json'; $back = Read-State 'break-it-Restore.json'

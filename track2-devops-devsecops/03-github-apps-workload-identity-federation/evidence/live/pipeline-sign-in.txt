@@ -1,0 +1,5 @@
+run 1, before:
+/usr/bin/az login --service-principal -u *** --password=*** --tenant <tenant> --allow-no-subscriptions
+
+run 3, after:
+/usr/bin/az login --service-principal -u *** --tenant <tenant> --allow-no-subscriptions --federated-token ***

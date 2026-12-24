@@ -1,0 +1,33 @@
+
+Step 1 · The feed orrin-packages: one upstream (npmjs) and a Release view
+
+Step 2 · The approved list: one public package, one of our own
+  ..  {
+  ..    "name": "semver",
+  ..    "ok": true,
+  ..    "reasons": [],
+  ..    "facts": {
+  ..      "version": "7.8.6",
+  ..      "age": 52,
+  ..      "first": 5794,
+  ..      "maintainers": 4,
+  ..      "provenance": true,
+  ..      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw=="
+  ..    }
+  ..  }
+  OK  semver@7.8.6 is in the Release view
+  OK  @orrin/dose-units@1.2.0 is ours, and in the Release view
+
+Step 4a · The trusted build in <test-org>/orrin-build-tools, as an immutable release
+  OK  created <test-org>/orrin-build-tools (public)
+  OK  pushed <test-org>/orrin-build-tools @ 09412c1
+  OK  v1.0.0 is locked
+
+Step 3 · The build identity: no password, no Azure role, Feed Reader and nothing more
+  OK  created <test-org>/orrin-pump-console (public)
+  OK  pushed <test-org>/orrin-pump-console @ 587ac13
+  OK  id-t209-build is Feed Reader: it can use the list, not add to it
+
+Step 4b · The product repo <test-org>/orrin-pump-console, with a lockfile made from the approved list
+  OK  pushed <test-org>/orrin-pump-console @ eb68f1e
+  OK  <test-org>/orrin-pump-console is ready. Next: ./run-moves.ps1

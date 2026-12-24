@@ -1,0 +1,31 @@
+
+Name                  SignIn    Issuer MadeBy    Shared
+----                  ------    ------ ------    ------
+larkfield-prod-reader Federated Entra  Automatic  False
+
+
+
+  OK  larkfield-prod-reader is back on its secret (after 6 seconds).
+
+Name                  SignIn Issuer MadeBy    Shared
+----                  ------ ------ ------    ------
+larkfield-prod-reader SECRET -      Automatic  False
+
+
+
+
+Name                  SignIn Issuer MadeBy    Shared
+----                  ------ ------ ------    ------
+larkfield-prod-reader SECRET -      Automatic  False
+
+
+
+  OK  larkfield-prod-reader now signs in with federation (after 6 seconds). You can go back until 2026-12-31T23:23:55.5405845Z.
+  ..  Run azure-pipelines/smoke-test.yml. When it is green, delete the old secret from the app registration.
+
+Name                  SignIn    Issuer MadeBy    Shared
+----                  ------    ------ ------    ------
+larkfield-prod-reader Federated Entra  Automatic  False
+
+
+

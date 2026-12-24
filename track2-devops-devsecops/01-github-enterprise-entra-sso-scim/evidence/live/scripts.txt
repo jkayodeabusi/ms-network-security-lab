@@ -1,0 +1,138 @@
+=== run-before ===
+PASS  A. personal accounts, SAML only: Tomas left, nobody removed him
+      found: dev-tomas:LEAVER-STILL-HAS-ACCESS:2
+PASS  B. personal accounts, SAML + org SCIM: Tomas is removed from the org
+      found: nobody
+PASS  C. managed users + SCIM: Tomas's account is suspended
+      found: nobody
+PASS  D. a personal account was 'just added to the org'
+      found: gh-coolcoder77:UNKNOWN-MEMBER:0
+PASS  E. login case differs between Entra and GitHub
+      found: DEV-TOMAS:LEAVER-STILL-HAS-ACCESS:0
+failures: 0 of 5
+
+Step 1 · Audit <test-org> (read-only)
+
+Step Check                                    Result Detail
+---- -----                                    ------ ------
+1    plan                                     INFO   free
+1    two-factor required                      INFO   False
+1    default_repository_permission            INFO   now 'read', baseline 'none'  <- gap
+1    deploy_keys_enabled_for_repositories     INFO   now 'False', baseline 'False'
+1    members_can_create_internal_repositories INFO   now 'False', baseline 'True'  <- gap
+1    members_can_create_private_repositories  INFO   now 'True', baseline 'False'  <- gap
+1    members_can_create_public_pages          INFO   now 'True', baseline 'False'  <- gap
+1    members_can_create_public_repositories   INFO   now 'True', baseline 'False'  <- gap
+1    members_can_fork_private_repositories    INFO   now 'False', baseline 'False'
+1    members / owners                         INFO   1 / 1
+1    outside collaborators                    INFO   0
+1    credentials authorized through SSO       INFO   0
+
+
+
+All checks PASS (INFO/SKIP lines are evidence, not failures).
+What if: Performing the operation "Remove TypeData" on target "Name of the type that will be removed: System.Array".
+
+Step 4 · Member privileges on <test-org>
+What if: Performing the operation "save the current settings" on target "…\01-github-enterprise-entra-sso-scim\state\org-before.json".
+What if: Performing the operation "'read' -> 'none'" on target "<test-org> · default_repository_permission".
+  ..  deploy_keys_enabled_for_repositories already 'False'
+What if: Performing the operation "'False' -> 'True'" on target "<test-org> · members_can_create_internal_repositories".
+What if: Performing the operation "'True' -> 'False'" on target "<test-org> · members_can_create_private_repositories".
+What if: Performing the operation "'True' -> 'False'" on target "<test-org> · members_can_create_public_pages".
+What if: Performing the operation "'True' -> 'False'" on target "<test-org> · members_can_create_public_repositories".
+  ..  members_can_fork_private_repositories already 'False'
+=== run-baseline ===
+
+Step 4 · Member privileges on <test-org>
+  OK  snapshot saved: …\01-github-enterprise-entra-sso-scim\state\org-before.json
+  OK  default_repository_permission = none
+  ..  deploy_keys_enabled_for_repositories already 'False'
+WARNING: members_can_create_internal_repositories NOT AVAILABLE here: gh api PATCH orgs/<test-org> failed: gh:
+This organization does not support internal repositories. (Validation Failed)
+{"message":"Validation Failed","errors":"This organization does not support internal
+repositories.","documentation_url":"https://docs.github.com/rest/orgs/orgs#update-an-organization","status":"422"}
+  OK  members_can_create_private_repositories = False
+  OK  members_can_create_public_pages = False
+  OK  members_can_create_public_repositories = False
+  ..  members_can_fork_private_repositories already 'False'
+=== run-key ===
+
+Step Check                                Result Detail
+---- -----                                ------ ------
+6    the key can add an event             PASS   HTTP 201
+6    the key cannot read the hub settings PASS   HTTP 401
+
+
+
+All checks PASS (INFO/SKIP lines are evidence, not failures).
+=== run-leaver-left ===
+
+Step 9 · Leavers with access to <test-org>
+  ..  1 members read; 0 authorized credentials read
+
+Login        Finding                 Credentials Types
+-----        -------                 ----------- -----
+<you> LEAVER-STILL-HAS-ACCESS           0
+
+
+
+1 account(s) to remove. This script never removes anyone: fix the source (SCIM), then the account.
+=== run-leaver ===
+
+Step 9 · Leavers with access to <test-org>
+  ..  1 members read; 0 authorized credentials read
+  OK  every member is an enabled person in Entra
+=== run-verify ===
+
+Step Check                                    Result Detail
+---- -----                                    ------ ------
+1    audit ran                                PASS   audit-org.ps1
+3    Entra provisioning job healthy           SKIP   needs GHEC + Entra: guide G3, then entra-provisioning-status.ps1
+4    default_repository_permission            PASS   none
+4    deploy_keys_enabled_for_repositories     PASS   False
+4    members_can_create_internal_repositories INFO   not available on plan 'free'
+4    members_can_create_private_repositories  PASS   False
+4    members_can_create_public_pages          PASS   False
+4    members_can_create_public_repositories   PASS   False
+4    members_can_fork_private_repositories    PASS   False
+6    audit log stream                         SKIP   set Enterprise in config.local.psd1 (GHEC trial)
+7    Copilot enterprise policies              SKIP   settings page only: guide G7
+8    recovery codes stored offline            SKIP   a person confirms this: guide G8
+9    no leaver or unknown account has access  PASS   0 of 1 members
+
+
+
+All checks PASS (INFO/SKIP lines are evidence, not failures).
+=== run-teardown ===
+What if: Performing the operation "Remove TypeData" on target "Name of the type that will be removed: System.Array".
+What if: Performing the operation "back to 'True'" on target "<test-org> � members_can_create_public_repositories".
+What if: Performing the operation "back to 'read'" on target "<test-org> � default_repository_permission".
+What if: Performing the operation "back to 'True'" on target "<test-org> � members_can_create_public_pages".
+What if: Performing the operation "back to 'True'" on target "<test-org> � members_can_create_private_repositories".
+  OK  members_can_create_public_repositories = True
+  OK  default_repository_permission = read
+  OK  members_can_create_public_pages = True
+  OK  members_can_create_private_repositories = True
+  OK  org settings restored (snapshot 2026-12-24T18:16:44.3413700-05:00)
+
+Step 1 � Audit <test-org> (read-only)
+
+Step Check                                    Result Detail
+---- -----                                    ------ ------
+1    plan                                     INFO   free
+1    two-factor required                      INFO   False
+1    default_repository_permission            INFO   now 'read', baseline 'none'  <- gap
+1    deploy_keys_enabled_for_repositories     INFO   now 'False', baseline 'False'
+1    members_can_create_internal_repositories INFO   now 'False', baseline 'True'  <- gap
+1    members_can_create_private_repositories  INFO   now 'True', baseline 'False'  <- gap
+1    members_can_create_public_pages          INFO   now 'True', baseline 'False'  <- gap
+1    members_can_create_public_repositories   INFO   now 'True', baseline 'False'  <- gap
+1    members_can_fork_private_repositories    INFO   now 'False', baseline 'False'
+1    members / owners                         INFO   1 / 1
+1    outside collaborators                    INFO   0
+1    credentials authorized through SSO       INFO   0
+
+
+
+All checks PASS (INFO/SKIP lines are evidence, not failures).

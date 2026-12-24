@@ -1,6 +1,6 @@
 # T2·03 · Replacing Personal Access Tokens with GitHub Apps and Workload Identity Federation
 
-**Solution report** · status: **built and checked offline 2026-12-24** · **steps 1 to 7 run live the same day; Azure DevOps not run** · output in [`../evidence/`](../evidence/)
+**Solution report** · status: **built and checked offline 2026-12-24** · **run live the same day, Azure DevOps included** · output in [`../evidence/`](../evidence/)
 
 | | |
 |---|---|
@@ -36,7 +36,7 @@ Then restrict classic tokens, one organization at a time.
 | C | trusted run: 1 repo, ledger read, notes refused, write refused | PASS (2026-12-24; `evidence/prove-app.json`) |
 | D | untrusted copy: no token | HTTP 401 (2026-12-24; `evidence/prove-app.json`) |
 | E | leaked classic token, allowed then restricted | 200/200, then 403/403 (2026-12-24; `evidence/leak-*.json`) |
-| F | service connection converted and smoke-tested | **not run** |
+| F | service connection converted and smoke-tested | password before, federated token after; the way back works too (`evidence/live/`) |
 
 ## 4. Decisions and limits
 - [ADR-001](adr-001-app-federation-no-key.md): an app with federation, no private key.

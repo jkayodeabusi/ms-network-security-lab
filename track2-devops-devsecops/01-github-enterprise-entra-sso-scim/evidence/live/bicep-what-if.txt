@@ -1,0 +1,53 @@
+WARNING: A new Bicep release is available: v0.50.24. Upgrade now by running "az bicep upgrade".
+Note: The result may contain false positive predictions (noise).
+You can help us improve the accuracy of the result by opening an issue here: https://aka.ms/WhatIfIssues
+NOTICE! - Want to get What-if without noise? Move to Deployment Stacks What-If https://aka.ms/stackswhatifGA
+
+Resource and property changes are indicated with this symbol:
+  + Create
+
+The deployment will update the following scope:
+
+Scope: /subscriptions/<id>/resourceGroups/rg-t201-larkfield
+
+  + Microsoft.EventHub/namespaces/ehns-ghaudit-o256o4avhgxho [2024-01-01]
+
+      apiVersion:                   "2024-01-01"
+      id:                           "/subscriptions/<id>/resourceGroups/rg-t201-larkfield/providers/Microsoft.EventHub/namespaces/ehns-ghaudit-o256o4avhgxho"
+      location:                     "eastus2"
+      name:                         "ehns-ghaudit-o256o4avhgxho"
+      properties.disableLocalAuth:  false
+      properties.minimumTlsVersion: "1.2"
+      sku.capacity:                 1
+      sku.name:                     "Standard"
+      tags.lab:                     "ms-security-lab-t201"
+      type:                         "Microsoft.EventHub/namespaces"
+
+  + Microsoft.EventHub/namespaces/ehns-ghaudit-o256o4avhgxho/eventhubs/github-audit [2024-01-01]
+
+      apiVersion:                                           "2024-01-01"
+      id:                                                   "/subscriptions/<id>/resourceGroups/rg-t201-larkfield/providers/Microsoft.EventHub/namespaces/ehns-ghaudit-o256o4avhgxho/eventhubs/github-audit"
+      name:                                                 "github-audit"
+      properties.partitionCount:                            2
+      properties.retentionDescription.cleanupPolicy:        "Delete"
+      properties.retentionDescription.retentionTimeInHours: 168
+      type:                                                 "Microsoft.EventHub/namespaces/eventhubs"
+
+  + Microsoft.EventHub/namespaces/ehns-ghaudit-o256o4avhgxho/eventhubs/github-audit/authorizationRules/github-send [2024-01-01]
+
+      apiVersion:  "2024-01-01"
+      id:          "/subscriptions/<id>/resourceGroups/rg-t201-larkfield/providers/Microsoft.EventHub/namespaces/ehns-ghaudit-o256o4avhgxho/eventhubs/github-audit/authorizationRules/github-send"
+      name:        "github-send"
+      properties.rights: [
+        0: "Send"
+      ]
+      type:        "Microsoft.EventHub/namespaces/eventhubs/authorizationRules"
+
+  + Microsoft.EventHub/namespaces/ehns-ghaudit-o256o4avhgxho/eventhubs/github-audit/consumergroups/siem [2024-01-01]
+
+      apiVersion: "2024-01-01"
+      id:         "/subscriptions/<id>/resourceGroups/rg-t201-larkfield/providers/Microsoft.EventHub/namespaces/ehns-ghaudit-o256o4avhgxho/eventhubs/github-audit/consumergroups/siem"
+      name:       "siem"
+      type:       "Microsoft.EventHub/namespaces/eventhubs/consumergroups"
+
+Resource changes: 4 to create.

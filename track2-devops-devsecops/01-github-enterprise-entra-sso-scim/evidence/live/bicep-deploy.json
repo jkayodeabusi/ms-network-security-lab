@@ -1,0 +1,18 @@
+{
+  "out": {
+    "eventHubName": {
+      "type": "String",
+      "value": "github-audit"
+    },
+    "keyLocation": {
+      "type": "String",
+      "value": "Portal > Event Hubs namespace > Event Hubs > github-audit > Shared access policies > github-send"
+    },
+    "namespaceName": {
+      "type": "String",
+      "value": "ehns-ghaudit-o256o4avhgxho"
+    }
+  },
+  "state": "Succeeded",
+  "took": "PT1M55.9436017S"
+}

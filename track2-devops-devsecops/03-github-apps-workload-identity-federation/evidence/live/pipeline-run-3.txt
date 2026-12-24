@@ -1,0 +1,44 @@
+2026-12-24T23:24:16.2907576Z ##[section]Starting: Who am I in Azure?
+2026-12-24T23:24:16.2928231Z ==============================================================================
+2026-12-24T23:24:16.2928530Z Task         : Azure CLI
+2026-12-24T23:24:16.2928736Z Description  : Run Azure CLI commands against an Azure subscription in a PowerShell Core/Shell script when running on Linux agent or PowerShell/PowerShell Core/Batch script when running on Windows agent.
+2026-12-24T23:24:16.2929141Z Version      : 2.285.1
+2026-12-24T23:24:16.2929352Z Author       : Microsoft Corporation
+2026-12-24T23:24:16.2929549Z Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/deploy/azure-cli
+2026-12-24T23:24:16.2929803Z ==============================================================================
+2026-12-24T23:24:16.4465385Z [Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+2026-12-24T23:24:16.6690010Z [command]/usr/bin/az version
+2026-12-24T23:24:18.4230680Z {
+2026-12-24T23:24:18.4259230Z   "azure-cli": "2.94.1",
+2026-12-24T23:24:18.4267387Z   "azure-cli-core": "2.94.1",
+2026-12-24T23:24:18.4269180Z   "azure-cli-telemetry": "1.1.0",
+2026-12-24T23:24:18.4288958Z   "extensions": {
+2026-12-24T23:24:18.4308817Z     "azure-devops": "1.0.12"
+2026-12-24T23:24:18.4309899Z   }
+2026-12-24T23:24:18.4328631Z }
+2026-12-24T23:24:18.6542161Z Setting AZURE_CONFIG_DIR env variable to: /home/runner/work/_temp/.azclitask-CTvHqm
+2026-12-24T23:24:18.6560661Z Setting active cloud to: AzureCloud
+2026-12-24T23:24:18.6568857Z [command]/usr/bin/az cloud set -n AzureCloud
+2026-12-24T23:24:20.5873250Z [command]/usr/bin/az login --service-principal -u *** --tenant <id> --allow-no-subscriptions --federated-token ***
+2026-12-24T23:24:21.6358405Z [
+2026-12-24T23:24:21.6383455Z   {
+2026-12-24T23:24:21.6415195Z     "cloudName": "AzureCloud",
+2026-12-24T23:24:21.6438867Z     "homeTenantId": "<id>",
+2026-12-24T23:24:21.6458806Z     "id": "<id>",
+2026-12-24T23:24:21.6478859Z     "isDefault": true,
+2026-12-24T23:24:21.6512149Z     "managedByTenants": [],
+2026-12-24T23:24:21.6526471Z     "name": "Azure subscription 1",
+2026-12-24T23:24:21.6548711Z     "state": "Enabled",
+2026-12-24T23:24:21.6558723Z     "tenantId": "<id>",
+2026-12-24T23:24:21.6568736Z     "user": {
+2026-12-24T23:24:21.6584504Z       "name": "***",
+2026-12-24T23:24:21.6617404Z       "type": "servicePrincipal"
+2026-12-24T23:24:21.6628599Z     }
+2026-12-24T23:24:21.6638608Z   }
+2026-12-24T23:24:21.6649096Z ]
+2026-12-24T23:24:21.6650471Z [command]/usr/bin/az account set --subscription <id>
+2026-12-24T23:24:22.0767331Z [command]/usr/bin/bash /home/runner/work/_temp/azureclitaskscript1798154656663.sh
+2026-12-24T23:24:22.3940752Z servicePrincipal
+2026-12-24T23:24:22.4409271Z
+2026-12-24T23:24:22.4619134Z [command]/usr/bin/az account clear
+2026-12-24T23:24:23.2605879Z ##[section]Finishing: Who am I in Azure?

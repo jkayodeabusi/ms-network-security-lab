@@ -30,7 +30,9 @@ if (-not $feed -and $PSCmdlet.ShouldProcess($cfg.Feed, 'create the feed')) {
         name = $cfg.Feed; description = 'ms-network-security-lab T2·09 (safe to delete)'; upstreamEnabled = $true; hideDeletedPackageVersions = $true
         upstreamSources = @(@{ name = 'npmjs'; protocol = 'npm'; location = 'https://registry.npmjs.org/'; upstreamSourceType = 'public' })
     }
-    $views = @((Invoke-Ado "$feeds/$($cfg.Feed)/views?api-version=7.1").value | ForEach-Object name)
+    # A new feed isn't readable at once: the first read, a second later, can answer "doesn't exist"
+    for ($i = 1; -not ($v = Invoke-Ado "$feeds/$($cfg.Feed)/views?api-version=7.1" -AllowNotFound); $i++) { if ($i -ge 12) { throw 'The new feed is still not readable. Run this again.' }; Start-Sleep -Seconds 5 }
+    $views = @($v.value | ForEach-Object name)
     if ($views -notcontains $cfg.View) { $null = Invoke-Ado "$feeds/$($cfg.Feed)/views?api-version=7.1" -Method post -Body @{ name = $cfg.View; type = 'release'; visibility = 'collection' } }
     Write-Ok 'feed ready'
 }
@@ -40,7 +42,7 @@ if ($PSCmdlet.ShouldProcess('semver and @orrin/dose-units', 'check, save and pro
     foreach ($p in $cfg.Approved) { & (Join-Path $PSScriptRoot 'approve-package.ps1') -Name $p.Name -Version $p.Version -Confirm:$false }
     $reg = Get-FeedRegistry $cfg; $own = Get-Content (Join-Path $root 'packages\dose-units\package.json') -Raw | ConvertFrom-Json
     Push-Location (Join-Path $root 'packages\dose-units')
-    try { try { $null = Invoke-Npm @('publish', '--registry', $reg) -Registry $reg } catch { if ("$_" -notmatch '409|already') { throw }; Write-Note 'already published: a version can never be replaced' } } finally { Pop-Location }
+    try { try { $null = Invoke-Npm @('publish', '--registry', $reg) -Registry $reg } catch { if ("$_" -notmatch '409|already|previously published') { throw }; Write-Note 'already published: a version can never be replaced' } } finally { Pop-Location }
     Add-ToView -Config $cfg -Name $own.name -Version $own.version
     Write-Ok "$($own.name)@$($own.version) is ours, and in the $($cfg.View) view"
 }

@@ -1,0 +1,11 @@
+{
+  "duration": "PT9.4100917S",
+  "name": "t209",
+  "resources": [
+    "/subscriptions/<id>/resourceGroups/rg-t209-orrin",
+    "/subscriptions/<id>/resourceGroups/rg-t209-orrin/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-t209-build",
+    "/subscriptions/<id>/resourceGroups/rg-t209-orrin/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-t209-build/federatedIdentityCredentials/orrin-pump-console-main"
+  ],
+  "state": "Succeeded",
+  "time": "2026-12-24T23:43:05.478239+00:00"
+}

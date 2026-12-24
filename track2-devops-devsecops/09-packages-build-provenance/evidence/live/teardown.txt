@@ -1,0 +1,4 @@
+  OK  removed from Azure DevOps
+  OK  deleted rg-t209-orrin
+
+Read back: resource group exists = False. The feed and both repos are still there and free.
