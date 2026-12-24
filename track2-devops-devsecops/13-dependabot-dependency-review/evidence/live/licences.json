@@ -1,0 +1,63 @@
+{
+    "total":  677,
+    "unknown":  [
+
+                ],
+    "notAllowed":  [
+                       {
+                           "name":  "lodash.isinteger",
+                           "version":  "4.0.4",
+                           "licence":  "CC0-1.0 AND MIT"
+                       },
+                       {
+                           "name":  "lodash.isplainobject",
+                           "version":  "4.0.6",
+                           "licence":  "CC0-1.0 AND MIT"
+                       },
+                       {
+                           "name":  "lodash.includes",
+                           "version":  "4.3.0",
+                           "licence":  "CC0-1.0 AND MIT"
+                       },
+                       {
+                           "name":  "xmlbuilder",
+                           "version":  "11.0.1",
+                           "licence":  "LicenseRef-scancode-unicode AND MIT"
+                       },
+                       {
+                           "name":  "lodash.once",
+                           "version":  "4.1.1",
+                           "licence":  "CC0-1.0 AND MIT"
+                       },
+                       {
+                           "name":  "@pm2/agent",
+                           "version":  "1.0.4",
+                           "licence":  "AGPL-3.0"
+                       },
+                       {
+                           "name":  "type-fest",
+                           "version":  "0.8.1",
+                           "licence":  "CC0-1.0 AND MIT"
+                       },
+                       {
+                           "name":  "glob",
+                           "version":  "7.1.6",
+                           "licence":  "CC-BY-SA-4.0 AND ISC"
+                       },
+                       {
+                           "name":  "path-is-inside",
+                           "version":  "1.0.2",
+                           "licence":  "MIT AND WTFPL"
+                       },
+                       {
+                           "name":  "pm2",
+                           "version":  "4.5.1",
+                           "licence":  "AGPL-3.0"
+                       },
+                       {
+                           "name":  "node-forge",
+                           "version":  "0.10.0",
+                           "licence":  "(BSD-3-Clause AND GPL-2.0 AND GPL-2.0-only) OR (BSD-3-Clause AND GPL-2.0-only)"
+                       }
+                   ]
+}

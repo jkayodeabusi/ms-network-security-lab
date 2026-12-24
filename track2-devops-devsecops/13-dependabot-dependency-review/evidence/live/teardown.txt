@@ -1,0 +1,2 @@
+  OK  <test-org>/larkmoor-dispatch is archived. Dependabot has stopped
+archived: true

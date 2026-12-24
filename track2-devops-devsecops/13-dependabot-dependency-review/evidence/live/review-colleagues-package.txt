@@ -1,0 +1,10 @@
+##[group]Vulnerabilities
+Dependency review did not detect any vulnerable packages with severity level "high" or higher.
+##[endgroup]
+##[group]Licenses
+
+The following dependencies have incompatible licenses:
+package-lock.json » mupdf@1.28.6 – License: AGPL-3.0-or-later
+##[error]Dependency review detected incompatible licenses.
+##[endgroup]
+##[group]Dependency Changes

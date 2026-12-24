@@ -1,0 +1,11 @@
+##[group]Vulnerabilities
+Dependency review did not detect any vulnerable packages with severity level "high" or higher.
+##[endgroup]
+##[group]Licenses
+
+The following dependencies have incompatible licenses:
+package-lock.json » @pm2/js-api@0.8.1 – License: LicenseRef-bad-apache-2
+package-lock.json » pm2@7.1.4 – License: AGPL-3.0
+##[error]Dependency review detected incompatible licenses.
+##[endgroup]
+##[group]Dependency Changes

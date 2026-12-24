@@ -1,0 +1,4 @@
+# What may come in with a pull request. Read by .github/workflows/dependency-review.yml
+fail-on-severity: high
+fail-on-scopes: [runtime, development]     # the action's default is runtime only
+allow-licenses: [MIT, ISC, Apache-2.0, BSD-2-Clause, BSD-3-Clause, 0BSD, BlueOak-1.0.0, Python-2.0, PSF-2.0, HPND, MIT-CMU, CC-BY-4.0]

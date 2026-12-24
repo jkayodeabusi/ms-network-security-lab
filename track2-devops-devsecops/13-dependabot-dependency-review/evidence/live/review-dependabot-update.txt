@@ -1,0 +1,20 @@
+##[group]Vulnerabilities
+package-lock.json » websocket-driver@0.7.5 – websocket-driver: Message corruption and denial of service triggered by crafted client message (critical severity)
+  ↪ https://github.com/advisories/GHSA-v36f-rjg3-3v46
+package-lock.json » websocket-driver@0.7.5 – websocket-driver: Denial of service triggered by client sending a single pong frame (high severity)
+  ↪ https://github.com/advisories/GHSA-9g4r-f5gq-qjrr
+package-lock.json » websocket-driver@0.7.5 – websocket-driver: Denial of service triggered by malformed Sec-WebSocket-Key1 header (high severity)
+  ↪ https://github.com/advisories/GHSA-c4gv-fww2-jp3r
+package-lock.json » websocket-driver@0.7.5 – websocket-driver: Memory exhaustion triggered by buffering of data received after socket is closed (high severity)
+  ↪ https://github.com/advisories/GHSA-v674-7268-hvqh
+package-lock.json » websocket-driver@0.7.5 – websocket-driver: Memory exhaustion triggered by buffering of zero-length fragmented frames (high severity)
+  ↪ https://github.com/advisories/GHSA-7487-9gcw-9w8w
+package-lock.json » websocket-driver@0.7.5 – websocket-driver: Memory exhaustion triggered by small fragment frames holding long-lived references to TCP reads (high severity)
+  ↪ https://github.com/advisories/GHSA-j7r2-xppq-m353
+package-lock.json » websocket-driver@0.7.5 – websocket-driver: Memory exhaustion triggered by client continuing to send message data after the server sent a Close frame (high severity)
+  ↪ https://github.com/advisories/GHSA-pgmr-8h6h-x8vv
+package-lock.json » websocket-driver@0.7.5 – websocket-driver: Server crash triggered by client sending message data in the same TCP chunk as request headers (high severity)
+  ↪ https://github.com/advisories/GHSA-mxfr-rg9v-vp3c
+##[error]Dependency review detected vulnerable packages.
+##[endgroup]
+##[group]Dependency Changes

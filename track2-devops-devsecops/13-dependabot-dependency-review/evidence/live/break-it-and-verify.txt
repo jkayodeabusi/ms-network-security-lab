@@ -1,0 +1,31 @@
+
+Step 7 · Break it: Open
+WARNING: warn-only: true is on main
+  check: success · merged: True
+
+Now restore it: ./break-it.ps1 -Phase Restore
+
+Step 7 · Break it: Restore
+  OK  the check blocks again, and the package is out
+  OK  same package: refused. Repository rule violations found Required status check "dependency-review" is failing.
+
+Step Check                                                    Result Detail                                
+---- -----                                                    ------ ------                                
+1    private vulnerability reporting is on                    PASS                                         
+2    the exploited package is found                           PASS   systeminformation, Pillow             
+2    in the top five by EPSS, not by date or severity         PASS   date 331, severity 181, EPSS 2, of 333
+2    to fix today                                             INFO   10 of 333                             
+3    the SBOM shows the AGPL package                          PASS   677 packages, 11 not on the list      
+4    the gate is on, and the check is required                PASS                                         
+5    pull requests from Dependabot                            INFO   1                                     
+5    the update was refused without licence exceptions        PASS                                         
+5    the update is in, and nine of ten alerts are closed      PASS   333 to 5                              
+6    the assistant's package was refused                      PASS                                         
+6    the package with the wrong licence was refused           PASS                                         
+7    warn-only: green check, and the critical hole was merged PASS   check: success                        
+7    restored: the same package was refused                   PASS                                         
+end  no warn-only on main                                     PASS                                         
+
+
+
+All checks PASS (INFO/SKIP lines are evidence, not failures).

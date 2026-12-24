@@ -1,0 +1,60 @@
+
+Step 1 · larkmoor-dispatch: old packages, alerts on, a private door for reports
+  OK  created <test-org>/larkmoor-dispatch (public)
+  OK  pushed <test-org>/larkmoor-dispatch @ b8e71c5
+  OK  Dependabot alerts: on
+  OK  private vulnerability reporting: on
+  OK  333 alerts open, 30 closed by GitHub's own rule for development packages
+
+Step 2 · The order
+  OK  CISA's list of exploited vulnerabilities, saved
+  333 alerts, 27 critical, on CISA's list: systeminformation, Pillow
+  
+    sorted by newest    systeminformation CVE-2021-21315 is number 331
+    sorted by severity  systeminformation CVE-2021-21315 is number 181
+    sorted by epss      systeminformation CVE-2021-21315 is number 2
+    sorted by ours      systeminformation CVE-2021-21315 is number 2
+  
+    today                   10
+    this week               137
+    with the weekly update  186
+  
+    Pillow               high      EPSS 100.0%  EXPLOITED  direct     CVE-2023-4863
+    systeminformation    high      EPSS  90.7%  EXPLOITED  transitive CVE-2021-21315
+    Django               critical  EPSS  44.4%             direct     CVE-2021-35042
+    django               critical  EPSS  41.5%             direct     CVE-2025-64459
+    Django               high      EPSS  23.7%             direct     CVE-2025-57833
+    lodash               high      EPSS  20.6%             direct     CVE-2021-23337
+    qs                   high      EPSS  20.0%             transitive CVE-2022-24999
+    netmask              critical  EPSS  15.2%             transitive CVE-2021-28918
+
+Step 3 · The parts list (SBOM), and the licences in it
+  OK  677 packages, 0 without a known licence, 11 not on our list:
+  lodash.isinteger 4.0.4  CC0-1.0 AND MIT
+  lodash.isplainobject 4.0.6  CC0-1.0 AND MIT
+  lodash.includes 4.3.0  CC0-1.0 AND MIT
+  xmlbuilder 11.0.1  LicenseRef-scancode-unicode AND MIT
+  lodash.once 4.1.1  CC0-1.0 AND MIT
+  @pm2/agent 1.0.4  AGPL-3.0
+  type-fest 0.8.1  CC0-1.0 AND MIT
+  glob 7.1.6  CC-BY-SA-4.0 AND ISC
+  path-is-inside 1.0.2  MIT AND WTFPL
+  pm2 4.5.1  AGPL-3.0
+  node-forge 0.10.0  (BSD-3-Clause AND GPL-2.0 AND GPL-2.0-only) OR (BSD-3-Clause AND GPL-2.0-only)
+
+Next: the auto-triage rule by hand (guide G4), then ./gate.ps1
+
+Step 4 · The gate
+  OK  ruleset dependency-gate: active. The check dependency-review is required
+
+Step 5 · The big update, through the gate
+  OK  Dependabot security updates: on, grouped by .github/dependabot.yml
+  Dependabot #7: Bump the npm-security group across 1 directory with 22 updates
+  OK  without exceptions: refused (failure). Repository rule violations found\n\nRequired status check \
+  OK  alerts: 333 before, 5 after
+
+Step 6 · Two newcomers
+  OK  refused: Route rules: add jsonpath-plus (suggested by the assistant). Repository rule violations found\n\nRequired status check \
+  OK  refused: Read scanned waybills: add mupdf. Repository rule violations found\n\nRequired status check \
+
+Next: ./break-it.ps1 -Phase Open, and -Phase Restore right after

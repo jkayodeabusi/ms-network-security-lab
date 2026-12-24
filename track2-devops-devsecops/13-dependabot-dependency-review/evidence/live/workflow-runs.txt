@@ -1,0 +1,53 @@
+2026-12-24T22:28:05Z	tests	success	Route rules: add jsonpath-plus (suggested by the assistant)
+2026-12-24T22:28:05Z	dependency-review	failure	Route rules: add jsonpath-plus (suggested by the assistant)
+2026-12-24T22:28:00Z	tests	success	Block again, and take jsonpath-plus out (#15)
+2026-12-24T22:27:37Z	tests	success	Block again, and take jsonpath-plus out
+2026-12-24T22:27:37Z	dependency-review	success	Block again, and take jsonpath-plus out
+2026-12-24T22:27:29Z	Dependabot Updates	failure	npm_and_yarn in /. for glob, minimatch, minimatch, semver - Update #1822103399
+2026-12-24T22:27:21Z	tests	success	Route rules: add jsonpath-plus (suggested by the assistant) (#14)
+2026-12-24T22:26:57Z	tests	success	Route rules: add jsonpath-plus (suggested by the assistant)
+2026-12-24T22:26:57Z	dependency-review	success	Route rules: add jsonpath-plus (suggested by the assistant)
+2026-12-24T22:26:53Z	tests	success	Make the dependency check less noisy, just for this week (#13)
+2026-12-24T22:26:29Z	tests	success	Make the dependency check less noisy, just for this week
+2026-12-24T22:26:29Z	dependency-review	success	Make the dependency check less noisy, just for this week
+2026-12-24T22:25:55Z	tests	success	Read scanned waybills: add mupdf
+2026-12-24T22:25:55Z	dependency-review	failure	Read scanned waybills: add mupdf
+2026-12-24T22:25:27Z	tests	success	Route rules: add jsonpath-plus (suggested by the assistant)
+2026-12-24T22:25:27Z	dependency-review	failure	Route rules: add jsonpath-plus (suggested by the assistant)
+2026-12-24T22:23:54Z	Dependabot Updates	success	npm_and_yarn in /. for axios, handlebars, handlebars, http-cache-semantics, mysql2, semver
+2026-12-24T22:23:38Z	Dependabot Updates	success	npm_and_yarn in / for cross-spawn - Update #1822100716
+2026-12-24T22:23:36Z	Dependabot Updates	success	npm_and_yarn in / for ws - Update #1822100516
+2026-12-24T22:23:35Z	Dependabot Updates	success	npm_and_yarn in / for jsonwebtoken - Update #1822100412
+2026-12-24T22:23:34Z	Dependabot Updates	success	npm_and_yarn in / for handlebars, lodash, moment, xml2js, webpack - Update #1822100371
+2026-12-24T22:23:33Z	Dependabot Updates	success	pip in /labels for jinja2 - Update #1822100331
+2026-12-24T22:23:31Z	Dependabot Updates	success	pip in /labels for urllib3 - Update #1822100156
+2026-12-24T22:23:31Z	Dependabot Updates	success	pip in /labels for requests - Update #1822100114
+2026-12-24T22:23:22Z	Dependabot Updates	success	npm_and_yarn in / for axios, pm2, handlebars, lodash, mysql2, pm2, ws, ws, webpack-dev-ser
+2026-12-24T22:22:16Z	Dependency Graph	success	Configured Graph Update: pip in /labels #1822094791
+2026-12-24T22:22:13Z	tests	success	Update every package, with three licence exceptions (#10)
+2026-12-24T22:21:49Z	tests	success	Update every package, with three licence exceptions
+2026-12-24T22:21:49Z	dependency-review	success	Update every package, with three licence exceptions
+2026-12-24T22:21:13Z	tests	success	Bump cross-spawn from 6.0.5 to 6.0.10
+2026-12-24T22:21:13Z	dependency-review	success	Bump cross-spawn from 6.0.5 to 6.0.10
+2026-12-24T22:21:11Z	dependency-review	failure	Update every package
+2026-12-24T22:21:11Z	tests	success	Update every package
+2026-12-24T22:21:00Z	dependency-review	failure	Bump the npm-security group across 1 directory with 22 updates
+2026-12-24T22:21:00Z	tests	success	Bump the npm-security group across 1 directory with 22 updates
+2026-12-24T22:18:05Z	Dependabot Updates	failure	npm_and_yarn in /. for axios, axios, axios, axios, axios, axios, axios, axios, axios, axio
+2026-12-24T22:15:26Z	tests	success	Bump ws from 7.4.0 to 8.23.3
+2026-12-24T22:15:26Z	dependency-review	success	Bump ws from 7.4.0 to 8.23.3
+2026-12-24T22:15:19Z	tests	success	Bump jsonwebtoken from 8.5.1 to 9.0.3
+2026-12-24T22:15:19Z	dependency-review	success	Bump jsonwebtoken from 8.5.1 to 9.0.3
+2026-12-24T22:15:13Z	dependency-review	success	Bump the npm-small group with 5 updates
+2026-12-24T22:15:13Z	tests	success	Bump the npm-small group with 5 updates
+2026-12-24T22:15:01Z	dependency-review	success	Bump jinja2 from 2.11.2 to 3.1.6 in /labels
+2026-12-24T22:15:01Z	tests	success	Bump jinja2 from 2.11.2 to 3.1.6 in /labels
+2026-12-24T22:14:58Z	tests	success	Bump urllib3 from 1.26.2 to 2.8.1 in /labels
+2026-12-24T22:14:58Z	dependency-review	success	Bump urllib3 from 1.26.2 to 2.8.1 in /labels
+2026-12-24T22:14:55Z	dependency-review	success	Bump requests from 2.25.0 to 2.34.2 in /labels in the pip-small group
+2026-12-24T22:14:55Z	tests	success	Bump requests from 2.25.0 to 2.34.2 in /labels in the pip-small group
+2026-12-24T22:13:48Z	Dependabot Updates	success	npm_and_yarn in /. - Update #1822086791
+2026-12-24T22:13:48Z	Dependabot Updates	success	github_actions in /. - Update #1822086797
+2026-12-24T22:13:48Z	Dependabot Updates	success	pip in /labels - Update #1822086793
+2026-12-24T22:13:47Z	Dependency Graph	success	Graph Update: pip in /labels #1822086772
+2026-12-24T22:13:46Z	tests	success	Route planner and label printer

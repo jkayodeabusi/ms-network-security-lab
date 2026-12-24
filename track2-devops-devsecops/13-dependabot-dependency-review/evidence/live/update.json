@@ -1,0 +1,32 @@
+{
+    "ran":  "2026-12-24T17:25:20.5285897-05:00",
+    "first":  {
+                  "ran":  "2026-12-24T17:21:43.7711152-05:00",
+                  "pull":  8,
+                  "title":  "Update every package",
+                  "run":  51677437608,
+                  "review":  "failure",
+                  "merged":  false,
+                  "commit":  null,
+                  "answer":  "Repository rule violations found\\n\\nRequired status check \\"
+              },
+    "second":  {
+                   "ran":  "2026-12-24T17:22:12.3120429-05:00",
+                   "pull":  10,
+                   "title":  "Update every package, with three licence exceptions",
+                   "run":  51677526726,
+                   "review":  "success",
+                   "merged":  true,
+                   "commit":  "28a94d088bebd6198c35d8cf9d91ce37c568be5e",
+                   "answer":  ""
+               },
+    "before":  333,
+    "after":  5,
+    "left":  [
+                 "minimatch medium",
+                 "glob medium",
+                 "minimatch medium",
+                 "semver medium",
+                 "pillow medium"
+             ]
+}

@@ -1,0 +1,38 @@
+# 13-dependabot-dependency-review offline checks · 2026-12-24T22:37Z · Node v24.16.0
+## YAML / JSON parse (PyYAML 6.0.4)
+OK   evidence/snapshot-after.json
+OK   evidence/snapshot-agent.json
+OK   evidence/snapshot-before.json
+OK   evidence/snapshot-kev.json
+OK   evidence/live/break-it-Open.json
+OK   evidence/live/break-it-Restore.json
+OK   evidence/live/dependabot.json
+OK   evidence/live/licences.json
+OK   evidence/live/newcomers.json
+OK   evidence/live/order.json
+OK   evidence/live/private-reporting.json
+OK   evidence/live/repo-security.json
+OK   evidence/live/ruleset.json
+OK   evidence/live/security-updates.json
+OK   evidence/live/update.json
+OK   fixes/exceptions/.github/dependency-review.yml
+OK   fixes/warn-only/.github/dependency-review.yml
+OK   repos/larkmoor-dispatch/.github/dependabot.yml
+OK   repos/larkmoor-dispatch/.github/dependency-review.yml
+OK   repos/larkmoor-dispatch/.github/workflows/dependency-review.yml
+OK   repos/larkmoor-dispatch/.github/workflows/tests.yml
+OK   security/dependency-gate.json
+yaml/json failures: 0
+## PowerShell parse (Windows PowerShell 5.1.26100.10248 parser)
+OK   GitHubLab.ps1
+OK   break-it.ps1
+OK   deploy.ps1
+OK   gate.ps1
+OK   lab.ps1
+OK   teardown.ps1
+OK   verify.ps1
+OK   config.local.psd1 (Import-PowerShellDataFile)
+OK   config.psd1 (Import-PowerShellDataFile)
+ps1 failures: 0
+## actionlint
+actionlint exit: 0

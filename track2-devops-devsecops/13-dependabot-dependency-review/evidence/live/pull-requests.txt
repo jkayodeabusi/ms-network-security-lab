@@ -1,0 +1,20 @@
+20	CLOSED	<you>	2026-12-24T22:31:46Z	Route rules: add jsonpath-plus (suggested by the assistant)
+19	MERGED	<you>	2026-12-24T22:31:18Z	Block again, and take jsonpath-plus out
+18	MERGED	<you>	2026-12-24T22:30:48Z	Route rules: add jsonpath-plus (suggested by the assistant)
+17	MERGED	<you>	2026-12-24T22:30:19Z	Make the dependency check less noisy, just for this week
+16	CLOSED	<you>	2026-12-24T22:28:02Z	Route rules: add jsonpath-plus (suggested by the assistant)
+15	MERGED	<you>	2026-12-24T22:27:33Z	Block again, and take jsonpath-plus out
+14	MERGED	<you>	2026-12-24T22:26:54Z	Route rules: add jsonpath-plus (suggested by the assistant)
+13	MERGED	<you>	2026-12-24T22:26:26Z	Make the dependency check less noisy, just for this week
+12	CLOSED	<you>	2026-12-24T22:25:52Z	Read scanned waybills: add mupdf
+11	CLOSED	<you>	2026-12-24T22:25:24Z	Route rules: add jsonpath-plus (suggested by the assistant)
+10	MERGED	<you>	2026-12-24T22:21:47Z	Update every package, with three licence exceptions
+9	CLOSED	app/dependabot	2026-12-24T22:21:08Z	Bump cross-spawn from 6.0.5 to 6.0.10
+8	CLOSED	<you>	2026-12-24T22:21:08Z	Update every package
+7	CLOSED	app/dependabot	2026-12-24T22:20:55Z	Bump the npm-security group across 1 directory with 22 updates
+6	CLOSED	app/dependabot	2026-12-24T22:15:21Z	Bump ws from 7.4.0 to 8.23.3
+5	CLOSED	app/dependabot	2026-12-24T22:15:14Z	Bump jsonwebtoken from 8.5.1 to 9.0.3
+4	CLOSED	app/dependabot	2026-12-24T22:15:08Z	Bump the npm-small group with 5 updates
+3	CLOSED	app/dependabot	2026-12-24T22:14:57Z	Bump jinja2 from 2.11.2 to 3.1.6 in /labels
+2	CLOSED	app/dependabot	2026-12-24T22:14:54Z	Bump urllib3 from 1.26.2 to 2.8.1 in /labels
+1	CLOSED	app/dependabot	2026-12-24T22:14:50Z	Bump requests from 2.25.0 to 2.34.2 in /labels in the pip-small group

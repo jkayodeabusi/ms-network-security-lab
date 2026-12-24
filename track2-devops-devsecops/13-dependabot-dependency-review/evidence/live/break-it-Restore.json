@@ -1,0 +1,10 @@
+{
+    "ran":  "2026-12-24T17:32:11.7015212-05:00",
+    "pull":  20,
+    "title":  "Route rules: add jsonpath-plus (suggested by the assistant)",
+    "run":  51678877192,
+    "review":  "failure",
+    "merged":  false,
+    "commit":  null,
+    "answer":  "Repository rule violations found Required status check \"dependency-review\" is failing."
+}

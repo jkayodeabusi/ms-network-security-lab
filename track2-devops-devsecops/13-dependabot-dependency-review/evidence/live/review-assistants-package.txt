@@ -1,0 +1,8 @@
+##[group]Vulnerabilities
+package-lock.json » jsonpath-plus@9.0.0 – JSONPath Plus Remote Code Execution (RCE) Vulnerability (critical severity)
+  ↪ https://github.com/advisories/GHSA-pppg-cpfq-h7wr
+package-lock.json » jsonpath-plus@9.0.0 – JSONPath Plus allows Remote Code Execution (high severity)
+  ↪ https://github.com/advisories/GHSA-hw8r-x6gr-5gjp
+##[error]Dependency review detected vulnerable packages.
+##[endgroup]
+##[group]Dependency Changes

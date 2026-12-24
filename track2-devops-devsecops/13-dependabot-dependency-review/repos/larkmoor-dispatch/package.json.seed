@@ -1,0 +1,26 @@
+{
+  "name": "larkmoor-dispatch",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "scripts": { "test": "node --test \"test/*.test.js\"" },
+  "dependencies": {
+    "axios": "0.21.0",
+    "express": "4.17.1",
+    "handlebars": "4.7.6",
+    "jsonwebtoken": "8.5.1",
+    "lodash": "4.17.20",
+    "moment": "2.29.1",
+    "mysql2": "2.2.5",
+    "pm2": "4.5.1",
+    "ws": "7.4.0",
+    "xml2js": "0.4.23"
+  },
+  "devDependencies": {
+    "mocha": "8.2.1",
+    "nodemon": "2.0.6",
+    "webpack": "5.11.0",
+    "webpack-dev-server": "3.11.0"
+  }
+}

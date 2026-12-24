@@ -1,0 +1,49 @@
+# node --test tests/lab.test.mjs · 2026-12-24
+✔ versions compare the way npm and Python do
+✔ the exploited package is indirect, and only "high"
+✔ by date it is near the end, by severity it is in the middle, by EPSS it is second
+✔ both packages on CISA's list land in "today", and today is a short list
+✔ a development package never lands in "today"
+✔ after the update five alerts are left, all medium
+✔ the assistant's package brings a critical one in, and it is the only new package line
+✔ every licence in the updated tree is on the list, except three (GitHub reads tv4 as fine)
+✔ "A OR B" needs one good licence, "A AND B" needs both
+✔ the break-it changes one line of the gate
+✔ no file here has a name that makes GitHub raise alerts on the labs repo itself
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+
+# node tools/rank.mjs evidence/snapshot-before.json evidence/snapshot-kev.json
+333 alerts, 27 critical, on CISA's list: Pillow, systeminformation
+
+  sorted by newest    systeminformation CVE-2021-21315 is number 331
+  sorted by severity  systeminformation CVE-2021-21315 is number 181
+  sorted by epss      systeminformation CVE-2021-21315 is number 2
+  sorted by ours      systeminformation CVE-2021-21315 is number 2
+
+  today                   10
+  this week               137
+  with the weekly update  186
+
+  Pillow               high      EPSS 100.0%  EXPLOITED  direct     CVE-2023-4863
+  systeminformation    high      EPSS  90.7%  EXPLOITED  transitive CVE-2021-21315
+  Django               critical  EPSS  44.4%             direct     CVE-2021-35042
+  django               critical  EPSS  41.5%             direct     CVE-2025-64459
+  Django               high      EPSS  23.7%             direct     CVE-2025-57833
+  lodash               high      EPSS  20.6%             direct     CVE-2021-23337
+  qs                   high      EPSS  20.0%             transitive CVE-2022-24999
+  netmask              critical  EPSS  15.2%             transitive CVE-2021-28918
+
+# the same after the update
+5 alerts, 0 critical, on CISA's list: none
+  today                   0
+  this week               0
+  with the weekly update  5
+
+  glob                 medium    EPSS   0.8%             transitive CVE-2026-137196
+  minimatch            medium    EPSS   0.4%             transitive CVE-2026-140006
+  minimatch            medium    EPSS   0.4%             transitive CVE-2026-118764
+  semver               medium    EPSS   0.3%             transitive CVE-2026-137201
+  pillow               medium    EPSS   0.2%             direct     CVE-2026-137940

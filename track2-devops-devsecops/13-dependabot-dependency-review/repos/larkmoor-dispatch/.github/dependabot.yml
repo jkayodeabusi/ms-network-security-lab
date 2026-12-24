@@ -1,0 +1,23 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 3
+    cooldown: { default-days: 7 }          # version updates only. A security update never waits
+    groups:
+      npm-security: { applies-to: security-updates, patterns: ["*"] }
+      npm-small: { applies-to: version-updates, update-types: [minor, patch] }
+  - package-ecosystem: pip
+    directory: /labels
+    schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 3
+    cooldown: { default-days: 7 }
+    groups:
+      pip-security: { applies-to: security-updates, patterns: ["*"] }
+      pip-small: { applies-to: version-updates, update-types: [minor, patch] }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly, day: monday }
+    groups:
+      actions: { patterns: ["*"] }

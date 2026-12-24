@@ -1,0 +1,22 @@
+{
+    "agent":  {
+                  "ran":  "2026-12-24T17:25:49.2624849-05:00",
+                  "pull":  11,
+                  "title":  "Route rules: add jsonpath-plus (suggested by the assistant)",
+                  "run":  51678024784,
+                  "review":  "failure",
+                  "merged":  false,
+                  "commit":  null,
+                  "answer":  "Repository rule violations found\\n\\nRequired status check \\"
+              },
+    "waybill":  {
+                    "ran":  "2026-12-24T17:26:17.5100863-05:00",
+                    "pull":  12,
+                    "title":  "Read scanned waybills: add mupdf",
+                    "run":  51678088264,
+                    "review":  "failure",
+                    "merged":  false,
+                    "commit":  null,
+                    "answer":  "Repository rule violations found\\n\\nRequired status check \\"
+                }
+}
