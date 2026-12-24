@@ -1,5 +1,14 @@
-# 11-secret-scanning-push-protection offline checks · 2026-12-24T18:42Z · Node v24.16.0
+# 11-secret-scanning-push-protection offline checks · 2026-12-24T23:03Z · Node v24.16.0
 ## YAML / JSON parse (PyYAML 6.0.4)
+OK   evidence/live/alerts.json
+OK   evidence/live/break-it-Open.json
+OK   evidence/live/break-it-Restore.json
+OK   evidence/live/history.json
+OK   evidence/live/house-key.json
+OK   evidence/live/push.json
+OK   evidence/live/repo-security.json
+OK   evidence/live/rotate-Bypass.json
+OK   evidence/live/rotate-History.json
 OK   repos/marigold-payouts/package.json
 OK   repos/marigold-payouts/.github/workflows/house-keys.yml
 OK   repos/marigold-payouts/gates/patterns.json
@@ -16,6 +25,7 @@ OK   run-moves.ps1
 OK   teardown.ps1
 OK   triage-alerts.ps1
 OK   verify.ps1
+OK   config.local.psd1 (Import-PowerShellDataFile)
 OK   config.psd1 (Import-PowerShellDataFile)
 ps1 failures: 0
 ## actionlint

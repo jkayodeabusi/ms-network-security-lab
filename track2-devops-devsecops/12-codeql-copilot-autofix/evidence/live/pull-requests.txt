@@ -1,0 +1,7 @@
+7	CLOSED	New page: planning notes	-
+6	MERGED	Take the planning page out	2026-12-24T22:56:46Z
+5	MERGED	New page: planning notes	2026-12-24T22:54:07Z
+4	MERGED	Clean-up: old records and grants	2026-12-24T22:49:42Z
+3	CLOSED	Permit search: old-cleaner	-
+2	CLOSED	Permit search: strip-quotes	-
+1	MERGED	Permit search: autofix	2026-12-24T22:47:15Z

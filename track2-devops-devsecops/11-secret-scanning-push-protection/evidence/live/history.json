@@ -1,0 +1,11 @@
+{
+    "ran":  "2026-12-24T17:39:44.7372338-05:00",
+    "alert":  1,
+    "type":  "secret_scanning_sample_token",
+    "state":  "open",
+    "validity":  "unknown",
+    "path":  "config/payout.json",
+    "line":  2,
+    "onMainToday":  false,
+    "minutes":  0.2
+}

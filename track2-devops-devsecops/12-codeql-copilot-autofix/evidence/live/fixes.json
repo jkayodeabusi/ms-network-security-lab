@@ -1,0 +1,31 @@
+{
+    "ran":  "2026-12-24T17:46:22.5505922-05:00",
+    "autofix":  "success",
+    "description":  "Use a parameterized query with `pg` placeholders instead of concatenating `name` into the SQL string.\n\nBest fix in `src/permits.js`:\n- Replace the dynamic SQL string construction with a fixed query using `$1`.\n- Pass `name` as a separate parameter array to `pool.query(sql, [name])`.\n\nThis preserves existing behavior (still filters by `owner`, still returns same columns) while preventing injected SQL from being interpreted as query syntax.\n",
+    "table":  [
+                  {
+                      "fix":  "autofix",
+                      "pull":  1,
+                      "branch":  "fix-autofix-12241743",
+                      "sha":  "2a43c9b8cbe7253f140aad35a06bd018860aba0d",
+                      "tests":  "success",
+                      "alertStillThere":  false
+                  },
+                  {
+                      "fix":  "strip-quotes",
+                      "pull":  2,
+                      "branch":  "fix-strip-quotes-12241743",
+                      "sha":  "71d9ca828ccc8e61b68ce55e5dd357833ccf0d0c",
+                      "tests":  "failure",
+                      "alertStillThere":  true
+                  },
+                  {
+                      "fix":  "old-cleaner",
+                      "pull":  3,
+                      "branch":  "fix-old-cleaner-12241743",
+                      "sha":  "079662faa0b3e1d7e713b38826948b37526ec4c8",
+                      "tests":  "failure",
+                      "alertStillThere":  false
+                  }
+              ]
+}

@@ -2,7 +2,7 @@
 
 Each section has the same number as the script step and the video chip. Labels were checked against GitHub's docs (facts.md).
 
-> **Screenshots:** they come from the first live run, which hasn't happened yet. Labels will be checked against the live pages then.
+> **Screenshots:** from the live run on 2026-12-24. Account names and branch names are pixelated.
 > The app is broken on purpose. Scan it, test it, never host it.
 
 ---
@@ -29,6 +29,12 @@ Each section has the same number as the script step and the video chip. Labels w
 3. Back to the list. **Old records lookup built from a web request** comes from our own query. **Table readable by every database user** comes from
    another tool, `ellery-grants`.
 
+![Four open alerts from two tools](img/g2-list.png)
+![The SQL injection alert: Error, and High](img/g2-alert.png)
+![Show paths: 11 steps from the web request to the database](img/g2-paths.png)
+![Our own query: Warning, and High. Autofix doesn't support it](img/g2-own-query.png)
+![The other tool, in the same list](img/g2-other-tool.png)
+
 **As code:** `scripts/deploy.ps1`, step 2.
 
 <a id="g3"></a>
@@ -36,9 +42,11 @@ Each section has the same number as the script step and the video chip. Labels w
 
 1. Open the SQL injection alert → **Generate fix** at the top of the page.
 2. Read the text, then read the diff. Which line changed? Did it only change what it should?
-3. **Create PR with fix**. GitHub makes a branch and a **draft** pull request.
+3. **Commit to new branch** (GitHub's docs call this step **Create PR with fix**). It makes a branch, and you open the pull request.
 
 No button? Autofix supports part of CodeQL's queries, on the default branch. It never supports other tools.
+
+![Autofix: the text, the diff, and the button](img/g3-autofix.png)
 
 **As code:** `scripts/fixes.ps1`, step 3.
 
@@ -47,8 +55,16 @@ No button? Autofix supports part of CodeQL's queries, on the default branch. It 
 
 1. In that pull request, add `test/odd-names.test.js`: a strange but real name, and the attack.
 2. Look at **Checks**: the tests must be green **and** the alert must be gone. One of the two isn't enough.
+   **Careful:** the check *Code scanning results / CodeQL* only says "No **new** alerts". It was green on both bad fixes. To see if the old alert is
+   gone, open the alert, or filter the list by that branch.
 3. Do the same with `fixes/strip-quotes` and `fixes/old-cleaner`. Each one gets something wrong.
 4. **Ready for review** → a person who knows the page approves → **Squash and merge**.
+
+![Three fixes: one passes](img/g4-pulls.png)
+![Copilot's fix: all checks passed](img/g4-pr-autofix.png)
+![The old cleaner: CodeQL is green, our test is red](img/g4-pr-cleaner.png)
+![What the old cleaner does](img/g4-cleaner-diff.png)
+![Strip the quotes: CodeQL is green here too](img/g4-pr-quotes.png)
 
 **As code:** `scripts/fixes.ps1`, step 4, and `-Phase Merge`.
 
@@ -60,6 +76,8 @@ No button? Autofix supports part of CodeQL's queries, on the default branch. It 
 3. **Dismiss alert** → **Won't fix** → write one sentence that a stranger can check → **Dismiss alert**.
 4. Repo → **Settings** → **Advanced Security** → **Code Security** → **Prevent direct alert dismissals** makes a second person agree.
    We haven't run this one.
+
+![Dismissed, with a sentence a stranger can check](img/g5-dismissed.png)
 
 **As code:** `scripts/triage.ps1`, step 5.
 
@@ -75,4 +93,14 @@ No button? Autofix supports part of CodeQL's queries, on the default branch. It 
 5. For each tool: **Alerts**: **Errors** · **Security alerts**: **High or higher** ← **the one setting**.
 6. **Create**.
 
+![Two menus for each tool](img/g6-gate.png)
+
 **As code:** `security/code-scanning-gate.json`, `scripts/triage.ps1`, step 6.
+
+## The end  (what you should see)
+
+**Where it lives:** repo → **Security and quality** → **Code scanning**. Click **Closed**. For the coverage: **Tools** → **CodeQL**.
+
+![Nothing open. Four fixed, one dismissed with a reason](img/g8-closed.png)
+![The SQL injection alert, fixed by pull request 1](img/g8-fixed.png)
+![What CodeQL scanned](img/g8-tools.png)

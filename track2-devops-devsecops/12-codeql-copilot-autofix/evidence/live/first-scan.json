@@ -1,0 +1,42 @@
+{
+    "ran":  "2026-12-24T17:41:57.1480556-05:00",
+    "run":  51679887217,
+    "alerts":  [
+                   {
+                       "number":  4,
+                       "rule":  "ellery/old-records-lookup",
+                       "severity":  "warning",
+                       "security":  "high",
+                       "tool":  "CodeQL",
+                       "file":  "src/archive.js",
+                       "line":  5
+                   },
+                   {
+                       "number":  3,
+                       "rule":  "js/sql-injection",
+                       "severity":  "error",
+                       "security":  "high",
+                       "tool":  "CodeQL",
+                       "file":  "src/permits.js",
+                       "line":  6
+                   },
+                   {
+                       "number":  2,
+                       "rule":  "ellery/grant-to-public",
+                       "severity":  "warning",
+                       "security":  "high",
+                       "tool":  "ellery-grants",
+                       "file":  "db/schema.sql",
+                       "line":  5
+                   },
+                   {
+                       "number":  1,
+                       "rule":  "ellery/grant-to-public",
+                       "severity":  "warning",
+                       "security":  "high",
+                       "tool":  "ellery-grants",
+                       "file":  "db/schema.sql",
+                       "line":  4
+                   }
+               ]
+}

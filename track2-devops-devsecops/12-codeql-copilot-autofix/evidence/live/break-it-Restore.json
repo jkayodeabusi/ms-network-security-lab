@@ -1,0 +1,10 @@
+{
+    "ran":  "2026-12-24T18:01:48.4826177-05:00",
+    "gate":  "high_or_higher",
+    "pull":  7,
+    "severity":  "warning",
+    "security":  "high",
+    "check":  "failure",
+    "merged":  false,
+    "answer":  "gh api PUT repos/\u003ctest-org\u003e/ellery-portal/pulls/7/merge failed: gh: Repository rule violations found\r\nSystem.Management.Automation.RemoteException\r\nCodeQL has detected 1 security relevant alert blocking this code from being merged.\r\nSystem.Management.Automation.RemoteException\r\n (HTTP 405)\r\n{\"message\":\"Repository rule violations found\\n\\nCodeQL has detected 1 security relevant alert blocking this code from being merged.\\n\\n\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request\",\"status\":\"405\"}"
+}

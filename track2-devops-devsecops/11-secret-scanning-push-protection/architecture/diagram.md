@@ -2,7 +2,7 @@
 
 **Interactive version:** [open the solution report](https://jkayodeabusi.github.io/ms-network-security-lab/track2-devops-devsecops/11-secret-scanning-push-protection/architecture/solution-report.html). Pick a path or a phase, or play the story.
 
-> Status: built and checked offline on 2026-12-24 ([evidence](../evidence/)). **Not run live yet.**
+> Status: **run live on 2026-12-24** in a test organization, 9 PASS ([evidence](../evidence/)). ⑦ is paid and was never run.
 
 ```mermaid
 flowchart LR

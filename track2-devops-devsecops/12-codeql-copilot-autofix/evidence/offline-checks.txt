@@ -1,5 +1,15 @@
-# 12-codeql-copilot-autofix offline checks · 2026-12-24T21:48Z · Node v24.16.0
+# 12-codeql-copilot-autofix offline checks · 2026-12-24T23:03Z · Node v24.16.0
 ## YAML / JSON parse (PyYAML 6.0.4)
+OK   evidence/live/alerts.json
+OK   evidence/live/analyses.json
+OK   evidence/live/break-it-Open.json
+OK   evidence/live/break-it-Restore.json
+OK   evidence/live/default-setup.json
+OK   evidence/live/first-scan.json
+OK   evidence/live/fixes.json
+OK   evidence/live/merged.json
+OK   evidence/live/ruleset.json
+OK   evidence/live/triage.json
 OK   repos/ellery-portal/package.json
 OK   repos/ellery-portal/.github/codeql/queries/qlpack.yml
 OK   repos/ellery-portal/.github/workflows/codeql.yml
@@ -15,6 +25,7 @@ OK   lab.ps1
 OK   teardown.ps1
 OK   triage.ps1
 OK   verify.ps1
+OK   config.local.psd1 (Import-PowerShellDataFile)
 OK   config.psd1 (Import-PowerShellDataFile)
 ps1 failures: 0
 ## actionlint

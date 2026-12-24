@@ -17,7 +17,11 @@
 | Open alerts | 0 | **still 0** | 0 |
 | The key | not in the repo | **in a public repo, and it works** | in the history, and it's dead (401) |
 
-**These are the expected results. They haven't been run live yet.** The scripts ran against a fake GitHub on this machine.
+**Run live on 2026-12-24** ([log](evidence/live/break-it-and-verify.txt)). Read the button on GitHub's own page: *Allow me to **expose** this secret*.
+
+![The three answers, and the button](guide/img/g4-bypass-page.png)
+![Open alerts: none](guide/img/g6-none-open.png)
+![The same list with bypassed:true](guide/img/g6-bypassed.png)
 
 ## Why it works
 

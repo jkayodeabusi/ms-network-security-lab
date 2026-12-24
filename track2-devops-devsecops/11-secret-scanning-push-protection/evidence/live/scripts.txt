@@ -1,0 +1,49 @@
+
+Step 1 · marigold-payouts, private: a key goes in, and the next commit takes it out
+  OK  created <test-org>/marigold-payouts (private)
+  OK  pushed <test-org>/marigold-payouts @ 6d63e29
+  OK  the file is gone from main. The partner still answers this key: 200
+
+Step 2 · The repo becomes public, with secret scanning and push protection on
+  OK  public, scanning on, push protection on
+  ..  waiting for the scan of the history
+  OK  alert 1: secret_scanning_sample_token in config/payout.json, line 2, in a file that isn't on main any more
+
+Next: ./rotate.ps1 -Alert 1 -For History
+
+Step 3 · Alert 1: rotate, prove, close
+  OK  old key before: 200 · old key now: 401 · new key: 200, and only in the Actions secret
+  OK  alert 1: resolved, revoked. The string is still in the history, and it opens nothing.
+
+Step 4 · git push, with a key in the commit
+  remote: error: GH013: Repository rule violations found for refs/heads/refund-12241740.
+  remote:
+  remote: - GITHUB PUSH PROTECTION
+  remote:   —————————————————————————————————————————
+  remote:     Resolve the following violations before pushing again
+  remote:
+  remote:     - Push cannot contain secrets
+  remote:
+  remote:
+  remote:      (?) Learn how to resolve a blocked push
+  remote:      https://docs.github.com/code-security/secret-scanning/working-with-secret-scanning-and-push-protection/working-with-push-protection-from-the-command-line#resolving-a-blocked-push
+  remote:
+  remote:
+  remote:       —— GitHub Secret Scanning ————————————————————————————
+  remote:        locations:
+  remote:          - commit: 1437d2fb1446405c44f73919a6d83bdac13528df
+  remote:            path: src/refund.js:1
+  remote:
+  remote:        (?) To push, remove secret from commit(s) or follow this URL to allow the secret.
+  remote:        https://github.com/<test-org>/marigold-payouts/security/secret-scanning/unblock-secret/<id>
+  remote:
+  remote:
+  remote:
+  To https://github.com/<test-org>/marigold-payouts.git
+   ! [remote rejected] HEAD -> refund-12241740 (push declined due to repository rule violations)
+  error: failed to push some refs to 'https://github.com/<test-org>/marigold-payouts.git'
+  
+  OK  refused with the key in it, accepted once the commit itself was fixed
+
+Step 5 · Our own key format: GitHub lets it in, our check does not
+  OK  T211-HOUSE-KEY-FOUND: caught, but only after the push. The paid custom pattern stops it before.

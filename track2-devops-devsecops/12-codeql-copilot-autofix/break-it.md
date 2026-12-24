@@ -21,8 +21,11 @@
 | The CodeQL check | red | **red** | red |
 | The merge | refused | **goes through** | refused |
 
-**These are the expected results. They haven't been run live yet.** The scripts ran against a fake GitHub on this machine.
-The alert itself is proven: the real CodeQL finds the new page and calls it a warning, security 8.8 ([results](evidence/codeql-local.txt)).
+**Run live on 2026-12-24** ([log](evidence/live/scripts.txt)). GitHub's security bot even commented on the bad line. It was merged one moment later.
+
+![Merged, with the security comment on it](guide/img/g7-merged.png)
+![The red check that nobody required](guide/img/g7-check.png)
+![Restored: the same page never got in](guide/img/g7-refused.png)
 
 ## Why it works
 

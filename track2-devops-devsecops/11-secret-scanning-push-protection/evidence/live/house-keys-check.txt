@@ -1,0 +1,11 @@
+2026-12-24T22:40:49.4614957Z ##[group]Run node gates/house-keys.mjs --range "$BASE..$HEAD"
+2026-12-24T22:40:49.4615395Z ^[[36;1mnode gates/house-keys.mjs --range "$BASE..$HEAD"^[[0m
+2026-12-24T22:40:49.7246426Z shell: /usr/bin/bash -e {0}
+2026-12-24T22:40:49.7246722Z env:
+2026-12-24T22:40:49.7246932Z   BASE: 4fca266faf1b65db04c8e11c2e37086f067c0d51
+2026-12-24T22:40:49.7247188Z   HEAD: 951f5ba3ef71a521deaf9144bff3114275b94d15
+2026-12-24T22:40:49.7247400Z ##[endgroup]
+2026-12-24T22:40:49.7584656Z 951f5ba  src/prices.js:1  Marigold live payout key  mgld_live_…(34 characters)
+2026-12-24T22:40:49.7585266Z A key in a commit is already out. Change the key first, then clean up.
+2026-12-24T22:40:49.7585565Z T211-HOUSE-KEY-FOUND
+2026-12-24T22:40:49.7614435Z ##[error]Process completed with exit code 1.

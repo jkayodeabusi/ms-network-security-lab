@@ -1,0 +1,10 @@
+{
+    "ran":  "2026-12-24T17:54:08.1489008-05:00",
+    "gate":  "none",
+    "pull":  5,
+    "severity":  "warning",
+    "security":  "high",
+    "check":  "failure",
+    "merged":  true,
+    "answer":  ""
+}

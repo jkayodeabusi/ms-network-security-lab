@@ -79,5 +79,6 @@ node tools/made-up-alerts.mjs | node tools/triage.mjs       # no sign-in: 300 sa
 
 ## Tested
 
-Offline on 2026-12-24: PowerShell, YAML and JSON parsed, actionlint clean, tests 9 of 9, and every free script run from start to end against a
-small fake GitHub on this machine ([evidence](evidence/README.md)). **Not run live yet.**
+**Run live on 2026-12-24** in a test organization on the Free plan: `verify.ps1` 9 PASS, 1 INFO ([evidence](evidence/README.md)).
+The alert for the "deleted" key was there seconds after the repo went public. Step 7 (paid) was only shown, never sent.
+Also: 9 of 9 tests with real git, PowerShell, YAML and JSON parsed, actionlint clean.

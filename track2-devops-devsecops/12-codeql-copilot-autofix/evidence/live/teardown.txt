@@ -1,0 +1,6 @@
+  OK  the weekly scan is off. The repo, its alerts and the gate stay.
+  ..  the gate now waits for a scan that never comes: enable the workflow again before you open a pull request
+
+read back:
+codeql	disabled_manually
+tests	active

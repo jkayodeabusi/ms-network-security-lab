@@ -67,8 +67,7 @@ bash tests/codeql-local.sh <codeql> <folder> # optional: all scans on your machi
 
 ## Known limits (said honestly)
 
-- **CodeQL was tested on one machine, not on GitHub yet.** The query, the alerts and all three fixes ran through CodeQL 2.27.7
-  ([results](evidence/codeql-local.txt)). The alert page, the pull request check and Autofix need the live run.
+- **The pull request check only counts new alerts.** It was green on both bad fixes, even where the old hole was still open. The tests were not.
 - **Autofix can answer differently each time,** or not at all. The two bad fixes in `fixes/` were written by us. They're not Copilot's.
 - **"The old cleaner makes the alert go away"** is true for CodeQL 2.27.7. A later version may behave differently. That's one more reason for the test.
 - **The gate doesn't cover merge queue groups,** and only counts alerts whose lines are all inside the pull request's diff.
@@ -77,5 +76,13 @@ bash tests/codeql-local.sh <codeql> <folder> # optional: all scans on your machi
 
 ## Tested
 
-Offline on 2026-12-24: PowerShell, YAML and JSON parsed, actionlint clean, tests 9 of 9, eight scans with the real CodeQL tool, and every script run from start to end against a small
-fake GitHub on this machine ([evidence](evidence/README.md)). **Not run live yet.**
+**Run live on 2026-12-24** in a test organization on the Free plan ([evidence](evidence/README.md)):
+
+| Fix | Our two tests | The old alert | CodeQL's check on the pull request |
+|---|---|---|---|
+| Copilot Autofix (a parameter) | pass | gone | green |
+| Strip the quotes (ours, bad) | **fail** | still open | **green** |
+| The old cleaner (ours, bad) | **fail** | **gone** | **green** |
+
+`verify.ps1`: 12 PASS, 1 INFO. The whole run takes about 20 minutes, mostly scans.
+Also: 9 of 9 tests, eight scans with the CodeQL 2.27.7 tool on one machine, PowerShell, YAML and JSON parsed, actionlint clean.

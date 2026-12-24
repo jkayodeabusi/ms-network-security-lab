@@ -1,0 +1,32 @@
+
+Step 6 · Break it: Open
+  OK  first try: refused (409)
+WARNING: one reason, no second person: used_in_tests
+  alert 2: resolved as used_in_tests · open alerts: 0 · the key answers: 200
+
+Now restore it: ./break-it.ps1 -Phase Restore
+
+Step 6 · Break it: Restore
+  ..  alert 2: waved through as used_in_tests, 2026-12-24T22:41:31Z
+  OK  alert 2: open again
+
+Step 3 · Alert 2: rotate, prove, close
+  OK  old key before: 200 · old key now: 401 · new key: 200, and only in the Actions secret
+  OK  alert 2: resolved, revoked. The string is still in the history, and it opens nothing.
+
+Step Check                                                               Result Detail                    
+---- -----                                                               ------ ------                    
+1    the key was found in history, in a file that is not on main         PASS   alert 1, line 2           
+2    public, with secret scanning on                                     PASS                             
+2    push protection on                                                  PASS                             
+3    old key: 200, then 401. Then the alert was closed                   PASS                             
+4    push with a key: refused. Fixed commit: accepted                    PASS                             
+5    our own format: GitHub let it in, our check failed the pull request PASS                             
+6    waved through: alert born closed, 0 open, key working               PASS                             
+6    found again, reopened, rotated                                      PASS                             
+end  no alert open, none closed without a rotation                       PASS   2 alerts in total         
+7    second person for every bypass (paid)                               INFO   not available on this plan
+
+
+
+All checks PASS (INFO/SKIP lines are evidence, not failures).

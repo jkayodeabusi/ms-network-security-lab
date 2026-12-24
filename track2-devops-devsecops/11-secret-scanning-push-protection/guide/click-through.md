@@ -2,7 +2,7 @@
 
 Each section has the same number as the script step and the video chip. Labels were checked against GitHub's docs (facts.md).
 
-> **Screenshots:** they come from the first live run, which hasn't happened yet. Labels will be checked against the live pages then.
+> **Screenshots:** from the live run on 2026-12-24. Account names and some strings are pixelated. The key you see is GitHub's sample token.
 > Use a harmless sample key only. Never paste a real one, not even an old one.
 
 ---
@@ -14,6 +14,8 @@ Each section has the same number as the script step and the video chip. Labels w
 2. Commit a file `config/payout.json` with a sample key in it. In the next commit, delete the file.
 3. Open the repo's **Code** tab: nothing to see. Open **Commits** → the first of the two commits: there it is.
 
+![One commit adds the key, the next one removes it](img/g1-commits.png)
+
 **As code:** `scripts/deploy.ps1`, step 1.
 
 <a id="g2"></a>
@@ -22,9 +24,14 @@ Each section has the same number as the script step and the video chip. Labels w
 **Where it lives:** repo → **Settings** → **Security and quality** (left menu) → **Advanced Security**.
 
 1. Repo → **Settings** → **General** → **Danger Zone** → **Change visibility** → **Change to public**.
-2. **Settings** → **Advanced Security** → **Secret Protection** → check that it's on.
-3. In the same section, **Push protection** → **Enable** ← **the one setting**.
+2. **Settings** → **Advanced Security** → **Secret Protection** → check that it's on (you see a **Disable** button).
+3. In the same section, **Push protection** → switch to **On** ← **the one setting**.
 4. Repo → **Security and quality** tab → **Secret scanning** (left menu). Open the alert. It shows the commit, not a file on `main`.
+   The tag **Public leak** means: the key was in a public repo.
+
+![Secret Protection and push protection](img/g2-settings.png)
+![One open alert](img/g2-list.png)
+![The alert, with GitHub's own four steps](img/g2-alert.png)
 
 **As code:** `scripts/deploy.ps1`, step 2.
 
@@ -35,6 +42,11 @@ Each section has the same number as the script step and the video chip. Labels w
 2. Put it in **Settings** → **Secrets and variables** → **Actions** → `PAYOUT_KEY`. Never in a file.
 3. Turn the old key off. **Try it.** You want a 401.
 4. Only now: the alert → **Close as** → **Revoked** → write what you tested in the comment → **Close alert**.
+
+GitHub's alert page now lists the same order: rotate, revoke, check the logs, close as revoked.
+
+![The new key lives in the Actions secret](img/g3-actions-secret.png)
+![Closed as revoked, with the test in the comment](img/g3-revoked.png)
 
 Do you need to rewrite the history? Usually not. A dead key in the history is just text. Rewriting is for things you can't change, like personal data.
 
@@ -56,14 +68,21 @@ Do you need to rewrite the history? Usually not. A dead key in the history is ju
 2. Open a pull request. The **house-keys** check fails and names the commit, the file and the line.
 3. On your own machine, once per clone: `git config core.hooksPath .githooks`. Now the commit stops too.
 
+![The check names the commit, the file and the line](img/g5-log.png)
+
 **As code:** `repos/marigold-payouts/gates/house-keys.mjs`, `patterns.json`, `.github/workflows/house-keys.yml`.
 
 <a id="g6"></a>
 ## G6 · Wave it through, and find it again  (step 6)
 
 1. Push a sample key. Open the link in the answer, as the same person who pushed.
-2. Choose **It's used in tests** → **Allow me to push this secret** → push again.
+2. Choose **It's used in tests** → **Allow me to expose this secret** → push again.
 3. **Security and quality** → **Secret scanning**: no open alerts. Now type `bypassed:true` in the filter. There it is, already closed.
+
+![The bypass page](img/g4-bypass-page.png)
+![No open alerts](img/g6-none-open.png)
+![bypassed:true finds it](img/g6-bypassed.png)
+![The alert's own history: bypassed, opened, closed](img/g6-alert.png)
 
 **As code:** `scripts/break-it.ps1`. The full story: [break-it.md](../break-it.md).
 

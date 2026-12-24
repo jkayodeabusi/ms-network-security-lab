@@ -1,0 +1,9 @@
+{
+    "ran":  "2026-12-24T17:52:01.0630927-05:00",
+    "pull":  4,
+    "dismissed":  2,
+    "state":  "dismissed",
+    "reason":  "won\u0027t fix",
+    "comment":  "Public holidays are meant to be public. The table has two columns: a date and a name.",
+    "openAfter":  0
+}

@@ -1,6 +1,6 @@
 # T2·11 · Stopping Leaked Secrets with GitHub Secret Scanning and Push Protection
 
-**Solution report** · status: **built and checked offline 2026-12-24, not run live yet** · output in [`../evidence/`](../evidence/)
+**Solution report** · status: **run live 2026-12-24, 9 PASS; phase 5 (paid) not run** · output in [`../evidence/`](../evidence/)
 
 | | |
 |---|---|
@@ -31,9 +31,9 @@
 | A | PowerShell, YAML, JSON; actionlint | PASS (2026-12-24; `evidence/offline-checks.txt`) |
 | B | our own format, in real git: staged, in history, placeholders, a password with no pattern | 9 of 9 (`evidence/secrets-tests.txt`) |
 | C | 300 made-up alerts, sorted | 7 for right now, 21 for today, 22 that were waved through (`evidence/triage-sample.txt`) |
-| D | the whole script chain against a fake GitHub on one machine | 9 PASS, 1 INFO (`evidence/simulated-run.txt`). Not proof of how GitHub behaves |
-| E | the deleted key found on the day the repo goes public | not run live yet |
-| F | the refused push; the key that was waved through | not run live yet |
+| D | the whole script chain in a test organization | 9 PASS, 1 INFO (`evidence/live/break-it-and-verify.txt`) |
+| E | the deleted key found on the day the repo goes public | alert 1, seconds later: `config/payout.json`, line 2 (`evidence/live/history.json`) |
+| F | the refused push; the key that was waved through | refused with GH013; the second one was born closed, with 0 open alerts and a working key |
 
 ## 4. Decisions and limits
 - [ADR-001](adr-001-second-person-for-bypass.md): the person who is blocked doesn't decide alone.
