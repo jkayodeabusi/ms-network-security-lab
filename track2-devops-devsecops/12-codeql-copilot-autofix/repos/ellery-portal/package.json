@@ -1,0 +1,7 @@
+{
+  "name": "ellery-portal",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --import ./test/hooks.mjs --test \"test/*.test.js\"" },
+  "engines": { "node": ">=24" }
+}

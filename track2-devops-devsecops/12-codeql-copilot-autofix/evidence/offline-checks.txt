@@ -1,0 +1,21 @@
+# 12-codeql-copilot-autofix offline checks · 2026-12-24T21:48Z · Node v24.16.0
+## YAML / JSON parse (PyYAML 6.0.4)
+OK   repos/ellery-portal/package.json
+OK   repos/ellery-portal/.github/codeql/queries/qlpack.yml
+OK   repos/ellery-portal/.github/workflows/codeql.yml
+OK   repos/ellery-portal/.github/workflows/tests.yml
+OK   security/code-scanning-gate.json
+yaml/json failures: 0
+## PowerShell parse (Windows PowerShell 5.1.26100.10248 parser)
+OK   GitHubLab.ps1
+OK   break-it.ps1
+OK   deploy.ps1
+OK   fixes.ps1
+OK   lab.ps1
+OK   teardown.ps1
+OK   triage.ps1
+OK   verify.ps1
+OK   config.psd1 (Import-PowerShellDataFile)
+ps1 failures: 0
+## actionlint
+actionlint exit: 0

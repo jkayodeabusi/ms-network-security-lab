@@ -1,0 +1,26 @@
+# CodeQL 2.27.7 on one machine, 2026-12-24. Command: bash tests/codeql-local.sh <codeql> <work folder>
+# The real tool and the real queries, but not GitHub: no alert page, no pull request, no Autofix.
+
+our query: compiles
+today-javascript: 2 result(s)
+   js/sql-injection · error · security 8.8 · src/permits.js:6
+      server.js:8 → server.js:12 → permits.js:4 → permits.js:5 → permits.js:6
+   ellery/old-records-lookup · warning · security 8.8 · src/archive.js:5
+      server.js:8 → server.js:12 → archive.js:4 → archive.js:5
+today-python: 0 result(s)
+today-actions: 0 result(s)
+strip-quotes-javascript: 2 result(s)
+   js/sql-injection · error · security 8.8 · src/permits.js:7
+      server.js:8 → server.js:12 → permits.js:4 → permits.js:5 → permits.js:6 → permits.js:7
+   ellery/old-records-lookup · warning · security 8.8 · src/archive.js:5
+      server.js:8 → server.js:12 → archive.js:4 → archive.js:5
+old-cleaner-javascript: 1 result(s)
+   ellery/old-records-lookup · warning · security 8.8 · src/archive.js:5
+      server.js:8 → server.js:12 → archive.js:4 → archive.js:5
+parameter-javascript: 1 result(s)
+   ellery/old-records-lookup · warning · security 8.8 · src/archive.js:5
+      server.js:8 → server.js:12 → archive.js:4 → archive.js:5
+cleaned-up-javascript: 0 result(s)
+planning-javascript: 1 result(s)
+   ellery/old-records-lookup · warning · security 8.8 · src/planning.js:5
+      server.js:9 → server.js:13 → planning.js:4 → planning.js:5

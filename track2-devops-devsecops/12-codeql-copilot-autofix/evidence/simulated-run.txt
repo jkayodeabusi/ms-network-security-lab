@@ -1,0 +1,102 @@
+# Every script, start to end, against a FAKE GitHub on one machine · 2026-12-24
+# It tests the scripts. It does not show how GitHub, CodeQL or Copilot Autofix behave: the scan results, the Autofix answer and the refusal text are ours.
+
+Step 1 · ellery-portal: the portal, with its scan workflow
+  OK  created <test-org>/ellery-portal (public)
+  OK  pushed <test-org>/ellery-portal @ a796abe
+
+Step 2 · The first scan: three languages and our own checker
+  #1  js/sql-injection         error   high     src/permits.js:6
+  #2  ellery/old-records-lookup warning high     src/archive.js:5
+  #3  ellery/grant-to-public   warning high     db/schema.sql:4
+  #4  ellery/grant-to-public   warning high     db/schema.sql:5
+
+Next: ./fixes.ps1 -Phase Propose
+
+Step 1 · ellery-portal: the portal, with its scan workflow
+  ..  the repo exists already, so its code is left alone
+
+Step 2 · The first scan: three languages and our own checker
+  ..  recorded earlier
+
+Step 3 · Copilot Autofix, alert 1
+  success: Use a query parameter instead of joining text.
+--- src/permits.js
+@@ -2,7 +2,7 @@ import { Pool } from 'pg';
+ const pool = new Pool();
+
+ export async function findPermits(name) {
+-  const sql = "SELECT number, owner, street FROM permits WHERE is_public = true AND owner = '" + name + "'";
+-  const { rows } = await pool.query(sql);
++  const sql = "SELECT number, owner, street FROM permits WHERE is_public = true AND owner = $1";
++  const { rows } = await pool.query(sql, [name]);
+   return rows;
+ }
+
+Step 4 · The same two tests for every fix
+  autofix       tests: success  alert: gone
+  strip-quotes  tests: failure  alert: still open
+  old-cleaner   tests: failure  alert: gone
+
+Read the diff yourself. Then: ./fixes.ps1 -Phase Merge -Fix autofix
+refused: There is no 'parameter' pull request. Run -Phase Propose first.
+  OK  merged pull request 1
+  ..  closed pull request 2 (strip-quotes)
+  ..  closed pull request 3 (old-cleaner)
+  OK  open js/sql-injection alerts on main: 0
+
+Step 5 · Fix what is wrong, and dismiss what is right
+  OK  alert 4 dismissed: won't fix. "Public holidays are meant to be public. The table has two columns: a date and a name."
+
+Step 6 · The gate
+  OK  ruleset code-scanning-gate: active, security alerts at high_or_higher
+
+Next: ./break-it.ps1 -Phase Open, and -Phase Restore right after
+
+Step Check                                                Result Detail
+---- -----                                                ------ ------
+1    three languages and our own checker are scanned      PASS   /language:javascript-typescript, /language:python, /language:actions, grants
+2    CodeQL found the SQL injection                       PASS
+2    our own query found the library CodeQL does not know PASS
+2    our checker is in the same list, twice               PASS
+3    Copilot Autofix                                      INFO   success: Use a query parameter instead of joining text.
+4    strip-quotes: the tests refuse it                    PASS   alert still open
+4    old-cleaner: the tests refuse it                     PASS   alert GONE, and the hole is not
+4    a fix is merged, and the alert is closed on main     PASS   fix: autofix
+5    one alert dismissed, with a reason and a sentence    PASS   won't fix
+7    break-it                                             SKIP   run break-it.ps1
+6    the gate is on, at high or higher                    PASS   high_or_higher
+end  no open alert on main                                PASS
+
+All checks PASS (INFO/SKIP lines are evidence, not failures).
+
+Step 7 · Break it: Open
+WARNING: gate: Alerts = errors, Security alerts = none
+  alert: warning, security high · check: failure · merged: True
+
+Now restore it: ./break-it.ps1 -Phase Restore
+
+Step 7 · Break it: Restore
+  OK  gate: security alerts at high_or_higher
+  OK  the page is out of main
+  OK  same page, same alert: refused. Repository rule violations found: Code scanning is waiting for results or found alerts
+
+Step Check                                                        Result Detail
+---- -----                                                        ------ ------
+1    three languages and our own checker are scanned              PASS   /language:javascript-typescript, /language:python, /language:actions, grants
+2    CodeQL found the SQL injection                               PASS
+2    our own query found the library CodeQL does not know         PASS
+2    our checker is in the same list, twice                       PASS
+3    Copilot Autofix                                              INFO   success: Use a query parameter instead of joining text.
+4    strip-quotes: the tests refuse it                            PASS   alert still open
+4    old-cleaner: the tests refuse it                             PASS   alert GONE, and the hole is not
+4    a fix is merged, and the alert is closed on main             PASS   fix: autofix
+5    one alert dismissed, with a reason and a sentence            PASS   won't fix
+7    wrong gate: a warning with high security severity was merged PASS   check: failure
+7    right gate: the same page was refused                        PASS
+6    the gate is on, at high or higher                            PASS   high_or_higher
+end  no open alert on main                                        PASS
+
+All checks PASS (INFO/SKIP lines are evidence, not failures).
+  OK  the weekly scan is off. The repo, its alerts and the gate stay.
+  ..  the gate now waits for a scan that never comes: enable the workflow again before you open a pull request

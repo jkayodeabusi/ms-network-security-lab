@@ -1,0 +1,13 @@
+# node --test tests/portal.test.mjs · 2026-12-24 · Node v24.16.0 · real HTTP, real SQL (node:sqlite, in memory)
+✔ today: one resident is fine, one gets an error, and one visitor gets everything
+✔ fix 1, strip the quotes: the attack stops, and O'Brien disappears
+✔ fix 2, the old cleaner: nothing changes for the attacker
+✔ fix 3, a parameter: everybody gets the right answer
+✔ the two missing tests fail fixes 1 and 2, and pass fix 3
+✔ the app's own test is green today. That is the problem
+✔ the old records library has the same hole, and the same fix
+✔ our checker: two findings today, one after the clean-up, in valid SARIF
+✔ our query is a "warning" with a high security severity: exactly what the wrong gate lets through
+ℹ tests 9
+ℹ pass 9
+ℹ fail 0
