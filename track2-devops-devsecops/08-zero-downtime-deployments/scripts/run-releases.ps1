@@ -24,6 +24,7 @@ function Show($Run) { Write-Note "$($Run.conclusion): $($Run.marks -join ', ')";
 if (Want 'Baseline') {
     Write-Step '3' 'Version 1 is live: the old code and the old column'
     $x = Start-LabRun -Repo $repo -Workflow 'release.yml' -Inputs @{ version = '1'; migrate = 'false' }; Show $x; Save 'baseline' $x
+    if ($x.marks -notcontains 'T208-LIVE-V1') { throw 'Version 1 did not go live, so the rest would prove nothing. Open the run on GitHub.' }
 }
 if (Want 'AppFirst') {
     Write-Step '4' 'The incident, replayed behind a gate: version 2 without its database change'
@@ -43,11 +44,13 @@ if (Want 'InOrder') {
     finally { $null = New-Item (Join-Path $cfg.StateDir 'stop') -ItemType File -Force; $c = $probe | Wait-Job -Timeout 60 | Receive-Job; $probe | Remove-Job -Force }
     Show $x; $x | Add-Member probe ($c | Select-Object requests, failed, v1, v2)
     Write-Note "customers: $($c.requests) requests, $($c.failed) failed. $($c.v1) got version 1, $($c.v2) got version 2"; Save 'inOrder' $x
+    if ($x.marks -notcontains 'T208-LIVE-V2') { throw 'Version 2 did not go live. Open the run on GitHub.' }
 }
 if (Want 'Rollout') {
     Write-Step '6' 'Deployed is not released: 5%, 50%, then off'
     foreach ($s in @{ n = 'flag5'; percent = '5'; enabled = 'true' }, @{ n = 'flag50'; percent = '50'; enabled = 'true' }, @{ n = 'flagOff'; percent = '50'; enabled = 'false' }) {
         $x = Start-LabRun -Repo $repo -Workflow 'rollout.yml' -Inputs @{ percent = $s.percent; enabled = $s.enabled }; Show $x; Save $s.n $x
+        if ($x.conclusion -ne 'success') { throw "The flag did not reach the app at $($s.percent)%. Open the run on GitHub." }
     }
 }
 if (Want 'Contract') {

@@ -7,7 +7,7 @@ param location string
 param resourceGroupName string
 
 @description('Has staging slots: Standard (S1) or higher. Basic and Free do not (facts S1).')
-param planSku string = 'S1'
+param planSku string = 'P0v3'
 
 @description('What GitHub sends for the environment production.')
 param releaseSubject string

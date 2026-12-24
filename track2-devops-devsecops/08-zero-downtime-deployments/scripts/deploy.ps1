@@ -3,7 +3,7 @@
     T2·08 Steps 1 and 2 · the repo and its two environments, then the Azure side as a deployment stack, then the settings.
 .DESCRIPTION
     -WhatIf changes nothing. It shows Azure's own what-if once the repo exists.
-    COST: an S1 Linux plan is billed per hour from the moment this finishes until teardown.ps1 runs.
+    COST: a P0v3 Linux plan is billed per hour from the moment this finishes until teardown.ps1 runs.
     Needs: gh with scopes repo, workflow. Azure CLI signed in as Owner of a TEST subscription.
 .EXAMPLE
     ./deploy.ps1 -WhatIf
@@ -54,7 +54,10 @@ foreach ($n in 'Microsoft.Web', 'Microsoft.AppConfiguration', 'Microsoft.Managed
     if ((Invoke-Az @('provider', 'show', '-n', $n)).registrationState -ne 'Registered') { Write-Note "registering $n (free, takes a minute or two)"; $null = Invoke-Az @('provider', 'register', '-n', $n, '--wait') }
 }
 # denyDelete: nobody deletes a managed resource by hand, not even an Owner. deleteAll: what leaves the template leaves Azure (facts D1, D2)
-$s = Invoke-Az (@('stack', 'sub', 'create', '--name', $cfg.StackName, '--deny-settings-mode', 'denyDelete', '--action-on-unmanage', 'deleteAll', '--yes') + $target)
+for ($i = 1; ; $i++) {   # a tenant's first stack with deny settings registers a service, and that can fail for a few minutes
+    try { $s = Invoke-Az (@('stack', 'sub', 'create', '--name', $cfg.StackName, '--deny-settings-mode', 'denyDelete', '--action-on-unmanage', 'deleteAll', '--yes') + $target); break }
+    catch { if ($i -ge 8 -or "$_" -notmatch 'DeploymentStackTenantRegistrationFailed') { throw }; Write-Note "Azure is still setting up deny settings for this tenant ($i)"; Start-Sleep -Seconds 60 }
+}
 $out = $s.outputs; $o = [ordered]@{}
 foreach ($k in 'appName', 'productionHost', 'stagingHost', 'flagStoreName', 'deployClientId', 'tenantId') { $o[$k] = $out.$k.value }
 $o | ConvertTo-Json | Set-Content -Path (Join-Path $cfg.StateDir 'outputs.json') -Encoding UTF8

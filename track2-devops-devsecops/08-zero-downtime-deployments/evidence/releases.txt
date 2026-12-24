@@ -1,0 +1,34 @@
+# T2·08 steps 3 to 8, from run-releases.ps1 · run live 2026-12-24 · random name endings removed
+
+Step 3 · Version 1 is live: the old code and the old column
+  ..  success: T208-GATE-PASSED, T208-LIVE-V1
+  ..  GATE: PASS
+  ..  GATE: PASS
+
+Step 4 · The incident, replayed behind a gate: version 2 without its database change
+  ..  failure: T208-GATE-STOPPED
+  ..  GATE: STOP. not ready within 240s: orders table has no column: total_cents
+  ..  production still runs version 1
+
+Step 5 · The right order, with a customer knocking twice a second
+  ..  success: T208-EXPANDED, T208-GATE-PASSED, T208-LIVE-V2
+  ..  columns: id,total,total_cents
+  ..  GATE: PASS
+  ..  GATE: PASS
+  ..  customers: 259 requests, 0 failed. 209 got version 1, 50 got version 2
+
+Step 6 · Deployed is not released: 5%, 50%, then off
+  ..  success: T208-FLAG-5
+  ..  new checkout: 21 of 400 (asked for 5%, expected exactly 21)
+  ..  success: T208-FLAG-50
+  ..  new checkout: 188 of 400 (asked for 50%, expected exactly 188)
+  ..  success: T208-FLAG-OFF
+  ..  new checkout: 0 of 400 (asked for 0%, expected exactly 0)
+
+Step 7 · Remove the old column while version 1 is still one swap away
+  ..  failure: T208-CONTRACT-REFUSED
+  ..  version 2 is in a slot
+  ..  version 1 is in a slot
+
+Step 8 · You are an Owner. Try to delete the alert rule by hand
+  ..  DenyAssignmentAuthorizationFailed

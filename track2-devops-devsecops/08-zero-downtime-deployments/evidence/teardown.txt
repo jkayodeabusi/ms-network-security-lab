@@ -1,0 +1,5 @@
+# T2·08 teardown · run live 2026-12-24
+  OK  deleted stack-t208 and what it managed
+
+Read back: stack exists = False; resource group exists = False
+The GitHub repo costs nothing, so it stays. The IDs in it point at an identity that no longer exists.

@@ -30,5 +30,5 @@ jobs:
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
       - name: Remove the old column
         run: |
-          az appconfig kv set -n "${{ vars.FLAG_STORE }}" --auth-mode login --key orders-db:columns --value id,total_cents --yes -o none
+          az appconfig kv set --endpoint "https://${{ vars.FLAG_STORE }}.azconfig.io" --auth-mode login --key orders-db:columns --value id,total_cents --yes -o none
           echo T208-CONTRACTED

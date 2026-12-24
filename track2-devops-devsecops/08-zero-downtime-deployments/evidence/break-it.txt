@@ -1,0 +1,23 @@
+# T2·08 break-it.ps1 -Phase Open, then -Phase Restore · run live 2026-12-24 · random name endings removed
+
+Step 9 · Break it: Open
+  OK  WEBSITE_SWAP_WARMUP_PING_STATUSES is gone from both slots
+  ..  T208-BAD-BUILD-LIVE production /checkout answers 500
+  OK  T208-BAD-BUILD-LIVE
+
+Checkout is DOWN. Take your screenshots, then: ./break-it.ps1 -Phase Restore
+
+Step 9 · Break it: Restore
+  OK  production is back on version 2. The good build was waiting in staging
+  OK  WEBSITE_SWAP_WARMUP_PING_STATUSES = 200 on both slots
+  ..  T208-SWAP-REFUSED production /checkout answers 200
+  OK  T208-SWAP-REFUSED
+
+== What App Service said when it refused (GitHub run log)
+ERROR: Cannot swap slots for site 'app-t208-checkout-<suffix>' because application initialization in slot 'staging' returned HTTP status
+code '503' from warmup path '/ready', but the configured expected status codes are '200'. Verify the WEBSITE_SWAP_WARMUP_PING_PATH and
+WEBSITE_SWAP_WARMUP_PING_STATUSES app settings.
+
+== The alert (UTC)
+16:07 to 16:08  production answered 69 requests with a 5xx (3, then 66)
+16:10:51        alert-t208-checkout-5xx fired. Production was already healthy again

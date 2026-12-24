@@ -1,15 +1,18 @@
-✔ version 2 without its column: gate says stop, and says why (4208.0724ms)
-✔ after expand, version 1 and version 2 both pass (200.376ms)
-✔ the wrong build in the slot does not pass (4135.9189ms)
-✔ a broken build answers, but not with 200 (71.9064ms)
-✔ one failed request is enough to stop a release (0.1733ms)
-✔ slow is a failure too (0.096ms)
-✔ 5% is about 5%, and the same customer keeps the same answer (35.9305ms)
-✔ staff see it at 0%, and the switch turns it off for them too (0.1579ms)
-ℹ tests 8
+# node --test tests/app-and-gate.test.mjs · 2026-12-24T15:57Z · Node v24.16.0
+✔ version 2 without its column: gate says stop, and says why
+✔ after expand, version 1 and version 2 both pass
+✔ the wrong build in the slot does not pass
+✔ a broken build answers, but not with 200
+✔ one failed request is enough to stop a release
+✔ slow is a failure too
+✔ 5% is about 5%, and the same customer keeps the same answer
+✔ staff see it at 0%, and the switch turns it off for them too
+✔ the count is exact: an app still at 0% does not pass as 5%
+ℹ tests 9
 ℹ suites 0
-ℹ pass 8
+ℹ pass 9
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
+ℹ duration_ms 11370.3028

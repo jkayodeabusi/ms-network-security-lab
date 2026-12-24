@@ -7,7 +7,7 @@
 [ADR-001](architecture/adr-001-slot-gate-flag.md) · [threat notes](architecture/threat-notes.md)
 
 > **COST / LICENCE**
-> - Azure: one **S1 Linux App Service plan, about $0.10 an hour** (list price, East US 2, 2026-12-24), billed until you tear it down.
+> - Azure: one **P0v3 Linux App Service plan, about $0.08 an hour** (list price, West US 2, 2026-12-24), billed until you tear it down.
 >   One alert rule. The App Configuration store is on the Free tier. **Run `teardown.ps1` when you're done.**
 > - GitHub: a **Free** org with a **public** repo.
 
@@ -72,9 +72,14 @@ node --test tests/app-and-gate.test.mjs     # no sign-in: the real app and the r
 - **Deny settings only stop deletes here.** `denyWriteAndDelete` is stricter, and then the pipeline's identity must be excluded.
 - **The Free flag store allows 1,000 requests a day.** Two slots asking every 30 seconds use that up in about four hours. The app then
   keeps its last good settings.
+- **Region and size matter.** Our subscription had no App Service quota in five regions, and an S1 plan was too small to start two slots
+  (facts L1, L3). If a deploy fails on quota, change `Location` in `scripts/config.psd1`.
 - `azure-pipelines/release.yml` shows the same design in Azure Pipelines. It hasn't been run.
 
 ## Tested
 
-Offline on 2026-12-24: Bicep compiles, PowerShell, YAML and JSON parsed, actionlint clean, migration orders 6 of 6, app and gate tests
-8 of 8 ([evidence](evidence/README.md)). Azure's own what-if accepted the template. **Not deployed yet.**
+**Run live on 2026-12-24** ([evidence](evidence/README.md)): the gate stopped version 2 without its column, the right order went live with 259
+customer requests and 0 failed, the flag reached exactly 21 and 188 of 400 customers, the early contract and the Owner's delete were refused,
+and the break-it was reproduced and restored. `verify.ps1`: all checks PASS. Azure was torn down and read back.
+
+Offline, the same day: Bicep compiles, PowerShell, YAML and JSON parsed, actionlint clean, migration orders 6 of 6, app and gate tests 9 of 9.

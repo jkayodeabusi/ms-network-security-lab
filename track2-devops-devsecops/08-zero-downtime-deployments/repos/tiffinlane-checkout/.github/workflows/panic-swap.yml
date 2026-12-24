@@ -33,7 +33,6 @@ jobs:
             code=$(curl -s -o /dev/null -w '%{http_code}' "https://${{ vars.PRODUCTION_HOST }}/checkout"); echo "production /checkout answers $code"
             if [ "$code" = 500 ]; then echo T208-BAD-BUILD-LIVE; fi
           else
-            az webapp deployment slot swap -g "$RG" -n "$APP" --slot staging --target-slot production --action reset --only-show-errors -o none || true
             code=$(curl -s -o /dev/null -w '%{http_code}' "https://${{ vars.PRODUCTION_HOST }}/checkout"); echo "production /checkout answers $code"
             if [ "$code" = 200 ]; then echo T208-SWAP-REFUSED; fi
           fi

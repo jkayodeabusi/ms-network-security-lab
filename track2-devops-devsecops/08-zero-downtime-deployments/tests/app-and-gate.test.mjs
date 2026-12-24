@@ -37,3 +37,8 @@ test('5% is about 5%, and the same customer keeps the same answer', () => {
   assert.ok(five.length > 200 && five.length < 300, String(five.length)); assert.ok(five.every((u) => flagIsOn(at(50), u)), 'going from 5% to 50% must not take it away from anyone');
 });
 test('staff see it at 0%, and the switch turns it off for them too', () => { assert.equal(flagIsOn(at(0), 'ana', ['staff']), true); assert.equal(flagIsOn(at(0), 'ana'), false); assert.equal(flagIsOn(at(100, false), 'ana', ['staff']), false); });
+test('the count is exact: an app still at 0% does not pass as 5%', async () => {   // found in the live run: "within 6 points" let 0 pass
+  const count = (host, want) => new Promise((r) => spawn(process.execPath, [join(repo, 'gates/share.mjs'), host, String(want)], { env: { ...process.env, TRIES: '1' } }).once('exit', r));
+  const stale = await start(v2, 'id,total_cents', at(0)), fresh = await start(v2, 'id,total_cents', at(5)), off = await start(v2, 'id,total_cents', at(50, false));
+  assert.equal(await count(stale, 5), 1); assert.equal(await count(fresh, 5), 0); assert.equal(await count(fresh, 50), 1); assert.equal(await count(off, 0), 0);
+});

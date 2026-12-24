@@ -10,8 +10,8 @@
     ReleaseEnvironment = 'production'          # main only. No reviewer: at 40 deploys a day, the gate decides
     ContractEnvironment = 'database-contract'  # main only, and a person approves
 
-    Location           = 'eastus2'
+    Location           = 'westus2'            # many subscriptions start with 0 App Service quota in busy regions: change this if deploy says 'quota'
     ResourceGroup      = 'rg-t208-tiffinlane'
     StackName          = 'stack-t208'
-    PlanSku            = 'S1'                  # the cheapest tier family with slots (facts S1). Billed per hour until teardown
+    PlanSku            = 'P0v3'                # S1 has slots too, but its one slow core sat at 100% and never started two (facts L3). Billed per hour until teardown
 }

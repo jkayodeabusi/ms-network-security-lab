@@ -25,7 +25,7 @@ var warmupGate = empty(warmupStatuses) ? [] : [{ name: 'WEBSITE_SWAP_WARMUP_PING
 var identity = { type: 'UserAssigned', userAssignedIdentities: { '${appIdentityId}': {} } }
 var siteConfig = {
   linuxFxVersion: 'NODE|24-lts'
-  appCommandLine: 'node server.js'
+  appCommandLine: ''   // package.json's start script runs the app. A fixed command would crash-loop both slots until the first deploy
   alwaysOn: true
   minTlsVersion: '1.2'
   ftpsState: 'Disabled'

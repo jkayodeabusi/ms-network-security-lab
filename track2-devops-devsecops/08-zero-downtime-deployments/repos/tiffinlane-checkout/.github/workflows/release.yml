@@ -37,9 +37,9 @@ jobs:
       - name: 1 · Database first, and only ADD
         if: inputs.migrate && inputs.version == '2'
         run: |
-          now=$(az appconfig kv show -n "$STORE" --auth-mode login --key orders-db:columns --query value -o tsv)
+          now=$(az appconfig kv show --endpoint "https://$STORE.azconfig.io" --auth-mode login --key orders-db:columns --query value -o tsv)
           case ",$now," in *,total_cents,*) echo "already there: $now" ;; *)
-            az appconfig kv set -n "$STORE" --auth-mode login --key orders-db:columns --value "$now,total_cents" --yes -o none
+            az appconfig kv set --endpoint "https://$STORE.azconfig.io" --auth-mode login --key orders-db:columns --value "$now,total_cents" --yes -o none
             echo "columns: $now,total_cents" ;; esac
           echo T208-EXPANDED
 

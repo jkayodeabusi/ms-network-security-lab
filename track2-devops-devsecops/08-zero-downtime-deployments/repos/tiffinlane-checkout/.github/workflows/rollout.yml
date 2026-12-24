@@ -29,7 +29,7 @@ jobs:
       - name: Write the flag
         run: |
           jq -c --argjson p "$PERCENT" --argjson on "$ENABLED" '.enabled = $on | .conditions.client_filters[0].parameters.Audience.DefaultRolloutPercentage = $p' flags/new-checkout.json > flag.json
-          az appconfig kv set -n "$STORE" --auth-mode login --key .appconfig.featureflag/new-checkout --value "$(cat flag.json)" \
+          az appconfig kv set --endpoint "https://$STORE.azconfig.io" --auth-mode login --key .appconfig.featureflag/new-checkout --value "$(cat flag.json)" \
             --content-type 'application/vnd.microsoft.appconfig.ff+json;charset=utf-8' --yes -o none
       - name: Count who gets it
         run: |

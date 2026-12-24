@@ -1,0 +1,25 @@
+# T2·08 verify.ps1 · run live 2026-12-24, after break-it was restored
+
+Step Check                                                                   Result Detail
+---- -----                                                                   ------ ------
+1    production: only main                                                   PASS   main
+1    database-contract: only main                                            PASS   main
+1    database-contract: a person approves                                    PASS
+2    stack blocks deletes and cleans up after itself                         PASS   deny: denyDelete
+2    the resource group is in the stack too                                  PASS
+3    production: only 200 from /ready counts as warm                         PASS   path '/ready' statuses '200'
+3    staging: only 200 from /ready counts as warm                            PASS   path '/ready' statuses '200'
+5    flag store: no access keys                                              PASS
+5    versions                                                                INFO   production 2, staging 3
+3    version 1 live                                                          PASS
+4    version 2 without its column: the gate stopped it, production untouched PASS
+5    version 2 in the right order: live                                      PASS
+5    no customer request failed during the release                           PASS   259 requests, 0 failed
+6    flag: 5%, 50%, off, with no deploy                                      PASS
+7    old column stays while version 1 is one swap away                       PASS
+8    an Owner could not delete a managed resource                            PASS
+9    without the setting: the broken build went live                         PASS
+9    with it: App Service refused the same swap                              PASS
+
+
+

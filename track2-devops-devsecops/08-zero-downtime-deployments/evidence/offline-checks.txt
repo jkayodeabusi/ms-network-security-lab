@@ -1,4 +1,4 @@
-# 08-zero-downtime-deployments offline checks · 2026-12-24T14:44Z · Node v24.16.0
+# 08-zero-downtime-deployments offline checks · 2026-12-24T16:15Z · Node v24.16.0
 ## YAML / JSON parse (PyYAML 6.0.4)
 OK   azure-pipelines/release.yml
 OK   bicep/bicepconfig.json
@@ -19,6 +19,7 @@ OK   deploy.ps1
 OK   run-releases.ps1
 OK   teardown.ps1
 OK   verify.ps1
+OK   config.local.psd1 (Import-PowerShellDataFile)
 OK   config.psd1 (Import-PowerShellDataFile)
 ps1 failures: 0
 ## actionlint

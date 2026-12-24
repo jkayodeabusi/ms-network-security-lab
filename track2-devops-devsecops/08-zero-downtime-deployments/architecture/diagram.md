@@ -2,7 +2,7 @@
 
 **Interactive version:** [open the solution report](https://jkayodeabusi.github.io/ms-network-security-lab/track2-devops-devsecops/08-zero-downtime-deployments/architecture/solution-report.html). Pick a path or a phase, or play the story.
 
-> Status: built and checked offline on 2026-12-24 ([evidence](../evidence/)). **Not deployed yet.**
+> Status: run live on 2026-12-24, all checks PASS ([evidence](../evidence/)). Azure is torn down.
 
 ```mermaid
 flowchart LR
