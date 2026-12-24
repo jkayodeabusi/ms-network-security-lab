@@ -1,0 +1,6 @@
+# T2·11 · 300 MADE-UP alerts (tools/made-up-alerts.mjs), sorted by tools/triage.mjs · 2026-12-24
+   7  works, and public: rotate now
+  21  works: rotate today
+  22  waved through and closed: somebody must look again
+ 117  unknown: ask the owner if it still works
+ 133  dead: check the logs, then close as revoked

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Turn on once per clone: git config core.hooksPath .githooks   (a hook can be skipped, so the pull request checks again)
+exec node gates/house-keys.mjs --staged

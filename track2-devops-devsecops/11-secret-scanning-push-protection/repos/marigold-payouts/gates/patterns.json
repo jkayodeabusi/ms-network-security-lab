@@ -1,0 +1,10 @@
+{
+  "patterns": [
+    {
+      "name": "Marigold live payout key",
+      "pattern": "mgld_live_[a-z0-9]{24}",
+      "must_match": ["[0-9]"],
+      "must_not_match": ["x{8}"]
+    }
+  ]
+}

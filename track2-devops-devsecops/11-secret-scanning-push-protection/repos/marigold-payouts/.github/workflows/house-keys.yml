@@ -1,0 +1,22 @@
+# T2·11 · Step 5 · Looks for our own key format in every commit of a pull request.
+name: house-keys
+on: pull_request
+permissions: { contents: read }
+
+jobs:
+  house-keys:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24 }
+      - name: Every commit, not only the last one
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node gates/house-keys.mjs --range "$BASE..$HEAD"

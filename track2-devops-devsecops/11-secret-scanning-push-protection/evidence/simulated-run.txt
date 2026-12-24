@@ -1,0 +1,71 @@
+# T2·11 · SIMULATED run · 2026-12-24 · the lab's scripts against a small fake GitHub on one machine.
+# It tests the scripts. It says nothing about how the real GitHub behaves.
+
+Step 1 · marigold-payouts, private: a key goes in, and the next commit takes it out
+  OK  created <test-org>/marigold-payouts (private)
+  OK  pushed <test-org>/marigold-payouts @ c2bf789
+  OK  the file is gone from main. The partner still answers this key: 200
+
+Step 2 · The repo becomes public, with secret scanning and push protection on
+  OK  public, scanning on, push protection on
+  ..  waiting for the scan of the history
+  OK  alert 1: secret_scanning_sample_token in config/payout.json, line 2, in a file that isn't on main any more
+
+Next: ./rotate.ps1 -Alert 1 -For History
+
+Step 1 · marigold-payouts, private: a key goes in, and the next commit takes it out
+  ..  the repo exists already, so its history is left alone
+
+Step 2 · The repo becomes public, with secret scanning and push protection on
+  OK  public, scanning on, push protection on
+  ..  the history alert was recorded earlier
+
+Step 3 · Alert 1: rotate, prove, close
+  OK  old key before: 200 · old key now: 401 · new key: 200, and only in the Actions secret
+  OK  alert 1: resolved, revoked. The string is still in the history, and it opens nothing.
+
+Step 4 · git push, with a key in the commit
+  remote: error: GH013: Repository rule violations found for refs/heads/refund-12241340.
+  remote: - GITHUB PUSH PROTECTION
+  remote:   https://github.com/<test-org>/marigold-payouts/security/secret-scanning/unblock-secret/<id>
+  To <fake-remote>
+   ! [remote rejected] HEAD -> refund-12241340 (pre-receive hook declined)
+  error: failed to push some refs to '<fake-remote>'
+  
+  OK  refused with the key in it, accepted once the commit itself was fixed
+
+Step 5 · Our own key format: GitHub lets it in, our check does not
+  OK  T211-HOUSE-KEY-FOUND: caught, but only after the push. The paid custom pattern stops it before.
+
+Step 6 · Break it: Open
+  OK  first try: refused (409)
+WARNING: one reason, no second person: used_in_tests
+  alert 2: resolved as used_in_tests · open alerts: 0 · the key answers: 200
+
+Now restore it: ./break-it.ps1 -Phase Restore
+
+Step 6 · Break it: Restore
+  ..  alert 2: waved through as used_in_tests, 2026
+  OK  alert 2: open again
+
+Step 3 · Alert 2: rotate, prove, close
+  OK  old key before: 200 · old key now: 401 · new key: 200, and only in the Actions secret
+  OK  alert 2: resolved, revoked. The string is still in the history, and it opens nothing.
+
+Step Check                                                               Result Detail                    
+---- -----                                                               ------ ------                    
+1    the key was found in history, in a file that is not on main         PASS   alert 1, line 2           
+2    public, with secret scanning on                                     PASS                             
+2    push protection on                                                  PASS                             
+3    old key: 200, then 401. Then the alert was closed                   PASS                             
+4    push with a key: refused. Fixed commit: accepted                    PASS                             
+5    our own format: GitHub let it in, our check failed the pull request PASS                             
+6    waved through: alert born closed, 0 open, key working               PASS                             
+6    found again, reopened, rotated                                      PASS                             
+end  no alert open, none closed without a rotation                       PASS   2 alerts in total         
+7    second person for every bypass (paid)                               INFO   not available on this plan
+
+All checks PASS (INFO/SKIP lines are evidence, not failures).
+refused: This org is on the Free plan. Secret Protection needs Team or Enterprise. Nothing was changed.
+  OK  nothing paid was turned on
+  ..  the lab repo stays: a public repo costs nothing, and its keys open nothing
