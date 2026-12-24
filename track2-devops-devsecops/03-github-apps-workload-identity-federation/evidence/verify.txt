@@ -1,0 +1,20 @@
+﻿
+Step Check                                       Result Detail                                                                         
+---- -----                                       ------ ------                                                                         
+3    larkfield-ledger exists and is private      PASS                                                                                  
+3    larkfield-vault-notes exists and is private PASS                                                                                  
+3    larkfield-release-bot exists and is private PASS                                                                                  
+4    app has only the permissions in app/        PASS   contents:read, metadata:read                                                   
+4    app sees selected repos only                PASS   selected                                                                       
+5    no secret in the robot repo                 PASS   0 secret(s)                                                                    
+6    trusted run reaches exactly 1 repo          PASS                                                                                  
+6    trusted run reads the ledger                PASS                                                                                  
+6    trusted run can't see the notes repo        PASS                                                                                  
+6    trusted run can't write                     PASS                                                                                  
+6    the untrusted copy gets no token            PASS                                                                                  
+7    stolen classic token, Allowed: HTTP 200     PASS                                                                                  
+7    stolen classic token, Restricted: HTTP 403  PASS                                                                                  
+8    Azure DevOps service connections            INFO   run convert-service-connections.ps1 without -Convert: no line should say SECRET
+
+
+

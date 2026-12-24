@@ -6,7 +6,10 @@ Real output only, dated inside each file.
 |---|---|---|
 | `offline-checks.txt` | PowerShell, YAML and JSON parsed; actionlint | done 2026-12-24 |
 | `policy-match.txt` | `tests/policy-match.mjs`: which runs the policy trusts (a model) | done 2026-12-24 |
-| inventory, prove-app, replay-leak, verify, teardown | a run in a test org | **not run** |
+| `prove-app.json` | the trusted workflow and its untrusted copy, in a test org | done 2026-12-24 |
+| `verify.txt` | settings read back: 13 checks PASS, Azure DevOps INFO | done 2026-12-24 |
+| `leak-Allowed.json`, `leak-Restricted.json` | a throwaway classic token: 200/200, then 403/403 with GitHub's reason. Two tokens with the same scope were used, one per phase | done 2026-12-24 |
+| teardown | not needed: the repos and the app cost nothing, so they stay | kept 2026-12-24 |
 | service connection conversion | a run in an Azure DevOps organization | **not run** |
 
 Files are copied here from `state/` only after checking for names, emails, IDs, client IDs and the org name.

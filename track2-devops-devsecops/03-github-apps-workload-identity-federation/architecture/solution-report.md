@@ -1,6 +1,6 @@
 # T2·03 · Replacing Personal Access Tokens with GitHub Apps and Workload Identity Federation
 
-**Solution report** · status: **built and checked offline 2026-12-24** · **not run live yet** · output in [`../evidence/`](../evidence/)
+**Solution report** · status: **built and checked offline 2026-12-24** · **steps 1 to 7 run live the same day; Azure DevOps not run** · output in [`../evidence/`](../evidence/)
 
 | | |
 |---|---|
@@ -33,9 +33,9 @@ Then restrict classic tokens, one organization at a time.
 |---|---|---|
 | A | PowerShell, YAML, JSON parsed; actionlint | PASS (2026-12-24; `evidence/offline-checks.txt`) |
 | B | federation policy model, six runs | 6 of 6: only the release workflow on main is trusted (`evidence/policy-match.txt`) |
-| C | trusted run: 1 repo, ledger read, notes refused, write refused | **not run** |
-| D | untrusted copy: no token | **not run** |
-| E | leaked classic token, allowed then restricted | **not run** |
+| C | trusted run: 1 repo, ledger read, notes refused, write refused | PASS (2026-12-24; `evidence/prove-app.json`) |
+| D | untrusted copy: no token | HTTP 401 (2026-12-24; `evidence/prove-app.json`) |
+| E | leaked classic token, allowed then restricted | 200/200, then 403/403 (2026-12-24; `evidence/leak-*.json`) |
 | F | service connection converted and smoke-tested | **not run** |
 
 ## 4. Decisions and limits

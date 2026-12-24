@@ -51,9 +51,7 @@ node tests/policy-match.mjs                    # no sign-in: which runs would th
 # guide G4 and G5 in the browser: create the app, install it on ONE repo, add the policy; put AppClientId in config.local.psd1
 ./scripts/deploy.ps1                           # Step 5: APP_CLIENT_ID variable
 ./scripts/prove-app.ps1                        # Step 6: the trusted workflow, and the copy that gets a 401
-./scripts/replay-leak.ps1 -Phase Allowed       # Step 7: your throwaway classic token (guide G7)
-# guide G2 in the browser: restrict classic tokens
-./scripts/replay-leak.ps1 -Phase Restricted    # Step 7: 403
+./scripts/replay-leak.ps1                      # Step 7: asks for your throwaway classic token, then waits while you do guide G2, then tries again (G7)
 ./scripts/convert-service-connections.ps1 -Organization <url> -Project <name>    # Step 8, lists only
 ./scripts/verify.ps1                           # PASS / FAIL / INFO / SKIP per step
 ./scripts/teardown.ps1                         # asks before each delete, then lists what to remove by hand
@@ -85,4 +83,4 @@ node tests/policy-match.mjs                    # no sign-in: which runs would th
 ## Tested
 
 Offline on 2026-12-24: PowerShell, YAML and JSON parsed; actionlint clean; policy model 6 of 6
-([evidence](evidence/README.md)). **Not run against a GitHub org or Azure DevOps yet.**
+([evidence](evidence/README.md)). Steps 1 to 7 ran in a test GitHub org on 2026-12-24: all checks PASS. **Not run yet: Azure DevOps (step 8).**

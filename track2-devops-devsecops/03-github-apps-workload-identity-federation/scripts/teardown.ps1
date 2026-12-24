@@ -22,7 +22,7 @@ Write-Host @"
 
 By hand:
   1. Delete the throwaway classic token: your Settings > Developer settings > Personal access tokens > Tokens (classic).
-     Then clear it here:  Remove-Item Env:T203_LEAKED_PAT
+     If you set it as a variable, clear it:  Remove-Item Env:T203_LEAKED_PAT
   2. Delete the app: org Settings > Developer settings > Registered GitHub Apps > Edit > Advanced > Delete GitHub App.
   3. Put the org's personal access token settings back if you changed them (guide G2 has you note the old values).
 "@

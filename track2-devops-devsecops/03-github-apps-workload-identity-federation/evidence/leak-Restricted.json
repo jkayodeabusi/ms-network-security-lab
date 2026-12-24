@@ -1,0 +1,7 @@
+﻿{
+    "phase":  "Restricted",
+    "ran":  "2026-12-24T08:15:05.5441334-05:00",
+    "message":  "`\u003ctest-org\u003e` forbids access via a personal access token (classic). Please use a GitHub App, OAuth App, or a personal access token with fine-grained permissions.",
+    "larkfield-ledger":  403,
+    "larkfield-vault-notes":  403
+}

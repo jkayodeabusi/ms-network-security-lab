@@ -2,7 +2,7 @@
 
 **Interactive version:** [open the solution report](https://jkayodeabusi.github.io/ms-network-security-lab/track2-devops-devsecops/03-github-apps-workload-identity-federation/architecture/solution-report.html). Pick a path or a phase, or play the story.
 
-> Status: built and checked offline on 2026-12-24 ([evidence](../evidence/)). **Not run live yet.** App federation is a public preview.
+> Status: built and checked offline on 2026-12-24 ([evidence](../evidence/)). **Steps 1 to 7 ran live the same day; Azure DevOps did not.** App federation is a public preview.
 
 ```mermaid
 flowchart LR

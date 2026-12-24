@@ -11,34 +11,23 @@ Org Settings > Personal access tokens > Settings > Tokens (classic)
 
 1. Make a **throwaway classic token**: your **Settings → Developer settings → Personal access tokens → Tokens (classic)**,
    scope `repo`, expires in 7 days.
-2. In your own terminal (type it yourself; it isn't saved):
+2. With classic tokens still allowed in the org, run this in your own terminal. It asks for the token, hidden:
 
    ```powershell
-   $env:T203_LEAKED_PAT = Read-Host 'token'
+   ./scripts/replay-leak.ps1
    ```
-   ```powershell
-   ./scripts/replay-leak.ps1 -Phase Allowed
-   ```
-3. Restrict classic tokens (guide G2), then:
-
-   ```powershell
-   ./scripts/replay-leak.ps1 -Phase Restricted
-   ```
+3. When the script waits, restrict classic tokens (guide G2), save, and press Enter.
 
 | Repo | It was made for | Classic allowed | Classic restricted |
 |---|---|---|---|
 | `larkfield-ledger` | yes | 200 | **403** |
 | `larkfield-vault-notes` | **no** | **200** | **403** |
 
-These are the results the docs predict (facts P1, P3). `verify.ps1` compares them with yours.
+Run live on 2026-12-24 with these results ([evidence](evidence/README.md)). `verify.ps1` compares them with yours.
 
 ## Restore and clean up
 
-Delete the token on the same page, clear the variable, and put the org setting back if you want it back:
-
-```powershell
-Remove-Item Env:T203_LEAKED_PAT
-```
+Delete the token on the same page, and put the org setting back if you want it back.
 
 ## Why it works
 
