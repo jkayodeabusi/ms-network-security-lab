@@ -1,0 +1,12 @@
+Step 4 · GitHub MCP server, toolset "issues"
+  …/mcp/x/issues → 11 tools
+      add_issue_comment, get_label, issue_read, issue_write, list_issue_fields, list_issue_types, list_issues, search_issues, sub_issue_write, update_issue_comment, update_issue_status
+  …/mcp/x/issues/readonly → 6 tools
+      get_label, issue_read, list_issue_fields, list_issue_types, list_issues, search_issues
+
+Step 4 · Azure DevOps MCP server
+  no headers → 45 tools
+  X-MCP-Toolsets: wit → 13 tools
+      core_list_project_teams, core_list_projects, search_workitem, wit_backlog, wit_backlog_write, wit_query, wit_work_item, wit_work_item_attachment, wit_work_item_attachment_link, wit_work_item_attachment_upload, wit_work_item_comment_write, wit_work_item_link_write, wit_work_item_write
+  X-MCP-Toolsets: wit + X-MCP-Readonly: true → 7 tools
+      core_list_project_teams, core_list_projects, search_workitem, wit_backlog, wit_query, wit_work_item, wit_work_item_attachment

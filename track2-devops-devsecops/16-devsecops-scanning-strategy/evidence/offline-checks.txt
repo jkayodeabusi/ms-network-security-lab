@@ -1,0 +1,10 @@
+# 16-devsecops-scanning-strategy offline checks · 2026-12-25T05:21Z · Node v24.16.0
+## YAML / JSON parse (PyYAML 6.0.4)
+OK   design/exceptions.example.json
+OK   design/strategy.json
+yaml/json failures: 0
+## PowerShell parse (Windows PowerShell 5.1.26100.10248 parser)
+OK   GitHubLab.ps1
+ps1 failures: 0
+## actionlint
+no workflows in this lab

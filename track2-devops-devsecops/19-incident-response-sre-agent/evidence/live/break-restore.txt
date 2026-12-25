@@ -1,0 +1,8 @@
+Step 6 · Restore
+  OK  one word on main: mode = review
+  RESPONDER sees: shop p95 1081 ms · shop 177/min · mailer 15/min · seats 4308/min
+  RESPONDER plan: restart seats, it's the busiest service (4308 requests a minute)
+  RESPONDER mode review: waits for a person
+  ..  four minutes of new numbers
+  held seats   before 12 · after 12
+  p95          before 890 ms · after 889 ms

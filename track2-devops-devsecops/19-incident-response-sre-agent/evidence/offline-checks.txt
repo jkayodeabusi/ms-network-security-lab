@@ -1,0 +1,38 @@
+# 19-incident-response-sre-agent offline checks · 2026-12-25T05:21Z · Node v24.16.0
+## YAML / JSON parse (PyYAML 6.0.4)
+OK   bicep/bicepconfig.json
+OK   evidence/live/kql-1-is-it-real.json
+OK   evidence/live/kql-2-what-changed.json
+OK   evidence/live/kql-3-who-is-loud.json
+OK   evidence/live/kql-4-is-seats-slow.json
+OK   evidence/live/kql-5-one-page.json
+OK   releases/2/app/version.json
+OK   releases/3/app/version.json
+OK   repos/velvetrow-tickets/.github/workflows/alarm.yml
+OK   repos/velvetrow-tickets/.github/workflows/deploy.yml
+OK   repos/velvetrow-tickets/.github/workflows/responder.yml
+OK   repos/velvetrow-tickets/.github/workflows/test.yml
+OK   repos/velvetrow-tickets/app/package-lock.json
+OK   repos/velvetrow-tickets/app/package.json
+OK   repos/velvetrow-tickets/app/version.json
+OK   repos/velvetrow-tickets/responder/plan.json
+yaml/json failures: 0
+## PowerShell parse (Windows PowerShell 5.1.26100.10248 parser)
+OK   GitHubLab.ps1
+OK   azure.ps1
+OK   break-it.ps1
+OK   deploy.ps1
+OK   lab.ps1
+OK   look.ps1
+OK   release.ps1
+OK   report.ps1
+OK   respond.ps1
+OK   teardown.ps1
+OK   verify.ps1
+OK   config.local.psd1 (Import-PowerShellDataFile)
+OK   config.psd1 (Import-PowerShellDataFile)
+ps1 failures: 0
+## actionlint
+actionlint exit: 0
+## bicep build
+OK   bicep/main.bicep

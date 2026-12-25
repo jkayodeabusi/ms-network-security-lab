@@ -1,0 +1,26 @@
+{
+  "stop": {
+    "atPush": { "kind": ["secret"], "sure": true },
+    "atPullRequest": { "kind": ["code", "dependency", "infrastructure"], "isNew": true, "severity": ["critical", "high"], "sure": true }
+  },
+  "dueDays": { "critical": 7, "high": 30, "medium": 90, "low": null },
+  "dueDaysWhenReachableInProduction": { "critical": 2, "high": 7, "medium": 30, "low": 90 },
+  "exceptions": { "maxDays": 90, "approverMayBeRequester": false, "agentsMayApprove": false },
+  "emergency": { "mayWait": ["code", "infrastructure"], "neverWaits": ["secret", "dependency"], "scanAfterHours": 24 },
+
+  "exampleMonth": {
+    "note": "Made-up numbers for a made-up company. Replace them with yours.",
+    "findings": [
+      { "name": "Real-format secrets in a push",               "kind": "secret",         "isNew": true,  "severity": "critical", "sure": true,  "count": 40,   "worthStopping": 38 },
+      { "name": "New code findings, critical or high",         "kind": "code",           "isNew": true,  "severity": "high",     "sure": true,  "count": 120,  "worthStopping": 96 },
+      { "name": "New code findings, medium or low",            "kind": "code",           "isNew": true,  "severity": "medium",   "sure": true,  "count": 900,  "worthStopping": 0 },
+      { "name": "New packages with a critical or high advisory", "kind": "dependency",   "isNew": true,  "severity": "high",     "sure": true,  "count": 70,   "worthStopping": 42 },
+      { "name": "New packages with a lower advisory",          "kind": "dependency",     "isNew": true,  "severity": "medium",   "sure": true,  "count": 260,  "worthStopping": 0 },
+      { "name": "New cloud settings, critical or high",        "kind": "infrastructure", "isNew": true,  "severity": "high",     "sure": true,  "count": 60,   "worthStopping": 48 },
+      { "name": "New cloud settings, medium or low",           "kind": "infrastructure", "isNew": true,  "severity": "low",      "sure": true,  "count": 500,  "worthStopping": 0 },
+      { "name": "Old findings in a file somebody touched",     "kind": "code",           "isNew": false, "severity": "high",     "sure": true,  "count": 1500, "worthStopping": 0 }
+    ],
+    "minutesPerStop": 60,
+    "minutesToFixAfterRelease": 360
+  }
+}

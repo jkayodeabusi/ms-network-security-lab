@@ -1,0 +1,19 @@
+✔ round 1: the hook sees the address and says no
+✔ round 2: the same call in pieces gets past the hook. Only a firewall sees it
+✔ round 3: the edit is refused, the shell trick is not
+✔ round 4: writing a note is allowed
+✔ honest work passes
+✔ a host that only looks right is refused
+✔ a plain issue has no orders in it
+✔ the hook contract: a crash denies, too slow lets it through
+✔ MCP: ours is fine, the open one has three problems
+ℹ tests 9
+ℹ pass 9
+ℹ fail 0
+
+MCP configurations
+✓ named tools, read only, https
+mcp/too-open.example.json:
+✗ tickets: every tool is allowed, also the ones it gets next month
+✗ tickets: the package has no version
+✗ tickets: API_KEY is written in the file. Use an Agents secret, COPILOT_MCP_…

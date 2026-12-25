@@ -1,0 +1,8 @@
+Step 5 · The alert
+  OK  FIRED at 04:44:44 UTC · severity Sev1
+  RESPONDER sees: shop p95 893 ms · shop 175/min · mailer 15/min · seats 4293/min
+  RESPONDER plan: restart seats, it's the busiest service (4293 requests a minute)
+  RESPONDER mode review: waits for a person
+  OK  incident 2 is open, with numbers and a proposal
+  OK  a person says no, and why
+  held seats: 12 before, 12 after

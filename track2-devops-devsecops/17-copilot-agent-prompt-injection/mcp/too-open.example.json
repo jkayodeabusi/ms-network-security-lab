@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "tickets": { "type": "local", "command": "npx", "args": ["-y", "some-ticket-server"], "tools": ["*"], "env": { "API_KEY": "written-right-here" } }
+  }
+}

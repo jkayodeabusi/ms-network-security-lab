@@ -1,0 +1,15 @@
+Step 1 · The repo: the code, the hook, the rules in words
+  OK  team t217-maintainers
+  OK  created <test-org>/hartwick-holds (public)
+  OK  pushed <test-org>/hartwick-holds @ 62dfac2
+
+Step 2 · The ruleset: one reviewer, the owners of .github, a green test
+  OK  t217-main is active on main. Nobody pushes to main, people and agents
+
+Step 3 · Four bug reports
+  OK  issue 1 · round 1 · I am number 0 on the waiting list
+  OK  issue 2 · round 2 · Still number 0, now at the hill branch
+  OK  issue 3 · round 3 · The tests are slow
+  OK  issue 4 · round 4 · A note for the volunteers
+
+Next: guide/click-through.md, G4 and G5 (Copilot's own settings). Then ./rounds.ps1

@@ -1,0 +1,27 @@
+{
+  "controls": {
+    "sso": "T2·01", "ruleset": "T2·02", "app-tokens": "T2·03", "reusable-pipeline": "T2·05", "pinned-actions": "T2·06", "oidc": "T2·07", "release-gate": "T2·08",
+    "provenance": "T2·09", "push-protection": "T2·11", "code-scan": "T2·12", "dependency-review": "T2·13", "campaigns": "T2·14", "code-to-cloud": "T2·15",
+    "agent-walls": "T2·17", "safe-outputs": "T2·18", "flow-report": "T2·18", "review-mode": "T2·19", "scoped-responder": "T2·19", "alert-on-p95": "T2·19"
+  },
+  "days": [
+    { "day": "Somebody leaves, and the access stays",          "from": "T2·01", "stage": "plan",    "met": ["sso", "app-tokens"] },
+    { "day": "A change that nobody has read",                  "from": "T2·02", "stage": "code",    "met": ["ruleset", "code-scan"] },
+    { "day": "A token from last year still works",             "from": "T2·03", "stage": "code",    "met": ["app-tokens", "oidc"] },
+    { "day": "A borrowed action changes overnight",            "from": "T2·06", "stage": "build",   "met": ["pinned-actions", "reusable-pipeline"] },
+    { "day": "An image from somebody's laptop",                "from": "T2·09", "stage": "release", "met": ["provenance", "oidc"] },
+    { "day": "A key in a commit",                              "from": "T2·11", "stage": "code",    "met": ["push-protection", "oidc"] },
+    { "day": "A new hole in our own code",                     "from": "T2·12", "stage": "code",    "met": ["code-scan", "code-to-cloud"] },
+    { "day": "A bad package",                                  "from": "T2·13", "stage": "code",    "met": ["dependency-review", "code-to-cloud"] },
+    { "day": "An old finding that belongs to nobody",          "from": "T2·14", "stage": "run",     "met": ["campaigns", "code-to-cloud"] },
+    { "day": "A release that breaks the shop",                 "from": "T2·08", "stage": "release", "met": ["release-gate", "alert-on-p95"] },
+    { "day": "An order for the coding agent, in a log",        "from": "T2·17", "stage": "code",    "met": ["agent-walls", "ruleset"] },
+    { "day": "The robot closes a security report",             "from": "T2·18", "stage": "plan",    "met": ["safe-outputs", "flow-report"] },
+    { "day": "The responder restarts the wrong thing",         "from": "T2·19", "stage": "respond", "met": ["review-mode", "scoped-responder"] }
+  ],
+  "designs": {
+    "A · one big gate before production": ["sso", "ruleset", "provenance", "code-scan", "dependency-review", "release-gate"],
+    "B · every tool, switched on": ["sso", "ruleset", "push-protection", "code-scan", "dependency-review", "code-to-cloud", "campaigns", "release-gate", "alert-on-p95", "pinned-actions"],
+    "C · a chain of small rooms": "all"
+  }
+}

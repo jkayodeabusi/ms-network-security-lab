@@ -1,0 +1,19 @@
+Step 6 · A person reads the report, and writes a bug in Azure Boards
+  OK  work item 1
+
+Step 6 · The fix, as a pull request
+  OK  pull request 5: Fixes #3, AB#1
+  OK  test: green
+  OK  merged
+  OK  deployment recorded
+
+Step 6 · From work item to production
+  issue 1 · App crashes when I rename a door
+     open
+  issue 2 · Can I see the battery level in the app?
+     open
+  issue 3 · Old guest code still opens the front door
+     work item 1 → pull request 5 → deployed 2026-12-25T03:36:56Z · cycle 0.13 h, lead 0.02 h
+  issue 4 · The app is slow on Sundays
+     open
+  closed without a fix: none · deployments 1 · change failure rate 0%

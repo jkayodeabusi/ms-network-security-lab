@@ -1,0 +1,59 @@
+Step 4 · 1-is-it-real  // Is it real, and since when? The shop's pages, per minute.
+minute   pages p50_ms p95_ms
+------   ----- ------ ------
+04:17:00   178    129    136
+04:18:00   178    129    135
+04:19:00   179    129    136
+04:20:00   178    129    132
+04:21:00   179    132    906
+04:22:00   177    884   1109
+04:23:00   179    876    892
+04:24:00   177    875    895
+04:25:00   177    874    891
+04:26:00   176    878    909
+04:27:00   178    877    924
+04:28:00   178    873    892
+04:29:00   177    871    885
+04:30:00   177    873    895
+04:31:00   177    876    888
+04:32:00   177    885    963
+04:33:00   177    873    892
+04:34:00   178    873    892
+04:35:00   177    870    888
+04:36:00   178    870    892
+04:37:00   177    876    919
+04:38:00    52    871    894
+
+Step 4 · 2-what-changed  // What changed? The same pages, by release.
+release pages p95_ms since    until   
+------- ----- ------ -----    -----   
+1        2049    152 04:10:17 04:21:48
+2        2939    906 04:21:48 04:38:22
+
+Step 4 · 3-who-is-loud  // Who shouts the loudest? Errors by service, and since when.
+service outerMessage                          errors since    per_minute
+------- ------------                          ------ -----    ----------
+mailer  451 mail server busy, try again later    452 04:08:31       15.1
+
+Step 4 · 4-is-seats-slow  // Is the seat service slow, or just busy? One call, and how many calls one page needs.
+release pages one_call_p95_ms calls_per_page
+------- ----- --------------- --------------
+1        2061              73              2
+2        2961              42           24.8
+
+Step 4 · 5-one-page  // One slow page, from start to end.
+timestamp what            path       ms
+--------- ----            ----       --
+04:32:19  dependency shop /seats     68
+04:32:19  request shop    /show/40 1248
+04:32:19  request seats   /seats     60
+04:32:19  dependency shop /price     40
+04:32:19  request seats   /price     31
+04:32:19  dependency shop /price     51
+04:32:19  request seats   /price     47
+04:32:19  dependency shop /price     65
+04:32:19  request seats   /price     44
+04:32:19  dependency shop /price     52
+04:32:19  request seats   /price     33
+04:32:19  dependency shop /price     66
+… and 39 more rows

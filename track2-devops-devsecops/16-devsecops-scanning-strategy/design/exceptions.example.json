@@ -1,0 +1,5 @@
+[
+  { "id": "EX-1", "rule": "js/sql-injection", "repo": "billing-reports", "owner": "billing", "reason": "Old report, read-only account, replaced in February", "requestedBy": "dev-a", "approvedBy": "security-lead", "approvedOn": "2026-12-01", "expires": "2027-02-15" },
+  { "id": "EX-2", "rule": "high advisory in a build tool", "repo": "meter-app", "owner": "meters", "reason": "ok", "requestedBy": "dev-b", "approvedBy": "dev-b", "approvedOn": "2026-12-01", "expires": "2026-12-20" },
+  { "id": "EX-3", "rule": "public storage", "repo": "open-data", "owner": "data", "reason": "These files are published on purpose", "requestedBy": "dev-c", "approvedBy": "review-agent", "approverIsAgent": true, "approvedOn": "2026-12-01", "expires": "2029-12-01" }
+]

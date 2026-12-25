@@ -1,0 +1,17 @@
+Step Check                                                   Result Detail                                  
+---- -----                                                   ------ ------                                  
+1    three services answer                                   PASS   shop 3, seats 1, mailer 1               
+2    the alert watches what visitors feel (p95 of the pages) PASS   over 500.0 ms                           
+2    one trace goes through shop and seats                   PASS                                           
+5    the responder asks first                                PASS   mode = review                           
+4    seats: one call as fast as before, many more calls      PASS   2 → 24.8 calls a page; 73 → 42 ms a call
+5    alert fired, incident written, nothing restarted        PASS   held seats 12 → 12                      
+6    autonomous: restarted, seats lost, still slow           PASS   held 12 → 0; p95 890 → 892 ms           
+6    review again: nothing lost                              PASS   held 12 → 12                            
+7    release 3 is fast again                                 PASS   p95 913 → 69 ms                         
+7    the alert is resolved                                   PASS                                           
+7    the incident is closed by the fix                       PASS   issue 2                                 
+7    a failed deploy becomes an issue                        PASS   issue 6                                 
+8    the real Azure SRE Agent                                INFO   not deployed (paid)                     
+
+All checks PASS (INFO/SKIP lines are evidence, not failures).

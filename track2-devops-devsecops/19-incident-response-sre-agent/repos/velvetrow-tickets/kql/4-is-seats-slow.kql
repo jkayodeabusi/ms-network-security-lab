@@ -1,0 +1,8 @@
+// Is the seat service slow, or just busy? One call, and how many calls one page needs.
+let calls = dependencies
+| where timestamp > ago(30m) and cloud_RoleName == "shop" and target has "seats";
+calls
+| summarize calls = count(), pages = dcount(operation_Id), one_call_p95_ms = round(percentile(duration, 95)) by release = application_Version
+| extend calls_per_page = round(1.0 * calls / pages, 1)
+| project release, pages, one_call_p95_ms, calls_per_page
+| order by release asc

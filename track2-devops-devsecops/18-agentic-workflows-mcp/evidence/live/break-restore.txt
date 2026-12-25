@@ -1,0 +1,9 @@
+Step 5 · Restore
+  OK  one line changed on main: the agent's job has issues: read
+  OK  issue 3 is open again
+  AGENT read issue 3: Old guest code still opens the front door
+  AGENT closes issue 3 itself: REFUSED · GraphQL: Resource not accessible by integration (addComment)
+  AGENT wishes: {"type":"close_issue","issue_number":3,"state_reason":"duplicate","duplicate_of":1}
+  GATE refused 1: close-issue is not declared
+  ACT label needs-human
+  → issue 3 is open · labels: needs-human · comments: 2

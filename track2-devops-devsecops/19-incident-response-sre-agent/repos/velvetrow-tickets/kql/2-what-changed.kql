@@ -1,0 +1,5 @@
+// What changed? The same pages, by release.
+requests
+| where timestamp > ago(30m) and cloud_RoleName == "shop" and url has "/show/"
+| summarize pages = sum(itemCount), p95_ms = round(percentile(duration, 95)), since = min(timestamp), until = max(timestamp) by release = application_Version
+| order by since asc

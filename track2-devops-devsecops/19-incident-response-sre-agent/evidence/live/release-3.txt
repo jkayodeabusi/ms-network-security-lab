@@ -1,0 +1,5 @@
+Step 7 · Release 3: one call for all prices, as a pull request
+  OK  pull request 5: Fixes #2
+  OK  test: green
+  OK  merged
+  OK  DEPLOYED shop version 3

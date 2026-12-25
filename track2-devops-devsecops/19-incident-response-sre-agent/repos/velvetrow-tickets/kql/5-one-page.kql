@@ -1,0 +1,8 @@
+// One slow page, from start to end.
+requests
+| where timestamp > ago(30m) and cloud_RoleName == "shop" and url has "/show/"
+| top 1 by duration desc
+| project operation_Id
+| join kind=inner (union requests, dependencies | where timestamp > ago(30m)) on operation_Id
+| project timestamp, what = strcat(itemType, " ", cloud_RoleName), path = tostring(parse_url(coalesce(url, data)).Path), ms = round(duration)
+| order by timestamp asc

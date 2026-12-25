@@ -1,0 +1,10 @@
+First try, 2026-12-25 (UTC)
+release 2 live       04:05:09  (first page from release 2)
+alert fired          04:11:14
+release 1 back       04:08    (by accident: our own push)
+release 2 live again 04:21:48
+the alert            still "Fired", so it did not ring for the second incident
+rule created again   04:29:51  same name: silent until at least 04:44
+rule with a new name 04:38:37  fired at 04:44:44, its first check
+default sampling     release 2 stored 42 rows for 564 pages (about 1 in 13)
+the first alert      closed itself at 05:16:38, by the rule made again under the same name. So that rule had kept the old state

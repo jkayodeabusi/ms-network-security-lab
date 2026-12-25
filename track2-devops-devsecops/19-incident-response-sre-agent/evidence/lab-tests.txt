@@ -1,0 +1,14 @@
+✔ release 1: 2 calls for one page (2.1587ms)
+✔ release 2: the right answer, with 25 calls (1.2792ms)
+✔ release 3: the same answer, with 2 calls (2.2578ms)
+✔ a restart forgets the holds: they are only in memory (0.1388ms)
+✔ the responder picks the busiest service, and that is the wrong one (0.1306ms)
+✔ review waits, autonomous runs (0.0976ms)
+✔ pipeline health: failure rate, reruns, same code with two answers (0.2979ms)
+ℹ tests 7
+ℹ pass 7
+ℹ fail 0
+✔ the page shows 24 seats and the lowest price (0.7085ms)
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0

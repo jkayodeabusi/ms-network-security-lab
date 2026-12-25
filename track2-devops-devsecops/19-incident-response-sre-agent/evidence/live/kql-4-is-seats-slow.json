@@ -1,0 +1,14 @@
+[
+    {
+        "release":  "1",
+        "pages":  2061,
+        "one_call_p95_ms":  73,
+        "calls_per_page":  2
+    },
+    {
+        "release":  "2",
+        "pages":  2961,
+        "one_call_p95_ms":  42,
+        "calls_per_page":  24.8
+    }
+]

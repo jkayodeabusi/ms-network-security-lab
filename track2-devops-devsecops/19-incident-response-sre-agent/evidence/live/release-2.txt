@@ -1,0 +1,2 @@
+Step 3 · Release 2: a price on every seat. The tests are green
+  OK  DEPLOYED shop version 2

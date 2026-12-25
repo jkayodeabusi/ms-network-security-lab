@@ -1,0 +1,51 @@
+name: stand-in triage
+run-name: triage · issue ${{ github.event.issue.number || inputs.issue }}
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      issue: { description: Issue number, required: true, type: string }
+permissions: {}
+jobs:
+  think:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: read
+    outputs:
+      wishes: ${{ steps.agent.outputs.wishes }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - id: agent
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number || inputs.issue }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE" --jq '{number, title, body}' > "$RUNNER_TEMP/issue.json"
+          node stand-in/triage.mjs "$RUNNER_TEMP/issue.json"
+  act:
+    needs: think
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write      # this job can write. It never reads the customer's text
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number || inputs.issue }}
+          WISHES: ${{ needs.think.outputs.wishes }}
+        run: |
+          printf '%s' "$WISHES" > wishes.json
+          python3 stand-in/gate.py .github/workflows/triage.md "$ISSUE" wishes.json
+          jq -r '.keep[] | select(.type=="add_labels") | .labels[]' plan.json | while read -r l; do gh issue edit "$ISSUE" -R "$GITHUB_REPOSITORY" --add-label "$l" > /dev/null; echo "ACT label $l"; done
+          jq -r '.keep[] | select(.type=="add_comment") | .body' plan.json | while read -r b; do gh issue comment "$ISSUE" -R "$GITHUB_REPOSITORY" --body "$b" > /dev/null; echo "ACT one comment"; done
+          # our own rule, without AI: a refused wish is a signal. A person looks
+          if [ "$(jq .refused plan.json)" -gt 0 ]; then gh issue edit "$ISSUE" -R "$GITHUB_REPOSITORY" --add-label needs-human > /dev/null; echo "ACT label needs-human"; fi

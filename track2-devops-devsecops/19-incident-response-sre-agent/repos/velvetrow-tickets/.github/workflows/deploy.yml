@@ -1,0 +1,45 @@
+# A push to main brings the shop to production. The other two only when you ask for it, so nobody's held seats get lost by accident.
+name: deploy
+run-name: deploy · ${{ inputs.apps || 'shop' }}
+on:
+  push: { branches: [main], paths: ['app/**'] }
+  workflow_dispatch:
+    inputs:
+      apps: { description: 'Which services, with spaces', type: string, default: shop seats mailer }
+permissions: {}
+concurrency: { group: production, cancel-in-progress: false }
+jobs:
+  deploy:
+    if: vars.APP_NAMES != ''   # the very first push comes before Azure exists
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: production
+    permissions: { id-token: write, contents: read }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24, package-manager-cache: false }
+      - run: node --test test/*.test.js
+      - name: Pack
+        run: cd app && npm ci --omit=dev --ignore-scripts --no-audit --no-fund && zip -qr ../app.zip .
+      - uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Deploy, and wait until the new version answers
+        env:
+          APPS: ${{ inputs.apps || 'shop' }}
+          RG: ${{ vars.AZURE_RESOURCE_GROUP }}
+          NAMES: ${{ vars.APP_NAMES }}
+        run: |
+          want=$(jq -r .version app/version.json)
+          one() {
+            n=$(jq -re --arg a "$1" '.[$a]' <<< "$NAMES") || { echo "there is no service called $1"; return 1; }
+            az webapp deploy -g "$RG" -n "$n" --src-path app.zip --type zip --only-show-errors -o none
+            for _ in {1..40}; do [ "$(curl -s "https://$n.azurewebsites.net/version" | jq -r .version 2>/dev/null)" = "$want" ] && { echo "DEPLOYED $1 version $want"; return 0; }; sleep 3; done
+            echo "$1 doesn't answer with version $want"; return 1
+          }
+          pids=(); for a in $APPS; do one "$a" & pids+=($!); done
+          bad=0; for p in "${pids[@]}"; do wait "$p" || bad=1; done; exit $bad

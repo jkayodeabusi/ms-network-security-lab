@@ -1,0 +1,117 @@
+[
+    {
+        "server":  "github",
+        "readonly":  false,
+        "tools":  [
+                      "add_issue_comment",
+                      "get_label",
+                      "issue_read",
+                      "issue_write",
+                      "list_issue_fields",
+                      "list_issue_types",
+                      "list_issues",
+                      "search_issues",
+                      "sub_issue_write",
+                      "update_issue_comment",
+                      "update_issue_status"
+                  ]
+    },
+    {
+        "server":  "github",
+        "readonly":  true,
+        "tools":  [
+                      "get_label",
+                      "issue_read",
+                      "list_issue_fields",
+                      "list_issue_types",
+                      "list_issues",
+                      "search_issues"
+                  ]
+    },
+    {
+        "server":  "azure-devops",
+        "readonly":  false,
+        "all":  true,
+        "tools":  [
+                      "wiki",
+                      "repo_file_write",
+                      "search_code",
+                      "pipelines_artifact",
+                      "advsec_alerts",
+                      "testplan_test_case_write",
+                      "repo_branch",
+                      "testplan_show_test_results_from_build_id",
+                      "repo_search_commits",
+                      "wit_work_item_attachment_upload",
+                      "wit_work_item_comment_write",
+                      "core_list_project_teams",
+                      "testplan_test_plan_write",
+                      "repo_repository",
+                      "work_iteration_write",
+                      "work_capacity_write",
+                      "wiki_upsert_page",
+                      "wit_work_item_link_write",
+                      "wit_backlog_write",
+                      "repo_pull_request_thread",
+                      "pipelines_build_log",
+                      "wit_work_item_attachment_link",
+                      "pipelines_write",
+                      "pipelines_run",
+                      "wit_query",
+                      "testplan_test_suite_write",
+                      "repo_file",
+                      "search_wiki",
+                      "work",
+                      "wit_backlog",
+                      "repo_pull_request",
+                      "pipelines_build",
+                      "core_list_projects",
+                      "repo_create_branch",
+                      "wit_work_item_attachment",
+                      "testplan_test_run",
+                      "wit_work_item",
+                      "search_workitem",
+                      "repo_pull_request_thread_write",
+                      "wit_work_item_write",
+                      "pipelines_definition",
+                      "testplan_test_run_write",
+                      "repo_pull_request_write",
+                      "testplan_show_test_results_from_suite_id",
+                      "testplan"
+                  ]
+    },
+    {
+        "server":  "azure-devops",
+        "readonly":  false,
+        "all":  false,
+        "tools":  [
+                      "wit_work_item_attachment_link",
+                      "wit_work_item_link_write",
+                      "wit_work_item_write",
+                      "core_list_projects",
+                      "wit_backlog_write",
+                      "wit_backlog",
+                      "wit_query",
+                      "search_workitem",
+                      "core_list_project_teams",
+                      "wit_work_item_comment_write",
+                      "wit_work_item_attachment_upload",
+                      "wit_work_item_attachment",
+                      "wit_work_item"
+                  ]
+    },
+    {
+        "server":  "azure-devops",
+        "readonly":  true,
+        "all":  false,
+        "tools":  [
+                      "core_list_projects",
+                      "wit_backlog",
+                      "wit_query",
+                      "search_workitem",
+                      "core_list_project_teams",
+                      "wit_work_item_attachment",
+                      "wit_work_item"
+                  ]
+    }
+]

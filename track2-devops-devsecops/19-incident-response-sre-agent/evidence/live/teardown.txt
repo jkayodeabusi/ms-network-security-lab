@@ -1,0 +1,6 @@
+Left in rg-t219-velvetrow:
+  Microsoft.OperationalInsights/workspaces
+  Microsoft.Insights/components
+  Microsoft.Insights/workbooks
+  microsoft.insights/actiongroups
+  microsoft.alertsmanagement/smartDetectorAlertRules

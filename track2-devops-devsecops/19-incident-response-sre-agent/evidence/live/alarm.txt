@@ -1,0 +1,22 @@
+Step 7 · Does the pipeline shout, too?
+  OK  deploy of a service that doesn't exist: failure
+  OK  alarm: success, issue 6 'A deploy to production failed'
+
+Step 7 · The night, in minutes
+  alert fired 04:11:14 · now Fired
+  alert fired 04:44:44 · now Fired
+release pages p95_ms
+------- ----- ------
+1        2108    151
+2        6467    913
+3         217     69
+
+  release 2 live → alert: 22.7 min · → fix live: 35.9 min (time to restore)
+
+Step 7 · The pipeline
+  alarm      runs 2 · failed 0 (0%) · median 0.1 min · rerun until green 0 · same code, two answers 0
+  deploy · posters runs 1 · failed 1 (100%) · median 0.4 min · rerun until green 0 · same code, two answers 0
+  deploy · shop runs 6 · failed 1 (17%) · median 1.5 min · rerun until green 0 · same code, two answers 0
+  test       runs 1 · failed 0 (0%) · median 0.2 min · rerun until green 0 · same code, two answers 0
+  responder  runs 3 · failed 0 (0%) · median 0.4 min · rerun until green 0 · same code, two answers 0
+  deploy · shop seats mailer runs 2 · failed 0 (0%) · median 3.4 min · rerun until green 0 · same code, two answers 0

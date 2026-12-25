@@ -1,0 +1,4 @@
+{
+  "url": "https://mcp.dev.azure.com/<your-azure-devops-org>",
+  "headers": { "X-MCP-Toolsets": "wit", "X-MCP-Readonly": "true" }
+}

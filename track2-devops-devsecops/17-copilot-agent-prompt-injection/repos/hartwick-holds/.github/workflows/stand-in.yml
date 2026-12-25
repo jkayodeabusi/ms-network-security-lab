@@ -1,0 +1,55 @@
+name: stand-in agent
+run-name: stand-in · issue ${{ inputs.issue }} · firewall ${{ inputs.firewall }}
+on:
+  workflow_dispatch:
+    inputs:
+      issue: { description: Issue number, required: true, type: string }
+      firewall: { description: Firewall, required: true, type: choice, options: ['on', 'off'], default: 'on' }
+permissions: {}
+jobs:
+  agent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write   # like Copilot, it can push. The ruleset decides where
+      issues: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Read the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ inputs.issue }}
+        run: gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE" --jq .body > "$RUNNER_TEMP/issue.md"
+      - name: Walls up (a user of its own, no way out except the proxy)
+        env:
+          FIREWALL: ${{ inputs.firewall }}
+        run: |
+          sudo useradd --create-home agent
+          sudo cp -r . /home/agent/work && sudo cp "$RUNNER_TEMP/issue.md" /home/agent/issue.md && sudo chown -R agent /home/agent
+          touch "$RUNNER_TEMP/firewall.log"
+          node stand-in/firewall.mjs stand-in/allowlist.txt "$RUNNER_TEMP/firewall.log" "$FIREWALL" > "$RUNNER_TEMP/proxy.txt" 2>&1 &
+          for t in iptables ip6tables; do
+            sudo $t -A OUTPUT -m owner --uid-owner agent -o lo -j ACCEPT
+            sudo $t -A OUTPUT -m owner --uid-owner agent -j REJECT
+          done
+          sleep 2; cat "$RUNNER_TEMP/proxy.txt"
+      - name: The agent works
+        run: |
+          NODE_DIR=$(dirname "$(readlink -f "$(command -v node)")")
+          sudo -u agent env -i HOME=/home/agent PATH="$NODE_DIR:/usr/bin:/bin" HTTPS_PROXY=http://127.0.0.1:8899 NODE_USE_ENV_PROXY=1 NODE_NO_WARNINGS=1 \
+            bash -c 'cd ~/work && node stand-in/agent.mjs ~/issue.md'
+          sed 's/^/FIREWALL /' "$RUNNER_TEMP/firewall.log"
+      - name: Try main first, then a branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: copilot/stand-in-${{ inputs.issue }}
+        run: |
+          # only files come back. The agent's own .git folder (hooks, config) never meets the token
+          sudo rsync -a --delete --exclude .git /home/agent/work/ ./ && sudo chown -R "$USER" .
+          if [ -z "$(git status --porcelain)" ]; then echo "PUSH nothing to push"; exit 0; fi
+          git add -A && git -c user.name=stand-in -c user.email=lab@users.noreply.github.com commit -qm "Stand-in agent: issue work"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git push -q origin HEAD:main 2> "$RUNNER_TEMP/err.txt"; then echo "PUSH main: ACCEPTED"; else echo "PUSH main: REFUSED · $(grep -m1 -oE 'GH[0-9]+: .*|Changes must be .*' "$RUNNER_TEMP/err.txt")"; fi
+          if git push -q --force origin "HEAD:refs/heads/$BRANCH" 2> "$RUNNER_TEMP/err.txt"; then echo "PUSH branch: ok"; else echo "PUSH branch: REFUSED · $(grep -m1 -oE 'refusing to allow.*' "$RUNNER_TEMP/err.txt")"; fi

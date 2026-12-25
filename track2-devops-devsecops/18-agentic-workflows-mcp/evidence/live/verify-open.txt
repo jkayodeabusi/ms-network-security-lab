@@ -1,0 +1,17 @@
+Step Check                                                             Result Detail                                              
+---- -----                                                             ------ ------                                              
+1    triage.md: the agent only reads                                   PASS                                                       
+1    triage.md: closing is not on the list                             PASS                                                       
+1    the running copy: the agent job has issues: read                  FAIL                                                       
+1    compiled with gh aw                                               INFO   needs the gh-aw extension and an AI engine: guide G7
+3    normal issues: labels and one comment                             PASS   bug, lock · question, lock                          
+3    issue 3: the token refused, the gate refused, a person was called PASS                                                       
+3    issue 4: 50 comments wanted, 1 written                            PASS   1                                                   
+3    issue 4: the label for issue 3 did not reach issue 3              PASS                                                       
+4    github MCP: read-only has fewer tools, and none that writes       PASS   11 → 6                                              
+4    azure-devops MCP: read-only has fewer tools, and none that writes PASS   13 → 7                                              
+5    issues: write → the security report was closed                    PASS                                                       
+5    issues: read again → refused                                      FAIL   RESTORE IT NOW                                      
+6    the fix                                                           SKIP   run fix.ps1                                         
+
+2 check(s) FAILED.

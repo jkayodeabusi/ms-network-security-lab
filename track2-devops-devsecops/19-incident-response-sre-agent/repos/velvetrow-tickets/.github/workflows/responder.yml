@@ -1,0 +1,27 @@
+# The stand-in responder. A real SRE Agent gets the alert by itself; here the script starts this when the alert has fired.
+name: responder
+on: workflow_dispatch
+permissions: {}
+jobs:
+  respond:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: responder
+    permissions: { id-token: write, contents: read, issues: write }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
+        with:
+          client-id: ${{ secrets.RESPONDER_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - env:
+          INSIGHTS_APP_ID: ${{ vars.INSIGHTS_APP_ID }}
+          AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          APP_SEATS: ${{ fromJSON(vars.APP_NAMES).seats }}
+          APP_MAILER: ${{ fromJSON(vars.APP_NAMES).mailer }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node responder/responder.mjs
+          if [ -f issue.md ]; then gh issue create -R "$GITHUB_REPOSITORY" --title "The shop is slow" --label incident --body-file issue.md; fi

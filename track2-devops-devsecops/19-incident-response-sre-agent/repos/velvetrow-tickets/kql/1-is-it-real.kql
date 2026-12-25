@@ -1,0 +1,5 @@
+// Is it real, and since when? The shop's pages, per minute.
+requests
+| where timestamp > ago(30m) and cloud_RoleName == "shop" and url has "/show/"
+| summarize pages = sum(itemCount), p50_ms = round(percentile(duration, 50)), p95_ms = round(percentile(duration, 95)) by minute = bin(timestamp, 1m)
+| order by minute asc

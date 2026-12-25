@@ -1,0 +1,15 @@
+Step 1 · A public repo, two environments, three labels
+  ..  velvetrow-tickets exists already, so its code is left alone
+  OK  only main may deploy, and only main may start the responder
+
+Step 1 · Azure: shop, seats, mailer
+  OK  rg-t219-velvetrow: three services, Application Insights, the alert, the workbook
+
+Step 2 · Release 1, to all three
+  OK  DEPLOYED shop version 1
+  OK  DEPLOYED mailer version 1
+  OK  DEPLOYED seats version 1
+  OK  12 seats are held in people's carts
+
+Next, in a second window:  node tools/load.mjs https://app-t219-shop-<suffix>.azurewebsites.net 60
+The plan is billed per hour from now on. ./teardown.ps1 ends that.

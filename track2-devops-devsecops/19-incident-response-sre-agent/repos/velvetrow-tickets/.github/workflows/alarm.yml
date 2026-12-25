@@ -1,0 +1,14 @@
+# The pipeline gets an alert, too: a failed deploy on main becomes an issue.
+name: alarm
+on:
+  workflow_run: { workflows: [deploy], types: [completed], branches: [main] }
+permissions: {}
+jobs:
+  tell:
+    if: github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions: { issues: write }
+    steps:
+      - env: { GH_TOKEN: '${{ github.token }}', URL: '${{ github.event.workflow_run.html_url }}' }
+        run: gh issue create -R "$GITHUB_REPOSITORY" --title "A deploy to production failed" --label pipeline --body "$URL"

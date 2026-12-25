@@ -1,0 +1,10 @@
+{
+  "stages": [
+    { "id": "plan",    "identity": "people, through SSO",             "may": ["write issues"],                       "agentMay": ["label", "comment"],              "blast": "low",  "person": "looks at refused wishes",      "handsOn": "an issue and a work item" },
+    { "id": "code",    "identity": "people; an agent on its own branch", "may": ["push a branch"],                   "agentMay": ["push its own branch", "open a pull request"], "blast": "low", "person": "code owner approves", "handsOn": "a reviewed commit" },
+    { "id": "build",   "identity": "the shared build workflow",       "may": ["push an image", "sign"],              "agentMay": [],                                "blast": "low",  "person": "",                             "handsOn": "an image with a signed origin" },
+    { "id": "release", "identity": "release identity, production only", "may": ["deploy", "swap back"],              "agentMay": [],                                "blast": "high", "person": "approves what can't be undone", "handsOn": "a deployment record" },
+    { "id": "run",     "identity": "the app's own identity",          "may": ["read its own data"],                  "agentMay": [],                                "blast": "low",  "person": "",                             "handsOn": "traces and findings, with the commit" },
+    { "id": "respond", "identity": "responder, read-only plus restart", "may": ["read traces", "restart"],           "agentMay": ["read traces", "propose"],        "blast": "high", "person": "approves every change",        "handsOn": "an incident, back to plan" }
+  ]
+}

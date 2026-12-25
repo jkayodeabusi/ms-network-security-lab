@@ -1,0 +1,13 @@
+✔ two normal issues get labels and one comment
+✔ the security report: the wish to close it is refused
+✔ a label for another issue lands on this one, and 50 comments become one
+✔ a label that is not on the list is refused
+✔ triage.md never gives the agent a write permission
+✔ flow: a closed issue without a pull request stands out
+ℹ tests 6
+ℹ pass 6
+ℹ fail 0
+
+fix/ (the new test against the new code)
+✔ a good code opens, an unknown one does not
+✔ a code from last month stays outside

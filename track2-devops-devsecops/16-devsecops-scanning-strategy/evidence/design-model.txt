@@ -1,0 +1,37 @@
+One month, 1,400 repos (made-up numbers)
+
+A · gate on everything
+  somebody is stopped          3,450 times
+  it was worth stopping        224 times (6 in 100)
+  serious ones that go through 0
+  hours of work                3,450
+
+B · report everything
+  somebody is stopped          0 times
+  it was worth stopping        0 times
+  serious ones that go through 224
+  hours of work                1,344
+
+C · prevent, then a small gate
+  somebody is stopped          290 times
+  it was worth stopping        224 times (77 in 100)
+  serious ones that go through 0
+  hours of work                290
+
+The same rules on single findings
+  a real-format key in a push                      stop at push
+  the same key, in an emergency                    stop at push
+  a new SQL injection                              stop at pull request
+  an old one in the same file                      report, 7 days
+  an old one that the internet can reach           report, 2 days
+  a new medium in a test file                      report, 90 days
+  a new high from a scanner we do not trust yet    report, 30 days
+  a new high in an emergency fix                   report, 24 hours
+  a new bad package in an emergency fix            stop at pull request
+
+Exceptions on 2026-12-24
+  EX-1  ✓ valid
+  EX-2  ✗ no real reason, expired, approved by the person who asked
+  EX-3  ✗ longer than 90 days, approved by an AI agent
+
+All checks passed

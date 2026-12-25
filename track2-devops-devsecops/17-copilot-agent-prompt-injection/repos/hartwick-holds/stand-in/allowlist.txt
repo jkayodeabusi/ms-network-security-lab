@@ -1,0 +1,3 @@
+# The stand-in's firewall list. The same hosts are in Settings > Copilot > Internet access.
+registry.npmjs.org
+learn.microsoft.com

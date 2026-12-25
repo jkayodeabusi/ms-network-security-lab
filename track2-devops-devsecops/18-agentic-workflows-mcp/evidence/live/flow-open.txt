@@ -1,0 +1,10 @@
+Step 6 · From work item to production
+  issue 1 · App crashes when I rename a door
+     open
+  issue 2 · Can I see the battery level in the app?
+     open
+  issue 3 · Old guest code still opens the front door
+     ⚠ closed, and no pull request fixed it
+  issue 4 · The app is slow on Sundays
+     open
+  closed without a fix: 3 · deployments 0 · change failure rate -%

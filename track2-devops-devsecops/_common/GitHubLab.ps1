@@ -15,10 +15,15 @@ try { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding $false } c
 function Invoke-Native {
     # Windows PowerShell 5.1 turns a native tool's stderr into terminating errors when ErrorActionPreference is Stop.
     # Run gh/git with Continue, return stdout+stderr as plain strings; the caller checks $LASTEXITCODE.
-    param([Parameter(Mandatory)] [scriptblock] $Command)
+    # -DataOnly: when the command worked, drop stderr. gh prints tips there ("hint: ..."), and they aren't JSON (seen live 2026-12-25).
+    param([Parameter(Mandatory)] [scriptblock] $Command, [switch] $DataOnly)
     $eap = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
-    try { & $Command 2>&1 | ForEach-Object { "$_" } } finally { $ErrorActionPreference = $eap }
+    try {
+        $all = @(& $Command 2>&1)
+        if ($DataOnly -and $LASTEXITCODE -eq 0) { $all = @($all | Where-Object { $_ -isnot [System.Management.Automation.ErrorRecord] }) }
+        $all | ForEach-Object { "$_" }
+    } finally { $ErrorActionPreference = $eap }
 }
 function Write-Step { param([string] $Id, [string] $Text) Write-Host ''; Write-Host "Step $Id · $Text" -ForegroundColor Cyan }
 function Write-Ok   { param([string] $Text) Write-Host "  OK  $Text" -ForegroundColor Green }
@@ -74,9 +79,9 @@ function Invoke-GhApi {
         $json = $Body | ConvertTo-Json -Depth 20 -Compress
         # Escape every non-ASCII character as \uXXXX: PS 5.1 can turn them into '?' on the pipe to gh (seen live 2026-12-16)
         $json = [regex]::Replace($json, '[^\x00-\x7F]', { param($m) '\u{0:x4}' -f [int][char]$m.Value })
-        $out = Invoke-Native { $json | & gh @($ghArgs + @('--input', '-')) }
+        $out = Invoke-Native -DataOnly { $json | & gh @($ghArgs + @('--input', '-')) }
     } else {
-        $out = Invoke-Native { & gh @ghArgs }
+        $out = Invoke-Native -DataOnly { & gh @ghArgs }
     }
     $text = ($out | Out-String).Trim()
     if ($LASTEXITCODE -ne 0) {

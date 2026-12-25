@@ -1,0 +1,4 @@
+OK  pull request 6 closed
+  OK  pull request 5 closed
+  stand-in workflow: disabled_manually
+  ..  Copilot's settings stay as they are: they're the safe ones. If you bought a Copilot seat for this lab, cancel it.

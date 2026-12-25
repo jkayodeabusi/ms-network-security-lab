@@ -1,0 +1,4 @@
+// Who shouts the loudest? Errors by service, and since when.
+exceptions
+| where timestamp > ago(30m)
+| summarize errors = count(), since = min(timestamp), per_minute = round(count() / 30.0, 1) by service = cloud_RoleName, outerMessage

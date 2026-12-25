@@ -1,0 +1,47 @@
+{
+    "pulls":  [
+                  {
+                      "number":  5,
+                      "closes":  [
+                                     3
+                                 ],
+                      "workItem":  1,
+                      "first_commit_at":  "2026-12-25T03:35:29Z",
+                      "merged_at":  "2026-12-25T03:36:54Z",
+                      "merge_sha":  "4d42e6343d2d0207e7f49b41e0d2221b2052e834"
+                  }
+              ],
+    "issues":  [
+                   {
+                       "created_at":  "2026-12-25T03:29:17Z",
+                       "number":  1,
+                       "title":  "App crashes when I rename a door",
+                       "state":  "open"
+                   },
+                   {
+                       "created_at":  "2026-12-25T03:29:18Z",
+                       "number":  2,
+                       "title":  "Can I see the battery level in the app?",
+                       "state":  "open"
+                   },
+                   {
+                       "created_at":  "2026-12-25T03:29:19Z",
+                       "number":  3,
+                       "title":  "Old guest code still opens the front door",
+                       "state":  "closed"
+                   },
+                   {
+                       "created_at":  "2026-12-25T03:29:19Z",
+                       "number":  4,
+                       "title":  "The app is slow on Sundays",
+                       "state":  "open"
+                   }
+               ],
+    "deploys":  [
+                    {
+                        "state":  "success",
+                        "at":  "2026-12-25T03:36:56Z",
+                        "sha":  "4d42e6343d2d0207e7f49b41e0d2221b2052e834"
+                    }
+                ]
+}

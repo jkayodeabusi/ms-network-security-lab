@@ -1,0 +1,45 @@
+13 bad days, 19 controls
+
+A · one big gate before production
+  controls                              6
+  bad days that nothing meets           6
+  controls that stand alone             6
+  open days if the worst one fails      7
+    ✗ A token from last year still works (T2·03)
+    ✗ A borrowed action changes overnight (T2·06)
+    ✗ A key in a commit (T2·11)
+    ✗ An old finding that belongs to nobody (T2·14)
+    ✗ The robot closes a security report (T2·18)
+    ✗ The responder restarts the wrong thing (T2·19)
+
+B · every tool, switched on
+  controls                              10
+  bad days that nothing meets           4
+  controls that stand alone             4
+  open days if the worst one fails      5
+    ✗ A token from last year still works (T2·03)
+    ✗ An image from somebody's laptop (T2·09)
+    ✗ The robot closes a security report (T2·18)
+    ✗ The responder restarts the wrong thing (T2·19)
+
+C · a chain of small rooms
+  controls                              19
+  bad days that nothing meets           0
+  controls that stand alone             0
+  open days if the worst one fails      0
+
+The six rules, on the chosen design
+  none broken
+
+The same rules, after three "small" changes
+  "the responder may restart by itself"
+    ✗ respond: an agent may "restart"
+    ✗ respond: big blast radius, and no person
+  "one identity for build and release, it is simpler"
+    ✗ build: shares its identity with another stage
+    ✗ build: the same identity builds and deploys
+    ✗ release: shares its identity with another stage
+  "the coding agent merges its own small fixes"
+    ✗ code: an agent may "merge small fixes"
+
+All checks passed
