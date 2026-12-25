@@ -1,0 +1,31 @@
+# Step 3 · A line manager: people who answer for the agent
+  sponsor: the group
+
+# Step 4 · A job description and a badge: the blueprint and the agent identity
+  Blueprint, blueprint principal and agent identity are there. No secret anywhere.
+
+# Step 5 · One small key: one site, not every site
+  Sites.Selected, with read on one site
+
+# Step 6 · First shift: the new agent does the job, then the old one hands in its key
+  Waiting a minute for the badge and the key to spread, then run 1...
+  signed in as: an agent identity
+  permissions in the token: Sites.Selected
+  loan applications: refused (HTTP 401)
+  RESULT: CANNOT DO ITS JOB
+  Waiting a minute for the badge and the key to spread, then run 2...
+  signed in as: an agent identity
+  permissions in the token: Sites.Selected
+  loan applications: refused (HTTP 401)
+  RESULT: CANNOT DO ITS JOB
+  Waiting a minute for the badge and the key to spread, then run 3...
+  signed in as: an agent identity
+  permissions in the token: Sites.Selected
+  loan applications: refused (HTTP 401, unauthenticated: Request is allowed in this context.)
+  RESULT: CANNOT DO ITS JOB
+  Waiting a minute for the badge and the key to spread, then run 4...
+  signed in as: an agent identity
+  permissions in the token: Sites.Selected
+  loan applications: refused (HTTP 401, unauthenticated: Request is allowed in this context.)
+  RESULT: CANNOT DO ITS JOB
+  Waiting a minute for the badge and the key to spread, then run 5...

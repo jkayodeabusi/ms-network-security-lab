@@ -1,0 +1,5 @@
+# Step 3 · A line manager: people who answer for the agent
+  sponsor: the group
+
+Step 3 done, the rest skipped (-SponsorOnly). Check it: .\verify.ps1
+RUN FINISHED deploy.ps1

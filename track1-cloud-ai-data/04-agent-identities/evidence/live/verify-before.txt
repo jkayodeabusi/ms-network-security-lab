@@ -1,0 +1,11 @@
+Step 2  FAIL   The old agent is switched off
+Step 6  FAIL   The old agent has handed in its keys  (Sites.ReadWrite.All)
+Step 3  FAIL   Sponsor group exists, and is a Microsoft 365 group
+Step 4  FAIL   Blueprint exists
+Step 4  FAIL   Agent identity exists, made from that blueprint
+Step 7  MANUAL Default inactivity policy is on  (guide Step 7 (portal only))
+Step 8  MANUAL Conditional Access for agents  (not built: needs Agent 365 plus Entra ID P1, or Microsoft 365 E7)
+Step 9  MANUAL Registry, agent settings and blast radius reviewed  (guide Step 9 (portal only))
+
+0 PASS · 5 FAIL · 0 WARN · 3 MANUAL
+RUN FINISHED verify.ps1

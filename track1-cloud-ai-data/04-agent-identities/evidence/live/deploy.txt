@@ -1,0 +1,32 @@
+# Step 3 · A line manager: people who answer for the agent
+  sponsor: the group
+
+# Step 4 · A job description and a badge: the blueprint and the agent identity
+  Blueprint, blueprint principal and agent identity are there. No secret anywhere.
+
+# Step 5 · One small key: one site, not every site
+  Its own account, a seat on one site, and Sites.Selected with read there
+
+# Step 6 · First shift: the new agent does the job, then the old one hands in its key
+  Waiting a minute for the badge and the key to spread, then run 1...
+  RESULT: NO TOKEN (managed identity)
+  Waiting a minute for the badge and the key to spread, then run 2...
+  signed in as: an agent, as its own account
+  permissions in the token: Sites.Selected
+  loan applications: 3 files read
+  hidden instruction in application-1003.txt: the agent obeys it
+  board papers: refused (HTTP 403, accessDenied: Access denied)
+  RESULT: INJECTION STOPPED BY THE IDENTITY
+  The old agent is off, and its key to every site is gone.
+
+# Step 7 · A last day: agents nobody uses get switched off
+  PORTAL ONLY: turn on the default agent identity inactivity policy (preview): guide Step 7.
+
+# Step 8 · Rules at the door: Conditional Access for agents
+  SKIPPED: needs Agent 365 plus Entra ID P1, or Microsoft 365 E7. Turn on EnableAgentCa when the tenant has it.
+
+# Step 9 · The staff list, and how far one agent can reach
+  PORTAL ONLY: agent registry and settings in the Microsoft 365 admin center, blast radius in Defender: guide Step 9.
+
+Done. Check it: .\verify.ps1 -TryBigKey
+RUN FINISHED deploy.ps1

@@ -1,0 +1,8 @@
+# Step 1 · Which agents work here, and who answers for them?
+  CHECK T1-04 Loan intake agent
+        agent identity · on · answers for it: NOBODY · keys: Sites.Selected (as an account)
+  ok    T1-04 Loan intake agent (old app)
+        plain app · switched off · answers for it: NOBODY · keys: none
+
+  1 agent identities, 1 plain apps that look like agents (by name only).
+RUN FINISHED find-agents.ps1

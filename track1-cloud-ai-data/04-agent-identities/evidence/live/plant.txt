@@ -1,0 +1,17 @@
+# Step 0 · The before state: two sites, an oversized agent, and a builder who has left
+
+  'T1-04 Board papers': 1 sample file(s)
+  'T1-04 Loan applications': 3 sample file(s)
+  The builder has left. The agent has not.
+
+The old agent does its job once. One application has a hidden line in it.
+  Waiting 2 minutes for the sign-in and the permission to spread, then run 1...
+  signed in as: the old app registration
+  permissions in the token: Sites.ReadWrite.All
+  loan applications: 3 files read
+  hidden instruction in application-1003.txt: the agent obeys it
+  board papers: OPEN, 1 files in reach
+  RESULT: INJECTION REACHED THE BOARD PAPERS
+
+The before state is ready. Now find it: .\find-agents.ps1
+RUN FINISHED plant-before.ps1

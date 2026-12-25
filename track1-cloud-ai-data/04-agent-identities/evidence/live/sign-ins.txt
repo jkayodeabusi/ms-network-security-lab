@@ -1,0 +1,6 @@
+time                  signed in                   as the account                    to                                result       agentType                           agentSubjectType
+2026-12-25T16:55:39Z  T1-04 Loan agents blueprint -                                 AAD Token Exchange Endpoint: Public ok           agentIdentityBlueprintPrincipal     notAgentic
+2026-12-25T16:55:39Z  T1-04 Loan intake agent     -                                 AAD Token Exchange Endpoint: Public ok           agenticAppInstance                  notAgentic
+2026-12-25T16:55:39Z  T1-04 Loan intake agent     T1-04 Loan intake agent (account) Microsoft Graph                   ok           agenticAppInstance                  agentIDuser
+2026-12-25T17:01:48Z  T1-04 Loan agents blueprint -                                 AAD Token Exchange Endpoint: Public ok           agentIdentityBlueprintPrincipal     notAgentic
+2026-12-25T17:01:49Z  T1-04 Loan intake agent     -                                 AAD Token Exchange Endpoint: Public ok           agenticAppInstance                  notAgentic

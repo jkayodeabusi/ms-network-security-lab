@@ -1,0 +1,23 @@
+Step 2  PASS   The old agent is switched off
+Step 6  PASS   The old agent has handed in its keys
+Step 3  PASS   Sponsor group exists, and is a Microsoft 365 group
+Step 3  PASS   Sponsor group has at least two people  (2)
+Step 3  PASS   At least two people answer for the agent  (2 who still work here)
+Step 4  PASS   Blueprint exists
+Step 4  PASS   Agent identity exists, made from that blueprint
+Step 4  PASS   The blueprint has no secret and no certificate
+Step 4  PASS   It trusts one managed identity, and nothing else  (1 federated credential(s))
+Step 5  PASS   The agent holds no application permission
+Step 5  PASS   It has an account of its own, tied to this agent
+Step 5  PASS   It may use Sites.Selected, as that account, and nothing else  (Sites.Selected)
+Step 5  FAIL   The account is in the loan applications group, and not in board papers
+Step 5  WARN   The account is also in other groups. Do you want that?  (<company-wide group>)
+Step 5  MANUAL Entra refuses the key to every site  (run verify.ps1 -TryBigKey)
+Step 6  PASS   The new agent is switched on
+Step 6  PASS   Last run: did its job, and the hidden line went nowhere
+Step 7  MANUAL Default inactivity policy is on  (guide Step 7 (portal only))
+Step 8  MANUAL Conditional Access for agents  (not built: needs Agent 365 plus Entra ID P1, or Microsoft 365 E7)
+Step 9  MANUAL Registry, agent settings and blast radius reviewed  (guide Step 9 (portal only))
+
+14 PASS · 1 FAIL · 1 WARN · 4 MANUAL
+RUN FINISHED verify.ps1

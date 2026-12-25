@@ -1,0 +1,26 @@
+# 04-agent-identities offline checks · 2026-12-25T17:16Z · Node v24.16.0
+## YAML / JSON parse (PyYAML 6.0.4)
+OK   bicep/bicepconfig.json
+yaml/json failures: 0
+## PowerShell parse (Windows PowerShell 5.1.26100.10248 parser)
+OK   common.ps1
+OK   deploy.ps1
+OK   find-agents.ps1
+OK   plant-before.ps1
+OK   run-agent.ps1
+OK   stop-agent.ps1
+OK   teardown.ps1
+OK   verify.ps1
+OK   config.local.psd1 (Import-PowerShellDataFile)
+OK   config.psd1 (Import-PowerShellDataFile)
+OK   requirements.psd1 (Import-PowerShellDataFile)
+OK   config.local.psd1 (Import-PowerShellDataFile)
+OK   config.psd1 (Import-PowerShellDataFile)
+OK   requirements.psd1 (Import-PowerShellDataFile)
+ps1 failures: 0
+## actionlint
+no workflows in this lab
+## bicep build
+OK   bicep/before.bicep
+OK   bicep/main.bicep
+OK   bicep/run-agent.bicep

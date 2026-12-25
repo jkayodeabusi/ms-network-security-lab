@@ -1,0 +1,11 @@
+agent identities             0
+blueprints (T1-04)           0
+apps (T1-04)                 0
+service principals (T1-04)   0
+groups (T1-04)               0
+users (t104.*)               0
+recycle bin: users           5   (gone for good after 30 days: T1-04 Agent Builder, T1-04 Lending Lead, T1-04 Lending Operations, T1-04 Loan intake agent (account), T1-04 Project Lead)
+recycle bin: groups          3   (gone for good after 30 days: T1-04 Agent sponsors, T1-04 Board papers, T1-04 Loan applications)
+recycle bin: apps            2   (gone for good after 30 days: T1-04 Loan agents blueprint, T1-04 Loan intake agent (old app))
+resource group rg-t104-cresswick exists: false
+default inactivity policy     Disabled again (read in the portal)

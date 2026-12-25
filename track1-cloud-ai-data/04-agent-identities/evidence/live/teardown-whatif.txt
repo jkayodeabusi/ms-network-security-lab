@@ -1,0 +1,14 @@
+What if: Performing the operation "DELETE" on target "T1-04 Loan intake agent (account)".
+What if: Performing the operation "DELETE" on target "T1-04 Loan intake agent".
+What if: Performing the operation "DELETE" on target "blueprint principal".
+What if: Performing the operation "DELETE" on target "T1-04 Loan agents blueprint".
+What if: Performing the operation "DELETE" on target "T1-04 Loan intake agent (old app)".
+What if: Performing the operation "DELETE" on target "T1-04 Agent sponsors (group and site)".
+What if: Performing the operation "DELETE" on target "T1-04 Loan applications (group and site)".
+What if: Performing the operation "DELETE" on target "T1-04 Board papers (group and site)".
+What if: Performing the operation "DELETE" on target "test user t104.lending.lead".
+What if: Performing the operation "DELETE" on target "test user t104.lending.ops".
+What if: Performing the operation "delete" on target "resource group rg-t104-cresswick".
+  PORTAL ONLY: the default inactivity policy stays on until you turn it off (guide, Teardown).
+Teardown finished. Delete state/ too before you run the lab again.
+RUN FINISHED teardown.ps1
