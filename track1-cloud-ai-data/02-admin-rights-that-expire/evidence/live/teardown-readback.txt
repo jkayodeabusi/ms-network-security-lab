@@ -1,0 +1,12 @@
+PIM settings role <id> : 17 rules, 0 differ from the snapshot
+PIM settings role <id> : 17 rules, 0 differ from the snapshot
+CA policies left        : 0
+Auth contexts left      : 0
+Admin units left        : 0
+Users left              : 3 (t102.*: 0)
+Lab groups left         : 0
+Eligible schedules left : 0
+Active Global Admins    : 3
+Resource group exists   : false
+Custom roles left       : 0
+RUN FINISHED ..\state\readback.ps1

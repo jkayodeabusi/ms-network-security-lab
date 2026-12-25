@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     T1·02 · Just-in-Time Admin Access with Microsoft Entra Privileged Identity Management. Builds the same end state as guide/click-through.md, step for step.
 
@@ -64,7 +64,7 @@ foreach ($u in $cfg.TestUsers) {
         $pw = $null
     }
 }
-$contractor = if ($WhatIfPreference) { $null } else { Get-UserByUpn -Upn (Get-TestUser $cfg 'contractor')[0] }
+$contractor = if ($WhatIfPreference) { $null } else { Get-UserByUpn -Upn @(Get-TestUser $cfg 'contractor')[0] }
 
 $bicepDir   = Join-Path $script:LabRoot 'bicep'
 $paramsFile = Join-Path $script:StateDir 'bicep.parameters.json'
@@ -90,7 +90,7 @@ if ($PSCmdlet.ShouldProcess("resource group $($cfg.ResourceGroup): approvers gro
             --template-file (Join-Path $bicepDir 'main.bicep') --parameters "@$paramsFile" `
             --query 'properties.outputs' --output json --only-show-errors | ConvertFrom-Json
         if ($LASTEXITCODE -eq 0 -and $out) { break }
-        if ($try -lt 3) { Write-Warning "Deployment attempt $try failed (often Entra replication). Retrying in 30 s..."; Start-Sleep -Seconds 30 }
+        if ($try -lt 3) { Write-Warning "Deployment attempt $try failed. NotFound above = Entra replication, a retry helps. OverQuota = change Location in config.psd1. Retrying in 30 s..."; Start-Sleep -Seconds 30 }
     }
     if ($LASTEXITCODE -ne 0 -or -not $out) { throw 'Bicep deployment failed. See the az output above.' }
     $out | ConvertTo-Json -Depth 5 | Set-Content (Join-Path $script:StateDir 'outputs.json') -Encoding UTF8
@@ -220,7 +220,7 @@ if (-not $dublin) {
         -Body @{ displayName = $cfg.DublinAuName; description = 'Dublin staff. Help desk is scoped here (T1-02 lab).' }
 }
 Add-AuMembers -Au $dublin -Upns (Get-TestUser $cfg 'dublin')
-$hd = Get-UserByUpn -Upn (Get-TestUser $cfg 'helpdesk')[0]
+$hd = Get-UserByUpn -Upn @(Get-TestUser $cfg 'helpdesk')[0]
 if ($dublin -and $hd) {
     $scope = "/administrativeUnits/$($dublin.id)"
     $f = [uri]::EscapeDataString("principalId eq '$($hd.id)' and roleDefinitionId eq '$($R.HelpdeskAdministrator)'")
@@ -234,7 +234,7 @@ if ($dublin -and $hd) {
 $exec = Get-AuByName $cfg.ExecRmauName
 if (-not $exec) {
     try {
-        # isMemberManagementRestricted can only be set at creation (facts.md P14). Property name: CHECK (facts.md L6).
+        # isMemberManagementRestricted can only be set at creation (facts.md P14). Property name confirmed live (facts.md L6).
         $exec = Invoke-Graph -Method POST -Path 'v1.0/directory/administrativeUnits' -What "restricted management AU $($cfg.ExecRmauName)" `
             -Body @{ displayName = $cfg.ExecRmauName; description = 'Executive accounts. Only admins assigned HERE can change them.'; isMemberManagementRestricted = $true }
     } catch {
@@ -279,7 +279,7 @@ Write-Host '  Even an Owner cannot delete a locked resource. But an Owner CAN re
 # ─────────────────────────────────────────────────────────────────────────────
 Write-Step 10 'Bulk cleanup: standing assignments -> eligible or removed, from a CSV (convert-to-eligible.ps1)'
 # Seed the "old world" for the demo: two standing Security Reader assignments that the CSV then cleans up.
-foreach ($upn in @((Get-TestUser $cfg 'admin')[1], (Get-TestUser $cfg 'helpdesk')[0])) {
+foreach ($upn in @(@(Get-TestUser $cfg 'admin')[1], @(Get-TestUser $cfg 'helpdesk')[0])) {
     $u = Get-UserByUpn -Upn $upn
     if (-not $u) { continue }
     $seeded = Join-Path $script:StateDir 'bulk-seeded.txt'

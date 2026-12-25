@@ -1,0 +1,4 @@
+WARNING: Note: If this is the last app on the plan, the plan will also be deleted. Use --keep-empty-plan to prevent this.
+ERROR: (ScopeLocked) The scope '/subscriptions/<id>/resourceGroups/rg-t102-prod/providers/Microsoft.Web/sites/app-t102-payapi-<suffix>' cannot perform delete operation because following scope(s) are locked: '/subscriptions/<id>/resourcegroups/rg-t102-prod'. Please remove the lock and try again.
+Code: ScopeLocked
+Message: The scope '/subscriptions/<id>/resourceGroups/rg-t102-prod/providers/Microsoft.Web/sites/app-t102-payapi-<suffix>' cannot perform delete operation because following scope(s) are locked: '/subscriptions/<id>/resourcegroups/rg-t102-prod'. Please remove the lock and try again.

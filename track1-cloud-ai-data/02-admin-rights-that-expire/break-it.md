@@ -39,6 +39,12 @@ Step 3  FAIL   Owner requires approval to activate  (privileged role without app
 Step 3  FAIL   Owner activation is 4 h or less  (8 h)
 ```
 
+![Terminal: the two FAIL lines](guide/img/t1-02-break-it-verify.png)
+
+**Run live on 2026-12-25:** 30 PASS · 2 FAIL with the weak settings, 32 PASS · 0 FAIL after the restore
+([break-it](evidence/live/break-it-verify.txt), [restore](evidence/live/restore-verify.txt)). The contractor sign-in
+(steps 1 to 4 above) was **not** run, because it needs a person at the keyboard with a Temporary Access Pass.
+
 `verify.ps1` doesn't take its rules from `config.psd1`: approval required and a maximum of 4 hours are fixed in the
 script, so changing the config can't hide the change.
 

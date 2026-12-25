@@ -1,0 +1,3 @@
+{"error":{"code":"MfaAndAcrsConflict","message":"The Mfa and Acrs policy settings cannot be enabled simultaneously."}}
+
+RUN FAILED teardown.ps1 : PATCH v1.0/policies/roleManagementPolicies/DirectoryRole_<id>_<id>/rules/Enablement_EndUser_Assignment failed: PATCH https://graph.microsoft.com/v1.0/policies/roleManagementPolicies/DirectoryRole_<id>_<id>/rules/Enablement_EndUser_Assignment

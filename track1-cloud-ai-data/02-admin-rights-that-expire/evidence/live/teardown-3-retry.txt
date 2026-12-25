@@ -1,0 +1,156 @@
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.contractor@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.admin1@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Authorization_RequestDenied","message":"Insufficient privileges to complete the operation."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.dublin1@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.dublin2@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Authorization_RequestDenied","message":"Insufficient privileges to complete the operation. Target object is a member of a restricted management administrative unit and can only be modified by administrators scoped to that administrative unit. Check that you are assigned a role that has permission to perform the operation for this restricted management administrative unit. Learn more: https://go.microsoft.com/fwlink/?linkid=2197831"}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.approver1@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.approver2@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+  waiting for Entra to release 2 test user(s), try 1 of 10
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.admin1@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.admin2@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.contractor@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Authorization_RequestDenied","message":"Insufficient privileges to complete the operation."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.dublin1@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.dublin2@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Authorization_RequestDenied","message":"Insufficient privileges to complete the operation. Target object is a member of a restricted management administrative unit and can only be modified by administrators scoped to that administrative unit. Check that you are assigned a role that has permission to perform the operation for this restricted management administrative unit. Learn more: https://go.microsoft.com/fwlink/?linkid=2197831"}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.approver1@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.approver2@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+  waiting for Entra to release 2 test user(s), try 2 of 10
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.admin1@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.admin2@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.contractor@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Authorization_RequestDenied","message":"Insufficient privileges to complete the operation."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.dublin1@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.dublin2@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Authorization_RequestDenied","message":"Insufficient privileges to complete the operation. Target object is a member of a restricted management administrative unit and can only be modified by administrators scoped to that administrative unit. Check that you are assigned a role that has permission to perform the operation for this restricted management administrative unit. Learn more: https://go.microsoft.com/fwlink/?linkid=2197831"}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.approver1@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.approver2@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+  waiting for Entra to release 2 test user(s), try 3 of 10
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.admin1@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.admin2@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.contractor@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Authorization_RequestDenied","message":"Insufficient privileges to complete the operation."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.dublin1@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.dublin2@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Authorization_RequestDenied","message":"Insufficient privileges to complete the operation. Target object is a member of a restricted management administrative unit and can only be modified by administrators scoped to that administrative unit. Check that you are assigned a role that has permission to perform the operation for this restricted management administrative unit. Learn more: https://go.microsoft.com/fwlink/?linkid=2197831"}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.approver1@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.approver2@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+  waiting for Entra to release 2 test user(s), try 4 of 10
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.admin1@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.admin2@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.contractor@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Authorization_RequestDenied","message":"Insufficient privileges to complete the operation."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.dublin1@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.dublin2@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Authorization_RequestDenied","message":"Insufficient privileges to complete the operation. Target object is a member of a restricted management administrative unit and can only be modified by administrators scoped to that administrative unit. Check that you are assigned a role that has permission to perform the operation for this restricted management administrative unit. Learn more: https://go.microsoft.com/fwlink/?linkid=2197831"}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.approver1@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.approver2@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+  waiting for Entra to release 2 test user(s), try 5 of 10
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.admin1@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.admin2@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.contractor@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Authorization_RequestDenied","message":"Insufficient privileges to complete the operation."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.dublin1@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.dublin2@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Authorization_RequestDenied","message":"Insufficient privileges to complete the operation. Target object is a member of a restricted management administrative unit and can only be modified by administrators scoped to that administrative unit. Check that you are assigned a role that has permission to perform the operation for this restricted management administrative unit. Learn more: https://go.microsoft.com/fwlink/?linkid=2197831"}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.approver1@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.approver2@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+  waiting for Entra to release 2 test user(s), try 6 of 10
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.admin1@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.admin2@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.contractor@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Authorization_RequestDenied","message":"Insufficient privileges to complete the operation."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.dublin1@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.dublin2@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.approver1@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.approver2@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+  waiting for Entra to release 1 test user(s), try 7 of 10
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.admin1@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.admin2@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.contractor@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.helpdesk@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.dublin1@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.dublin2@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.exec1@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.approver1@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 't102.approver2@<tenant>.onmicrosoft.com' does not exist or one of its queried reference-property objects are not present."}}
+
+Teardown done. Break-glass accounts were not touched. Remove the Entra diagnostic setting if you added one for this lab (guide, Teardown).
+RUN FINISHED teardown.ps1

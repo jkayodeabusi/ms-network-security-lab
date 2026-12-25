@@ -1,0 +1,42 @@
+Step 1  PASS   Break-glass <break-glass-1>@<tenant>.onmicrosoft.com is cloud-only on onmicrosoft.com
+Step 1  PASS   Break-glass <break-glass-1>@<tenant>.onmicrosoft.com holds active Global Admin
+Step 1  WARN   Break-glass <break-glass-1>@<tenant>.onmicrosoft.com has a passkey or certificate  (Microsoft recommends a passkey (FIDO2))
+Step 1  PASS   Break-glass <break-glass-2>@<tenant>.onmicrosoft.com is cloud-only on onmicrosoft.com
+Step 1  PASS   Break-glass <break-glass-2>@<tenant>.onmicrosoft.com holds active Global Admin
+Step 1  WARN   Break-glass <break-glass-2>@<tenant>.onmicrosoft.com has a passkey or certificate  (Microsoft recommends a passkey (FIDO2))
+Step 1  PASS   At least 2 break-glass accounts  (2 configured)
+Step 1  PASS   Break-glass sign-in alert exists and is enabled
+Step 1  MANUAL Entra diagnostic setting sends SignInLogs to the workspace  (guide Step 1b)
+Step 2  PASS   Global Administrator requires approval to activate
+Step 2  PASS   Global Administrator activation is 4 h or less  (2 h)
+Step 2  PASS   Global Administrator activation needs authentication context c1
+Step 2  PASS   Global Administrator eligible assignments expire
+Step 2  PASS   Privileged Role Administrator requires approval to activate
+Step 2  PASS   Privileged Role Administrator activation is 4 h or less  (2 h)
+Step 2  PASS   Privileged Role Administrator activation needs authentication context c1
+Step 2  PASS   Privileged Role Administrator eligible assignments expire
+Step 2  WARN   No standing Global Admin outside break-glass  (1 other active (includes PIM activations in progress and the admin running this lab))
+Step 2  WARN   Global Admin: 4 people or fewer (active + eligible)  (5 people)
+Step 2  PASS   t102.admin1@<tenant>.onmicrosoft.com is eligible (not active) for Global Admin
+Step 2  PASS   t102.admin2@<tenant>.onmicrosoft.com is eligible (not active) for Global Admin
+Step 2  PASS   CA policy for the PIM authentication context exists  (state=enabledForReportingButNotEnforced)
+Step 3  PASS   Owner requires approval to activate
+Step 3  PASS   Owner activation is 4 h or less  (2 h)
+Step 3  PASS   Contractor is eligible for Owner, with an end date  (ends 2027-03-31T04:00:00Z)
+Step 3  PASS   Contractor holds no standing Owner
+Step 4  PASS   App Operator has no delete, write, wildcard or authorization actions
+Step 5  PASS   AU 'T1-02 Dublin' exists
+Step 5  PASS   Help desk role is scoped to the Dublin AU, not the tenant
+Step 5  PASS   Executives AU is restricted management
+Step 6  MANUAL Defender CSPM CIEM recommendations reviewed  (guide Step 6)
+Step 6  PASS   Subscription Owners: 3 or fewer  (1)
+Step 7  MANUAL Access review for privileged roles is scheduled  (guide Step 7)
+Step 8  PASS   CA policy for the protected-actions authentication context exists  (state=enabledForReportingButNotEnforced)
+Step 8  FAIL   Deleting a CA policy requires 'c2'  (current: '')
+Step 9  PASS   Delete lock on the production resource group
+Step 10 PASS   t102.admin2@<tenant>.onmicrosoft.com Security Reader -> Eligible
+Step 10 PASS   t102.helpdesk@<tenant>.onmicrosoft.com Security Reader -> Remove
+Step 11 MANUAL Conditional Access optimization agent reviewed (suggestions approved by a human)  (guide Step 11)
+
+30 PASS · 1 FAIL · 4 WARN · 4 MANUAL
+RUN FINISHED verify.ps1

@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     T1·02 · Step 10 · Turn standing Entra role assignments into eligible ones (or remove them), from a CSV.
 
@@ -63,7 +63,7 @@ foreach ($row in $rows) {
         } | Out-Null
     }
     if ($active) {
-        # Remove the standing assignment through PIM, so it's audited as a PIM request (facts.md L8: CHECK the shape).
+        # Remove the standing assignment through PIM, so it's audited as a PIM request (facts.md L8: confirmed live 2026-12-25).
         Invoke-Graph -Method POST -Path 'v1.0/roleManagement/directory/roleAssignmentScheduleRequests' -What "remove standing $($row.Role) from $upn" -Body @{
             action = 'adminRemove'; justification = 'T1-02 bulk cleanup'; roleDefinitionId = $row.RoleDefinitionId
             directoryScopeId = '/'; principalId = $u.id

@@ -1,0 +1,48 @@
+# Step 1 · Test users, break-glass check, and the Bicep deployment (approvers, alert, custom role, lock)
+  PORTAL ONLY: Step 1b · Entra ID > Monitoring > Diagnostic settings: send SignInLogs to the law-t102-* workspace (no documented template; facts.md L1). The alert needs it.
+
+# Step 2 · PIM for Entra roles: approval, 2-hour activation, authentication context, expiring eligibility
+WARNING: From now on, activating Global Admin or Privileged Role Admin through PIM needs approval from the T1-02 approvers. Your break-glass accounts are unaffected (active, permanent).
+
+# Step 3 · PIM for Azure roles: Owner on the production resource group (Azure Resource Manager API)
+
+# Step 4 · Custom role "App Operator" instead of Owner (deployed by Bicep in Step 1: bicep/modules/custom-role.bicep)
+  Restart and slot swap only. No write, no delete, no access management. Assigned to the contractor.
+
+# Step 5 · Administrative units: Dublin help desk, and a restricted management AU for executives
+
+# Step 6 · Over-privilege review (Defender CSPM CIEM) and the best-practice counts
+  PORTAL ONLY: Defender for Cloud > Recommendations, filter Identity and access; right-size what the contractor holds (guide Step 6).
+  Global Administrator: 3 active, 2 eligible (guidance: fewer than five people).
+  Subscription Owners: 1 (guidance: three at most).
+
+# Step 7 · Access reviews for privileged roles and guests
+  PORTAL ONLY: PIM > Microsoft Entra roles > Access reviews > New: Global Administrator + Privileged Role Administrator, quarterly (guide Step 7). No documented Graph example for directory roles (facts.md L5). Needs Entra ID Governance.
+
+# Step 8 · Protected actions: deleting or changing Conditional Access needs a fresh phishing-resistant sign-in
+  PORTAL ONLY: Roles & admins > Protected actions > Add: bind 'c2' to conditionalAccessPolicies delete/update/create and namedLocations (guide Step 8). Only a read API is documented (facts.md L7); verify.ps1 reads it back.
+
+# Step 9 · Delete lock on the production resource group (deployed by Bicep in Step 1: bicep/modules/lock.bicep)
+  Even an Owner cannot delete a locked resource. But an Owner CAN remove the lock. Approval (Step 3) is the gate.
+
+# Step 10 · Bulk cleanup: standing assignments -> eligible or removed, from a CSV (convert-to-eligible.ps1)
+
+Upn                                Role            Active Eligib
+                                                              le
+---                                ----            ------ ------
+t102.admin2@<tenant>.onmicrosoft.com   Security Reader      0      1
+t102.helpdesk@<tenant>.onmicrosoft.com Security Reader      0      0
+After:
+
+Upn                                Role            Active Eligib
+                                                              le
+---                                ----            ------ ------
+t102.admin2@<tenant>.onmicrosoft.com   Security Reader      0      1
+t102.helpdesk@<tenant>.onmicrosoft.com Security Reader      0      0
+Evidence: state/bulk-before.json and state/bulk-after.json
+
+# Step 11 · Conditional Access optimization agent (Security Copilot)
+  PORTAL ONLY: Entra admin center > Agents > Conditional Access optimization agent: start it, review its suggestions. New policies it suggests are created in report-only; it changes existing policies only when you approve (facts.md P21). Needs Entra ID P1 and Security Copilot SCUs.
+
+Done. Next: .\verify.ps1   (it reads everything back and prints PASS / FAIL / MANUAL per step)
+RUN FINISHED deploy.ps1

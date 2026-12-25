@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     T1·02 · Reads the tenant and subscription back and prints PASS / FAIL / WARN / MANUAL per step.
     Works whichever path you took: deploy.ps1 or the click-through guide.
@@ -35,9 +35,12 @@ foreach ($bg in $cfg.BreakGlassUpns) {
     Add-Result 1 "Break-glass $bg has a passkey or certificate" $(if ($methods | Where-Object { $_.'@odata.type' -in '#microsoft.graph.fido2AuthenticationMethod', '#microsoft.graph.x509CertificateAuthenticationMethod' }) { 'PASS' } else { 'WARN' }) 'Microsoft recommends a passkey (FIDO2)'
 }
 Add-Result 1 "At least $($cfg.MinBreakGlass) break-glass accounts" $(if ($bgIds.Count -ge $cfg.MinBreakGlass) { 'PASS' } else { 'WARN' }) "$($bgIds.Count) configured"
-$alert = az monitor scheduled-query show --resource-group $cfg.ResourceGroup --name 'alert-t102-breakglass-signin' --query 'enabled' --output tsv --only-show-errors 2>$null
+$alert = az resource show --resource-group $cfg.ResourceGroup --name 'alert-t102-breakglass-signin' --resource-type 'Microsoft.Insights/scheduledQueryRules' --query 'properties.enabled' --output tsv --only-show-errors 2>$null
 Add-Result 1 'Break-glass sign-in alert exists and is enabled' $(if ($alert -eq 'true') { 'PASS' } else { 'FAIL' })
-Add-Result 1 'Entra diagnostic setting sends SignInLogs to the workspace' MANUAL 'guide Step 1b'
+# Reading the tenant's diagnostic settings back works through Azure Resource Manager (seen live 2026-12-25); creating them stays a portal step.
+$diag = try { ((az rest --method get --url 'https://management.azure.com/providers/microsoft.aadiam/diagnosticSettings?api-version=2017-04-01' --only-show-errors) -join '' | ConvertFrom-Json).value } catch { $null }
+$toLab = @($diag | Where-Object { $_.properties.workspaceId -like "*/resourceGroups/$($cfg.ResourceGroup)/*" -and ($_.properties.logs | Where-Object { $_.category -eq 'SignInLogs' -and $_.enabled }) })
+Add-Result 1 'Entra diagnostic setting sends SignInLogs to the workspace' $(if ($toLab.Count -gt 0) { 'PASS' } else { 'MANUAL' }) 'guide Step 1b'
 
 # ── Step 2 · PIM for Entra roles ─────────────────────────────────────────────
 foreach ($pair in @(@('Global Administrator', $R.GlobalAdministrator), @('Privileged Role Administrator', $R.PrivilegedRoleAdministrator))) {
@@ -72,7 +75,7 @@ try {
     $h = [System.Xml.XmlConvert]::ToTimeSpan($ex.maximumDuration).TotalHours
     Add-Result 3 'Owner requires approval to activate' $(if ($ap.setting.isApprovalRequired) { 'PASS' } else { 'FAIL' }) $(if (-not $ap.setting.isApprovalRequired) { 'privileged role without approval' })
     Add-Result 3 "Owner activation is $MaxAllowedActivationHours h or less" $(if ($h -le $MaxAllowedActivationHours) { 'PASS' } else { 'FAIL' }) "$h h"
-    $c = Get-UserByUpn -Upn (Get-TestUser $cfg 'contractor')[0]
+    $c = Get-UserByUpn -Upn @(Get-TestUser $cfg 'contractor')[0]
     $el = Invoke-Arm -Method GET -Path "$rgScope/providers/Microsoft.Authorization/roleEligibilitySchedules"
     $ce = @($el.value) | Where-Object { $_.properties.principalId -eq $c.id -and $_.properties.roleDefinitionId -like "*/$($R.AzureOwner)" }
     Add-Result 3 'Contractor is eligible for Owner, with an end date' $(if ($ce -and $ce.properties.endDateTime) { 'PASS' } else { 'FAIL' }) $(if ($ce) { "ends $($ce.properties.endDateTime)" })
@@ -94,7 +97,7 @@ $aus = @((Invoke-Graph -Method GET -Path 'v1.0/directory/administrativeUnits').v
 $dub = $aus | Where-Object { $_.displayName -eq $cfg.DublinAuName }
 Add-Result 5 "AU '$($cfg.DublinAuName)' exists" $(if ($dub) { 'PASS' } else { 'FAIL' })
 if ($dub) {
-    $hd = Get-UserByUpn -Upn (Get-TestUser $cfg 'helpdesk')[0]
+    $hd = Get-UserByUpn -Upn @(Get-TestUser $cfg 'helpdesk')[0]
     $scoped = @(Get-ActiveRoleAssignments -RoleId $R.HelpdeskAdministrator -PrincipalId $hd.id) | Where-Object { $_.directoryScopeId -eq "/administrativeUnits/$($dub.id)" }
     $tenantWide = @(Get-ActiveRoleAssignments -RoleId $R.HelpdeskAdministrator -PrincipalId $hd.id) | Where-Object { $_.directoryScopeId -eq '/' }
     Add-Result 5 'Help desk role is scoped to the Dublin AU, not the tenant' $(if ($scoped -and -not $tenantWide) { 'PASS' } else { 'FAIL' })

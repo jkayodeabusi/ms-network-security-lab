@@ -2,7 +2,7 @@
 
 **Interactive version:** [open the solution report](https://jkayodeabusi.github.io/ms-network-security-lab/track1-cloud-ai-data/02-admin-rights-that-expire/architecture/solution-report.html). It uses the official Azure icons, and lets you pick a path or a phase, or play the story.
 
-> Status: dry run (`deploy.ps1 -WhatIf`) in a dev tenant on 2026-12-16. The lab has **not been deployed yet**.
+> Status: run live in a dev tenant on 2026-12-25 (32 PASS, 0 FAIL), then torn down.
 
 ```mermaid
 flowchart LR

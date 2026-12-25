@@ -3,13 +3,18 @@
 **Microsoft Entra PIM, administrative units, custom roles, protected actions and a resource lock, built as one
 solution.** Track 1 · Block A · Identity and access. The video: *Just-in-Time Admin Access with Microsoft Entra Privileged Identity Management* on SecureTechWithJKA.
 
-**Interactive solution report:** [open it in your browser](https://jkayodeabusi.github.io/ms-network-security-lab/track1-cloud-ai-data/02-admin-rights-that-expire/architecture/solution-report.html) (architecture diagram, build phases and the dry-run results; not deployed yet)
+**Interactive solution report:** [open it in your browser](https://jkayodeabusi.github.io/ms-network-security-lab/track1-cloud-ai-data/02-admin-rights-that-expire/architecture/solution-report.html) (architecture diagram, build phases and the live results)
 
 - [Architecture diagram (Mermaid) and trust boundaries](architecture/diagram.md)
 - [Solution report](architecture/solution-report.md)
 - [ADR-001](architecture/adr-001-eligible-vs-standing-admin.md)
 - [Threat notes](architecture/threat-notes.md)
-- [Evidence: real output](evidence/)
+- [Evidence: real output](evidence/live/)
+- [Click-through guide with screenshots](guide/click-through.md)
+
+**Run live on 2026-12-25** in a dev tenant: 32 PASS · 0 FAIL · 4 WARN · 3 MANUAL, broken on purpose (2 FAIL), restored,
+then torn down and read back. Not run: activating a role as a test user, the enforced protected-action prompt (the policies
+stayed in report-only), the break-glass alert test, and the optimization agent.
 
 > **COST / LICENCE**
 > - Run in a **dev or trial tenant** and a **test subscription**. PIM settings for Global Administrator apply to the
@@ -60,11 +65,19 @@ az login --tenant <your dev tenant id>
 # 3. Preview, deploy, verify
 .\scripts\deploy.ps1 -WhatIf
 .\scripts\deploy.ps1
-.\scripts\verify.ps1
+.\scripts\verify.ps1       # first run opens a consent window (read-only scopes): approve it within 2 minutes
 # 4. Break it (break-it.md), then put it back
 # 5. Clean up
 .\scripts\teardown.ps1
 ```
+
+## What the live run taught us
+
+- **MFA and an authentication context can't both be on** in a PIM role (`MfaAndAcrsConflict`). The order of changes matters.
+- **The delete lock blocks more than deletes:** removing a role eligibility under it fails too (`ResourceIsLocked`).
+- **A published authentication context can't be deleted.** Unpublish it first.
+- **Entra protects privileged users for a few minutes** after their roles or restricted unit are gone. Teardown retries.
+- **F1 App Service quota can be 0** in a region. Change `Location` in `config.psd1` (we used `swedencentral`).
 
 ## Permissions
 
@@ -78,5 +91,5 @@ az login --tenant <your dev tenant id>
 ## Portal-only steps (said honestly)
 
 No supported API was documented on 2026-12-14 for these, so they're guide steps and `verify.ps1` marks them MANUAL
-or reads them back: sending sign-in logs to Log Analytics (1b), the over-privilege review (6), access reviews of roles
+or reads them back: sending sign-in logs to Log Analytics (1b; read-back works through Azure Resource Manager), the over-privilege review (6), access reviews of roles
 (7), binding protected actions (8; read-back only), and the CA optimization agent (11).

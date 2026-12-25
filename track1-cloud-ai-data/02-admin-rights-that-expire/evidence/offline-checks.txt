@@ -1,0 +1,29 @@
+# 02-admin-rights-that-expire offline checks · 2026-12-25T06:47Z · Node v24.16.0
+## YAML / JSON parse (PyYAML 6.0.4)
+OK   bicep/bicepconfig.json
+yaml/json failures: 0
+## PowerShell parse (Windows PowerShell 5.1.26100.10248 parser)
+Get-ChildItem : Cannot find path 
+'C:\Users\jkayo\Videos\claude_code_vids\labs\ms-network-security-lab\track1-cloud-ai-data\_common' because it does not 
+exist.
+At line:1 char:9
++ $bad=0; Get-ChildItem -Recurse -Include *.ps1,*.psm1 -Path . ,'..\_co ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\jkayo\...ai-data\_common:String) [Get-ChildItem], ItemNotFound 
+   Exception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
+ 
+OK   common.ps1
+OK   convert-to-eligible.ps1
+OK   deploy.ps1
+OK   teardown.ps1
+OK   verify.ps1
+OK   config.local.psd1 (Import-PowerShellDataFile)
+OK   config.psd1 (Import-PowerShellDataFile)
+OK   requirements.psd1 (Import-PowerShellDataFile)
+OK   config-good.psd1 (Import-PowerShellDataFile)
+ps1 failures: 0
+## actionlint
+no workflows in this lab
+## bicep build
+OK   bicep/main.bicep

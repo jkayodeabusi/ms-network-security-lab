@@ -1,4 +1,4 @@
-# Pinned tools for T1·02. Install once:
+﻿# Pinned tools for T1·02. Install once:
 #   Install-Module Microsoft.Graph.Authentication -RequiredVersion <version below> -Scope CurrentUser
 #   Azure CLI (winget install Microsoft.AzureCLI), then: az bicep install
 # CHECK the versions on the day you record, and update this file if you move them.

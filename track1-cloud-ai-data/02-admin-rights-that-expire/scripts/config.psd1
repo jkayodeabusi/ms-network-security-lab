@@ -1,4 +1,4 @@
-# T1·02 · Just-in-Time Admin Access with Microsoft Entra Privileged Identity Management · every value the lab uses lives here.
+﻿# T1·02 · Just-in-Time Admin Access with Microsoft Entra Privileged Identity Management · every value the lab uses lives here.
 # RUN IN A DEV OR TRIAL TENANT. PIM role settings for Global Administrator apply to the WHOLE tenant.
 @{
     Prefix         = 'T1-02'
@@ -6,7 +6,7 @@
     UpnSuffix      = 'YOUR-TENANT.onmicrosoft.com'
     SubscriptionId = 'YOUR-SUBSCRIPTION-ID'               # a test subscription
     ResourceGroup  = 'rg-t102-prod'                       # stands in for "production"; PIM for Owner is scoped HERE
-    Location       = 'uksouth'
+    Location       = 'swedencentral'                      # some subscriptions have 0 free App Service quota in busy regions: change this if deploy says 'quota'
     UsageLocation  = 'GB'
     AlertEmail     = ''                                   # optional; empty = alerts show in the portal only
 

@@ -19,7 +19,7 @@ Every lab has a `verify.ps1` that reads the tenant back and prints PASS / FAIL /
 > with the missing plan names (AAD_PREMIUM, AAD_PREMIUM_P2, INTUNE_A).
 
 > **Status:** 21 of 48 labs built; T2·15 is in progress. T1·01 deployed to a dev tenant 2026-12-16 (report-only): `verify.ps1` all automated
-> checks PASS, then torn down and read back (nothing left in the tenant or subscription). **T1·02 is dry-run only, not deployed yet.** T2·02, T2·03, T2·05, T2·06, T2·07, T2·08, T2·09, T2·11, T2·12, T2·13 and T2·14 ran in a test GitHub org: all checks PASS (T2·02, T2·03 and T2·09 also in a test Azure DevOps project; T2·11 without its paid step; T2·07, T2·08 and T2·09 also in the Azure test subscription, torn down after). T2·01 ran its organization steps and its event hub live; its enterprise steps need a GitHub Enterprise Cloud trial. T2·17, T2·18 and T2·19 ran live with a stand-in for the AI: the walls and the numbers are real, the AI is a script. T2·15 waits for Defender for Cloud's risk rating. T2·04, T2·10, T2·16 and T2·20 are designs with nothing to deploy. Each episode's open questions are listed as CHECK items and settled on the first
+> checks PASS, then torn down and read back (nothing left in the tenant or subscription). T1·02 ran live in the dev tenant on 2026-12-25: 32 PASS and 0 FAIL, broken, restored, then torn down (no test-user activation, no optimization agent). T2·02, T2·03, T2·05, T2·06, T2·07, T2·08, T2·09, T2·11, T2·12, T2·13 and T2·14 ran in a test GitHub org: all checks PASS (T2·02, T2·03 and T2·09 also in a test Azure DevOps project; T2·11 without its paid step; T2·07, T2·08 and T2·09 also in the Azure test subscription, torn down after). T2·01 ran its organization steps and its event hub live; its enterprise steps need a GitHub Enterprise Cloud trial. T2·17, T2·18 and T2·19 ran live with a stand-in for the AI: the walls and the numbers are real, the AI is a script. T2·15 waits for Defender for Cloud's risk rating. T2·04, T2·10, T2·16 and T2·20 are designs with nothing to deploy. Each episode's open questions are listed as CHECK items and settled on the first
 > live run.
 
 ## Track 1 · Microsoft · Cloud, AI and Data Security
@@ -30,7 +30,7 @@ Episodes marked *Coming soon* get their lab folder when the episode is built.
 | Code | Episode | Block | Needs | Report | Status |
 |---|---|---|---|---|---|
 | T1·01 | [Phishing-Resistant Sign-In with Microsoft Entra Passkeys and Conditional Access](track1-cloud-ai-data/01-phishing-resistant-sign-in/) | A · Identity and access | Entra ID P1/P2, Intune | [interactive](https://jkayodeabusi.github.io/ms-network-security-lab/track1-cloud-ai-data/01-phishing-resistant-sign-in/architecture/solution-report.html) | Deployed to a dev tenant 2026-12-16 (CA report-only; all automated checks PASS); torn down and read back the same day |
-| T1·02 | [Just-in-Time Admin Access with Microsoft Entra Privileged Identity Management](track1-cloud-ai-data/02-admin-rights-that-expire/) | A · Identity and access | Entra ID P2 or ID Governance, Defender CSPM | [interactive](https://jkayodeabusi.github.io/ms-network-security-lab/track1-cloud-ai-data/02-admin-rights-that-expire/architecture/solution-report.html) | Dry run 2026-12-16; not deployed yet |
+| T1·02 | [Just-in-Time Admin Access with Microsoft Entra Privileged Identity Management](track1-cloud-ai-data/02-admin-rights-that-expire/) | A · Identity and access | Entra ID P2 or ID Governance, Defender CSPM | [interactive](https://jkayodeabusi.github.io/ms-network-security-lab/track1-cloud-ai-data/02-admin-rights-that-expire/architecture/solution-report.html) | Run live 2026-12-25; torn down |
 | T1·03 | Securing Azure Workload Identities with Managed Identities and Federated Credentials | A · Identity and access | — | — | Coming soon |
 | T1·04 | Securing AI Agent Identities with Microsoft Entra Agent ID | A · Identity and access | — | — | Coming soon |
 | T1·05 | ARCH 1 · Designing a Zero Trust Identity Architecture with Microsoft Entra | A · Identity and access | — | — | Coming soon |
@@ -64,7 +64,7 @@ behind the exhibits sits in each lab's `evidence/`.
 
 Every click-through guide has a real, redacted screenshot for each step, captured on the lab's first run so pages
 show the lab's own objects. A guide whose lab hasn't run yet says so at the top and lists the shots to come
-(T1·02 today; T2·01 lists the enterprise pages still missing).
+(T2·01 lists the enterprise pages still missing).
 
 GitHub shows `.html` files as source code. The interactive reports are served by GitHub Pages from this repo (the
 root `.nojekyll` file makes Pages serve every file as it is). Use the **Report** links above, or open any

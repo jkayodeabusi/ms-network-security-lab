@@ -1,0 +1,16 @@
+{"error":{"code":"Authorization_RequestDenied","message":"Insufficient privileges to complete the operation."}}
+
+WARNING: Test user t102.admin2@<tenant>.onmicrosoft.com not deleted (DELETE v1.0/users/<id> failed: DELETE https://graph.microsoft.com/v1.0/users/<id>
+
+{"error":{"code":"Authorization_RequestDenied","message":"Insufficient privileges to complete the operation."}}). Delete it under Entra ID > Users.
+
+WARNING: Test user t102.helpdesk@<tenant>.onmicrosoft.com not deleted (DELETE v1.0/users/<id> failed: DELETE https://graph.microsoft.com/v1.0/users/<id>
+
+{"error":{"code":"Authorization_RequestDenied","message":"Insufficient privileges to complete the operation. Target object is a member of a restricted management administrative unit and can only be modified by administrators scoped to that administrative unit. Check that you are assigned a role that has permission to perform the operation for this restricted management administrative unit. Learn more: https://go.microsoft.com/fwlink/?linkid=2197831"}}
+
+WARNING: Test user t102.exec1@<tenant>.onmicrosoft.com not deleted (DELETE v1.0/users/<id> failed: DELETE https://graph.microsoft.com/v1.0/users/<id>
+
+{"error":{"code":"Authorization_RequestDenied","message":"Insufficient privileges to complete the operation. Target object is a member of a restricted management administrative unit and can only be modified by administrators scoped to that administrative unit. Check that you are assigned a role that has permission to perform the operation for this restricted management administrative unit. Learn more: https://go.microsoft.com/fwlink/?linkid=2197831"}}). Delete it under Entra ID > Users.
+
+Teardown done. Break-glass accounts were not touched. Remove the Entra diagnostic setting if you added one for this lab (guide, Teardown).
+RUN FINISHED teardown.ps1

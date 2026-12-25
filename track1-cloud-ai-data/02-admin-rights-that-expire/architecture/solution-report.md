@@ -1,6 +1,6 @@
 # T1·02 · Just-in-Time Admin Access with Microsoft Entra Privileged Identity Management
 
-**Solution report** · status: **dry run only** (`deploy.ps1 -WhatIf` in a dev tenant, 2026-12-16) · **not deployed yet** · the dry-run exhibits are real output in [`../evidence/`](../evidence/); the rest are marked *not run* until the lab is deployed
+**Solution report** · status: **run live in a dev tenant on 2026-12-25** (32 PASS · 0 FAIL), broken, restored and torn down · the exhibits are real output in [`../evidence/`](../evidence/); two are marked *not run*
 
 | | |
 |---|---|
@@ -51,7 +51,7 @@ The interactive version ([open it in your browser](https://jkayodeabusi.github.i
 | **Azure custom role** (taught) | the contractor's real job | Owner for a restart | `sites/restart`, `slots/slotsswap`, read |
 | **Administrative units** (taught) | scope the help desk; protect executives | the help desk resetting the CEO | Helpdesk Administrator at the Dublin AU; restricted management AU |
 | **Defender CSPM (CIEM)** (AI) | find unused permissions | "just in case" rights | Defender CSPM plan on the subscription |
-| **Access reviews** (taught, portal) | ask every quarter | eligibility nobody needs | quarterly; auto-remove if nobody answers |
+| **Access reviews** (taught, portal) | ask every quarter | eligibility nobody needs | quarterly; start with auto-apply off |
 | **Protected actions** (taught, portal) | CA changes need context c2 | switching CA off with a stolen session | bind CA create, update and delete to c2 |
 | **Resource lock** (taught) | stop a delete | one bad command | CanNotDelete on `rg-t102-prod` |
 | **Bulk cleanup script** (the lab) | standing → eligible from a CSV | fourteen permanent Global Admins | `-WhatIf` first; evidence file |
@@ -61,13 +61,13 @@ The interactive version ([open it in your browser](https://jkayodeabusi.github.i
 
 | Phase | What gets built | Deliverable | Exhibits |
 |---|---|---|---|
-| 1 · A way back in | break-glass check, logs, alert; Bicep resources | confidence to remove the rest | A, B, F |
-| 2 · Entra roles just in time | PIM for GA and PRA | zero permanent GAs outside break-glass | C, G |
-| 3 · Azure roles just in time | PIM for Owner; App Operator role | the contractor works without Owner | D, H |
+| 1 · A way back in | break-glass check, logs, alert; Bicep resources | confidence to remove the rest | A, B, F, M |
+| 2 · Entra roles just in time | PIM for GA and PRA | zero permanent GAs outside break-glass | C, G, N |
+| 3 · Azure roles just in time | PIM for Owner; App Operator role | the contractor works without Owner | D, H, K |
 | 4 · Blast radius | Dublin AU; restricted executives AU | help desk scoped to Dublin | — |
 | 5 · Find the excess | Defender CSPM; access reviews | a list of unused rights | — |
 | 6 · Guard the guards | protected actions; delete lock | CA can't be quietly switched off; delete fails | I, J |
-| 7 · Keep it clean | bulk conversion; CA optimization agent | repeatable cleanup | E |
+| 7 · Keep it clean | bulk conversion; CA optimization agent | repeatable cleanup | E, L |
 
 ## 6. Exhibits
 
@@ -79,12 +79,21 @@ The interactive version ([open it in your browser](https://jkayodeabusi.github.i
 | **D** | subscription read (read-only) | 1 Owner, 0 custom roles before the lab |
 | **E** | bug found by the dry run | `az --query "length(@)"` breaks on Windows (cmd.exe eats the parentheses); the scripts now count in PowerShell |
 | **F** | licence preflight | Office 365 E5 alone has no Entra P1/P2 or Intune; EMS E5 added, preflight PASS |
-| **G** | activation with approval and c1 | **not run yet** |
-| **H** | contractor's Owner eligibility ends on the contract date | **not run yet** |
-| **I** | delete on `rg-t102-prod` fails with the lock | **not run yet** |
-| **J** | changing a CA policy demands c2 | **not run yet** |
+| **G** | full check after the deploy and the portal steps | 32 PASS · 0 FAIL · 4 WARN · 3 MANUAL ([verify.txt](../evidence/live/verify.txt)) |
+| **H** | contractor's Owner eligibility ends on the contract date | PASS: eligible only, ends 2027-03-31 |
+| **I** | delete the payment API under the lock, as an Owner | refused: `ScopeLocked`; the app kept running ([delete-blocked.txt](../evidence/live/delete-blocked.txt)) |
+| **J** | six Conditional Access permissions bound to c2 | PASS on read-back. The sign-in prompt itself was **not run**: the policy stayed in report-only |
+| **K** | break it: approval off, 8 hours | 2 FAIL, then 32 PASS after the restore ([break-it-verify.txt](../evidence/live/break-it-verify.txt)) |
+| **L** | bulk conversion from the CSV | 2 standing roles: one became eligible, one was removed ([deploy.txt](../evidence/live/deploy.txt)) |
+| **M** | sign-in logs reach the workspace | yes, rows arrived within the hour. The break-glass alert itself was **not tested** |
+| **N** | activate a role as a test user, with approval | **not run**: needs a person signing in as the test user |
+| **O** | teardown | took three rounds; each fix is in the script. Read back: [teardown-readback.txt](../evidence/live/teardown-readback.txt) |
 
 ## 7. Decisions and limits
+- **Seen live:** MFA and an authentication context can't both be on in PIM (`MfaAndAcrsConflict`). The delete lock also blocks
+  removing role eligibility under it (`ResourceIsLocked`).
+- **Defender CSPM** listed no over-permissioned identity in the first hours. CIEM needs time and real activity.
+- **The optimization agent** wasn't available in the dev tenant, so its row describes the documented behaviour.
 - [ADR-001](adr-001-eligible-vs-standing-admin.md): eligible PIM assignments instead of standing admins.
 - [Threat notes](threat-notes.md): a STRIDE pass on privileged access.
 - Real tenant, subscription and object IDs live only in the git-ignored `scripts/config.local.psd1`.

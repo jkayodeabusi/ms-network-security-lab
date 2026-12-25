@@ -1,4 +1,4 @@
-# T1·02 · shared helpers, dot-sourced by deploy.ps1, verify.ps1, teardown.ps1 and convert-to-eligible.ps1.
+﻿# T1·02 · shared helpers, dot-sourced by deploy.ps1, verify.ps1, teardown.ps1 and convert-to-eligible.ps1.
 # Entra calls go to Microsoft Graph through Invoke-MgGraphRequest. Azure PIM calls go to Azure Resource Manager through
 # 'az rest', because Azure role settings are NOT in Graph (facts.md P8).
 
