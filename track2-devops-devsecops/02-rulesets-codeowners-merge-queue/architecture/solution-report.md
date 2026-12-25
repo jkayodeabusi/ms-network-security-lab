@@ -40,9 +40,10 @@
 | G | five tries against the rulesets | all refused (live 2026-12-24; `evidence/verify.txt`) |
 | H | force-push phases Before, After, Bypass on GitHub | fix lost, refused, fix lost again (`evidence/live-run.txt`) |
 | I | bypass on record in the rule-suites API | found by `bypass-audit.ps1` (`evidence/live-run.txt`) |
+| J | Azure Repos: force-push before and after the policies, direct push, self-approved pull request | fix lost, then all refused (live 2026-12-24; `evidence/azure-repos.txt`) |
 
 ## 4. Decisions and limits
 - [ADR-001](adr-001-rulesets-empty-bypass.md): rulesets as JSON, nobody on the bypass list.
 - Exhibits B and C use a local Git server; G to I ran in a test org.
 - A full merge through the queue needs a second account to approve.
-- Push rules, org ruleset and Azure Repos policies are written and parsed, and off by default.
+- Push rules and the org ruleset are written and parsed, and off by default. Azure Repos ran live in a separate test project.

@@ -1,7 +1,7 @@
 # T2·02 · Click-through
 
 Each section has the same number as the script step and the video chip. Screenshots are from the live run on 2026-12-24 in
-a GitHub Free test org, with the org name hidden. Steps 6 and 10 weren't run (paid plan, Azure DevOps), so they have none.
+a GitHub Free test org and an Azure DevOps test project, with names hidden. Step 6 wasn't run (paid plan), so it has none.
 
 ---
 
@@ -90,13 +90,37 @@ The force-push, refused (`break-it.ps1 -Phase After`):
 <a id="g10"></a>
 ## G10 · Azure Repos  (step 10, optional)
 
-1. Project → **Repos** → **Branches** → `main` → **⋯** → **Branch policies**.
-2. Minimum number of reviewers 1 · requestors can't approve their own changes · reset votes on new changes · comments must be
-   resolved · squash only · **Build validation**.
-3. **Branch security**: nobody has *Bypass policies when pushing*, *Bypass policies when completing pull requests* or
-   *Force push* set to **Allow**.
+**Click path:** your project in Azure DevOps → **Repos** → **Branches** → `main` → **⋯** → **Branch policies**. The same page
+is under **Project settings** → **Repositories** → the repo → `main` → **Policies**.
 
-**As code:** `azure-repos-policies.ps1` does item 2. Item 3 is by hand.
+![The Branches page of payments-legacy](img/t2-02-step-10-branches.png)
+
+1. **Require a minimum number of reviewers** on, set to 1. Leave *Allow requestors to approve their own changes* off. Tick
+   *When new changes are pushed* → *Reset all approval votes*.
+
+   ![Minimum number of reviewers](img/t2-02-step-10-policies.png)
+2. **Check for comment resolution** on, *Required*. **Limit merge types** on, *Squash merge* only.
+
+   ![Comment resolution and merge types](img/t2-02-step-10-merge.png)
+3. **Build Validation** → **+** → pick the test pipeline → *Automatic*, *Required*.
+
+   ![Build validation named test](img/t2-02-step-10-policies2.png)
+4. **Security** tab: check every group and person. Nobody has *Bypass policies when pushing* or *Bypass policies when
+   completing pull requests* set to **Allow**. The person who made the repo has *Force push* set to **Allow**. In our run the
+   policies still refused that person's force-push to `main`, but it works on branches without policies, so take it away too.
+
+   ![Permissions on main for the person who made the repo](img/t2-02-step-10-security.png)
+5. **Try it.** Open a pull request that takes the security fix out, and approve it yourself. Your vote is there, and the page still says *At least 1 reviewer
+   besides author must approve*. The test fails, so it can't complete.
+
+   ![The author approved, and the pull request is still blocked](img/t2-02-step-10-pr.png)
+
+   ![The failed test: a negative payout is refused](img/t2-02-step-10-test.png)
+
+**As code:** `azure-repos-policies.ps1` does items 1 to 3. `prove-azure-repos.ps1` makes a small lab repo, runs the policies
+script, tries the pushes and the pull request, and lists who holds the permissions in item 4. Changing those permissions is by hand.
+
+![prove-azure-repos.ps1, the live run](img/iac-10-azure-repos.png)
 
 <a id="g11"></a>
 ## G11 · A secret got in  (step 11)

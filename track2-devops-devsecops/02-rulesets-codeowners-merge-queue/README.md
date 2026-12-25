@@ -64,6 +64,7 @@ bash tests/local-proofs.sh                   # no GitHub needed: the lost fix, t
 ./scripts/break-it.ps1 -Phase After          # Step 8b: refused
 ./scripts/break-it.ps1 -Phase Bypass         # Step 8c: one admin bypass, and it works again (then restored)
 ./scripts/bypass-audit.ps1 -Period day       # Step 9: the bypass is on record (exit code 1)
+./scripts/prove-azure-repos.ps1 -Organization https://dev.azure.com/<org> -Project <project>   # Step 10, optional
 ./scripts/verify.ps1                         # PASS / FAIL / INFO / SKIP per step
 ./scripts/teardown.ps1                       # asks before each delete
 ```
@@ -83,7 +84,7 @@ Every script that changes something takes `-WhatIf`.
 | 7 | Try to break every rule | `scripts/prove-rules.ps1` | [G7](guide/click-through.md#g7) |
 | 8 | Break it: before, after, bypass | `scripts/break-it.ps1` | [break-it.md](break-it.md) |
 | 9 | Bypass audit | `scripts/bypass-audit.ps1` | [G9](guide/click-through.md#g9) |
-| 10 | The same floor in Azure Repos (optional) | `scripts/azure-repos-policies.ps1` | [G10](guide/click-through.md#g10) |
+| 10 | The same floor in Azure Repos (optional) | `scripts/azure-repos-policies.ps1`, `prove-azure-repos.ps1` | [G10](guide/click-through.md#g10) |
 | 11 | Remove a committed secret | by hand | [G11](guide/click-through.md#g11) |
 
 ## Known limits (said honestly)
@@ -96,10 +97,13 @@ Every script that changes something takes `-WhatIf`.
 - **Push rules and the org ruleset were written from the REST schema** and need a paid plan to run.
 - **"Delete main" is refused even without our rule:** GitHub never deletes the default branch. `verify.ps1` checks the rule itself.
 - **The Rule Insights page needs Enterprise.** The API behind `bypass-audit.ps1` worked on a Free org.
-- `azure-repos-policies.ps1` needs an Azure DevOps organization and hasn't been run.
+- **Step 10 needs an Azure DevOps test project** and the `azure-devops` extension for Azure CLI. `prove-azure-repos.ps1` makes
+  its own repo and pipeline there. They're free, so nothing deletes them, `teardown.ps1` included.
 
 ## Tested
 
 Live on 2026-12-24 in a GitHub Free test org: `verify.ps1` all PASS, with 2 SKIPs (signed commits, and push rules / org ruleset).
+Azure Repos, the same day: before the policies the force-push erased the fix; after them the force-push, a direct push and a
+pull request approved by its own author were all refused ([evidence](evidence/azure-repos.txt)).
 Offline the same day: 15 of 15 local proofs, every script and JSON file parsed, actionlint clean ([evidence](evidence/README.md)).
-**Not run:** a full merge through the queue (needs a second account), push rules, the org ruleset, Azure Repos.
+**Not run:** a full merge through the queue (needs a second account), push rules, the org ruleset.

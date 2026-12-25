@@ -1,0 +1,72 @@
+T2·02 Step 10 · prove-azure-repos.ps1, live 2026-12-24 in a test project. IDs and names left out.
+After run 1 the script's temp-folder clean-up and squash option were fixed, and step 10g now reads the organization level too.
+
+===== RUN 1 (no policies yet) =====
+
+Step 10a · The old repo payments-legacy, with the security fix on main
+  OK  created
+  OK  pipeline payments-legacy-test
+
+Step 10b · Before: git push --force, no policies
+  + 84385b4...2c2874d HEAD -> main (forced update)
+  pushed: True · security fix on main: False
+  OK  main is back on the fixed commit
+
+Step 10c · The policies
+  OK  Minimum number of reviewers
+  OK  Comment requirements
+  OK  Require a merge strategy
+  OK  Build
+
+Step 10d · After: the same force-push
+  ! [remote rejected] HEAD -> main (TF402455: Pushes to this branch are not permitted; you must use a pull request to update this branch.)
+  pushed: False · security fix on main: True
+
+Step 10e · A normal push, straight to main
+  ! [remote rejected] HEAD -> main (TF402455: Pushes to this branch are not permitted; you must use a pull request to update this branch.)
+  pushed: False
+
+Step 10f · A pull request that takes the fix out, approved by its own author
+  ..  Minimum number of reviewers: queued
+  ..  Comment requirements: approved
+  ..  Require a merge strategy: rejected
+  ..  Build: rejected
+  ERROR: test must succeed to update main.
+  pull request after 'complete': active
+
+Step 10g · Who can walk around the policies?
+  ..  Force push: <a person> (this repo)
+  OK  nobody has a bypass permission set to Allow
+
+===== LAST RUN (policies already on, script as published) =====
+
+Step 10a · The old repo payments-legacy, with the security fix on main
+  ..  policies are already on: the "before" push is skipped
+
+Step 10c · The policies
+  ..  Minimum number of reviewers: already set, check its values in the portal
+  ..  Comment requirements: already set, check its values in the portal
+  ..  Require a merge strategy: already set, check its values in the portal
+  ..  Build: already set, check its values in the portal
+
+Step 10d · After: the same force-push
+  ! [remote rejected] HEAD -> main (TF402455: Pushes to this branch are not permitted; you must use a pull request to update this branch.)
+  pushed: False · security fix on main: True
+
+Step 10e · A normal push, straight to main
+  ! [remote rejected] HEAD -> main (TF402455: Pushes to this branch are not permitted; you must use a pull request to update this branch.)
+  pushed: False
+
+Step 10f · A pull request that takes the fix out, approved by its own author
+  ..  Minimum number of reviewers: queued
+  ..  Comment requirements: approved
+  ..  Require a merge strategy: rejected
+  ..  Build: rejected
+  ERROR: test must succeed to update main.
+  pull request after 'complete': active
+
+Step 10g · Who can walk around the policies?
+  ..  Force push: <a person> (this repo)
+  OK  nobody has a bypass permission set to Allow (organization, project, repo, branches)
+
+  OK  refused: the force-push, the direct push and the pull request
