@@ -1,0 +1,6 @@
+rooms|brackenfold-2-scan enforced|configured default
+booking|brackenfold-2-scan enforced|configured default
+loyalty|brackenfold-2-scan enforced|configured default
+kiosk|brackenfold-2-scan enforced|not-configured default
+newsletter|brackenfold-2-scan enforced|configured default
+handbook|brackenfold-2-scan enforced|configured default

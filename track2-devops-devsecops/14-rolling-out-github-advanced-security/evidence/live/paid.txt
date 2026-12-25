@@ -1,0 +1,39 @@
+PS> ./scripts/paid-campaign.ps1
+POST /orgs/<test-org>/campaigns
+{
+    "name":  "Stay inside the folder",
+    "description":  "One class of alert: js/path-injection. The guide and the test are in the issue.",
+    "team_managers":  [
+                          "t214-security"
+                      ],
+    "ends_at":  "2027-01-08T17:00:00Z",
+    "generate_issues":  true,
+    "code_scanning_alerts":  [
+                                 {
+                                     "repository_id":  <id>,
+                                     "alert_numbers":  [
+                                                           2
+                                                       ]
+                                 },
+                                 {
+                                     "repository_id":  <id>,
+                                     "alert_numbers":  [
+                                                           2
+                                                       ]
+                                 },
+                                 {
+                                     "repository_id":  <id>,
+                                     "alert_numbers":  [
+                                                           2
+                                                       ]
+                                 },
+                                 {
+                                     "repository_id":  <id>,
+                                     "alert_numbers":  [
+                                                           1
+                                                       ]
+                                 }
+                             ]
+}
+campaigns in this org: not available (GitHub answers 404)
+  ..  nothing was sent. -Enable sends it

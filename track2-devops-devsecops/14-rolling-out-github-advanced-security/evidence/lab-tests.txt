@@ -1,0 +1,43 @@
+$ node --test tests/lab.test.mjs
+✔ every repo is green today, and that proves nothing (999.453ms)
+✔ the campaign test finds the hole in all four, written four ways (918.4932ms)
+✔ one fix closes it in all four, and honest names still open (940.5007ms)
+✔ the fix without the slash lets the neighbour in (225.4949ms)
+✔ waves: every repo lands in exactly one place (9.4523ms)
+✔ the pilot is twenty repos from twenty teams, all with tests (6.4803ms)
+✔ the campaign takes a serious class, not simply the biggest one (10.6881ms)
+✔ a campaign never holds more than 1,000 alerts, and says what it left out (1.2733ms)
+✔ the busiest team sets the date (0.4152ms)
+✔ the report sees a pile closed in one minute without a word (0.5552ms)
+ℹ tests 10
+ℹ pass 10
+ℹ fail 0
+
+MADE-UP SAMPLE DATA: 1,400 repos, 3,000 alerts (tools/made-up-fleet.mjs)
+$ node tools/waves.mjs fleet.json --day 2026-12-24
+  1217  prevention on day one: every repo that is not archived
+    20  pilot: active, tested, one per team
+   200  wave 1
+   200  wave 2
+   200  wave 3
+    73  wave 4
+   326  last: nobody pushed for half a year
+    66  ask the team: they have their own scan
+   132  no code that CodeQL reads: prevention only
+   183  archived: look for secrets only
+
+$ node tools/campaign.mjs alerts.json --day 2026-12-24
+alerts  repos  level     class
+   633    372  medium    log-injection
+   425    295  medium    stack-trace-exposure
+   342    251  high      path-injection
+   280    221  high      reflected-xss
+   291    218  high      missing-rate-limiting
+   274    210  high      clear-text-logging
+   253    195  high      weak-cryptographic-algorithm
+   177    149  -         unused-variable
+   157    136  high      regex-injection
+   108     92  high      sql-injection
+    60     58  critical  hard-coded-credentials
+
+The campaign: path-injection. 342 alerts, 251 repos, 65 teams. The busiest team has 13, so: 5 weeks, until 2027-01-28. 14 batches to review.

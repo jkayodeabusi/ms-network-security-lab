@@ -1,0 +1,44 @@
+PS> ./scripts/deploy.ps1
+
+Step 1 · Teams, six repos, and who goes first
+  OK  team t214-rooms
+  OK  team t214-booking
+  OK  team t214-loyalty
+  OK  team t214-security
+  OK  created <test-org>/brackenfold-rooms (public)
+  OK  pushed <test-org>/brackenfold-rooms @ a0efcc7
+  OK  created <test-org>/brackenfold-booking (public)
+  OK  pushed <test-org>/brackenfold-booking @ d05df9e
+  OK  created <test-org>/brackenfold-loyalty (public)
+  OK  pushed <test-org>/brackenfold-loyalty @ 516621e
+  OK  created <test-org>/brackenfold-kiosk (public)
+  OK  pushed <test-org>/brackenfold-kiosk @ 00a2705
+  OK  created <test-org>/brackenfold-newsletter (public)
+  OK  pushed <test-org>/brackenfold-newsletter @ b883123
+  OK  created <test-org>/brackenfold-handbook (public)
+  OK  pushed <test-org>/brackenfold-handbook @ a10dc86
+     6  prevention on day one: every repo that is not archived
+     3  pilot: active, tested, one per team
+     1  wave 1
+     0  last: nobody pushed for half a year
+     1  ask the team: they have their own scan
+     1  no code that CodeQL reads: prevention only
+     0  archived: look for secrets only
+
+Step 2 · A security team, and prevention for everybody
+  OK  t214-security: security manager. Reads every repo, manages every alert, and can't push code
+gh api POST orgs/<test-org>/code-security/configurations failed: gh: code_security or secret_protection options 
+are only available on an unbundled Advanced Security plan. (HTTP 400)
+{"message":"code_security or secret_protection options are only available on an unbundled Advanced Security plan.","doc
+umentation_url":"https://docs.github.com/rest/code-security/configurations#create-a-code-security-configuration","statu
+s":"400"}
+char:9
++         throw "gh api $Method $Path failed: $text"
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (gh api POST org..."status":"400"}:String) [], RuntimeException
+    + FullyQualifiedErrorId : gh api POST orgs/<test-org>/code-security/configurations failed: gh: code_security 
+    or secret_protection options are only available on an unbundled Advanced Security plan. (HTTP 400)
+    {"message":"code_security or secret_protection options are only available on an unbundled Advanced Security plan." 
+   ,"documentation_url":"https://docs.github.com/rest/code-security/configurations#create-a-code-security-configurati  
+  on","status":"400"}
+ 

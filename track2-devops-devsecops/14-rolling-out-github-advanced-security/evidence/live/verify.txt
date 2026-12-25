@@ -1,0 +1,24 @@
+PS> ./scripts/verify.ps1
+
+Step Check                                                  Result Detail                                                              
+---- -----                                                  ------ ------                                                              
+1    six repos, each with an owner file                     PASS                                                                       
+2    the security team is security manager                  PASS                                                                       
+2    day one: prevention reached all six repos              PASS                                                                       
+2    push protection is on in every repo                    PASS                                                                       
+2    the lab changed nothing for your other new repos       PASS                                                                       
+3    a repo admin could not switch push protection off      PASS   the request was refused                                             
+3    the scan configuration is on all six repos now         PASS                                                                       
+3    default setup respects the team that has its own scan  PASS                                                                       
+4    every campaign alert had an owner, an issue and a date PASS   4 repos, until 2027-01-07                                           
+5    who wrote the fixes                                    INFO   rooms: repaired, booking: autofix, loyalty: autofix, kiosk: repaired
+5    every js/path-injection alert is FIXED, not dismissed  PASS   4 of 4                                                              
+6    an old alert did not stop a normal change              PASS   1 old alert(s) open in brackenfold-rooms                            
+6    a new hole of the same class was refused               PASS                                                                       
+7    one line off: a bot closed every alert without a word  PASS   4 closed                                                            
+7    line back on: the same bot closed nothing              PASS   4 opened again                                                      
+paid GitHub's own campaigns, org-wide rulesets              SKIP   need GitHub Team or Enterprise                                      
+
+
+
+All checks PASS (INFO/SKIP lines are evidence, not failures).

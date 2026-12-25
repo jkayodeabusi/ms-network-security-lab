@@ -1,0 +1,27 @@
+2.27.7
+today: 8 result(s)
+   js/insecure-randomness · booking/src/password.js
+   js/path-injection · booking/src/files.js
+   js/path-injection · kiosk/src/files.js
+   js/path-injection · loyalty/src/files.js
+   js/path-injection · rooms/src/files.js
+   js/reflected-xss · loyalty/src/server.js
+   js/reflected-xss · newsletter/src/server.js
+   js/reflected-xss · rooms/src/server.js
+fixed: 4 result(s)
+   js/insecure-randomness · booking/src/password.js
+   js/reflected-xss · loyalty/src/server.js
+   js/reflected-xss · newsletter/src/server.js
+   js/reflected-xss · rooms/src/server.js
+new-hole: 9 result(s)
+   js/insecure-randomness · booking/src/password.js
+   js/path-injection · booking/src/files.js
+   js/path-injection · kiosk/src/files.js
+   js/path-injection · loyalty/src/files.js
+   js/path-injection · newsletter/src/brochure.js
+   js/path-injection · rooms/src/files.js
+   js/reflected-xss · loyalty/src/server.js
+   js/reflected-xss · newsletter/src/server.js
+   js/reflected-xss · rooms/src/server.js
+blind-spot: 1 result(s)
+   js/path-injection · blind-spot.js

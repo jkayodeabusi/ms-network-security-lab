@@ -1,0 +1,92 @@
+{
+    "ran":  "2026-12-24T19:37:27.9211101-05:00",
+    "adminTriedToSwitchOff":  "gh api PATCH repos/\u003ctest-org\u003e/brackenfold-rooms failed: gh: An enforced security configuration prevented modifying secret scanning push protection enablement. Contact your organization owner for details. (HTTP 422)\r\n{\"message\":\"An enforced security configuration prevented modifying secret scanning push protection enablement. Contact your organization owner for details.\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#update-a-repository\",\"status\":\"422\"}",
+    "pushProtectionAfter":  "enabled",
+    "status":  [
+                   {
+                       "repo":  "brackenfold-rooms",
+                       "configuration":  "brackenfold-2-scan",
+                       "status":  "enforced"
+                   },
+                   {
+                       "repo":  "brackenfold-booking",
+                       "configuration":  "brackenfold-2-scan",
+                       "status":  "enforced"
+                   },
+                   {
+                       "repo":  "brackenfold-loyalty",
+                       "configuration":  "brackenfold-2-scan",
+                       "status":  "enforced"
+                   },
+                   {
+                       "repo":  "brackenfold-kiosk",
+                       "configuration":  "brackenfold-2-scan",
+                       "status":  "enforced"
+                   },
+                   {
+                       "repo":  "brackenfold-newsletter",
+                       "configuration":  "brackenfold-2-scan",
+                       "status":  "enforced"
+                   },
+                   {
+                       "repo":  "brackenfold-handbook",
+                       "configuration":  "brackenfold-2-scan",
+                       "status":  "enforced"
+                   }
+               ],
+    "setup":  [
+                  {
+                      "repo":  "brackenfold-rooms",
+                      "defaultSetup":  "configured",
+                      "languages":  [
+                                        "actions",
+                                        "javascript-typescript"
+                                    ],
+                      "queries":  "default"
+                  },
+                  {
+                      "repo":  "brackenfold-booking",
+                      "defaultSetup":  "configured",
+                      "languages":  [
+                                        "actions",
+                                        "javascript-typescript"
+                                    ],
+                      "queries":  "default"
+                  },
+                  {
+                      "repo":  "brackenfold-loyalty",
+                      "defaultSetup":  "configured",
+                      "languages":  [
+                                        "actions",
+                                        "javascript-typescript"
+                                    ],
+                      "queries":  "default"
+                  },
+                  {
+                      "repo":  "brackenfold-kiosk",
+                      "defaultSetup":  "not-configured",
+                      "languages":  [
+                                        "actions",
+                                        "javascript-typescript"
+                                    ],
+                      "queries":  "default"
+                  },
+                  {
+                      "repo":  "brackenfold-newsletter",
+                      "defaultSetup":  "configured",
+                      "languages":  [
+                                        "actions",
+                                        "javascript-typescript"
+                                    ],
+                      "queries":  "default"
+                  },
+                  {
+                      "repo":  "brackenfold-handbook",
+                      "defaultSetup":  "configured",
+                      "languages":  [
+
+                                    ],
+                      "queries":  "default"
+                  }
+              ]
+}

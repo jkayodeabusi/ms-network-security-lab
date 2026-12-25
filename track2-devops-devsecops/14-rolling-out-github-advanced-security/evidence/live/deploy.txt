@@ -1,0 +1,28 @@
+PS> ./scripts/deploy.ps1
+
+Step 1 · Teams, six repos, and who goes first
+  ..  brackenfold-rooms exists already, so its code is left alone
+  ..  brackenfold-booking exists already, so its code is left alone
+  ..  brackenfold-loyalty exists already, so its code is left alone
+  ..  brackenfold-kiosk exists already, so its code is left alone
+  ..  brackenfold-newsletter exists already, so its code is left alone
+  ..  brackenfold-handbook exists already, so its code is left alone
+     6  prevention on day one: every repo that is not archived
+     3  pilot: active, tested, one per team
+     1  wave 1
+     0  last: nobody pushed for half a year
+     1  ask the team: they have their own scan
+     1  no code that CodeQL reads: prevention only
+     0  archived: look for secrets only
+
+Step 2 · A security team, and prevention for everybody
+  OK  t214-security: security manager. Reads every repo, manages every alert, and can't push code
+  OK  configuration brackenfold-1-prevent, enforced
+  brackenfold-rooms        brackenfold-1-prevent    enforced
+  brackenfold-booking      brackenfold-1-prevent    enforced
+  brackenfold-loyalty      brackenfold-1-prevent    enforced
+  brackenfold-kiosk        brackenfold-1-prevent    enforced
+  brackenfold-newsletter   brackenfold-1-prevent    enforced
+  brackenfold-handbook     brackenfold-1-prevent    enforced
+
+Next: ./scan.ps1

@@ -1,0 +1,33 @@
+PS> ./scripts/scan.ps1
+
+Step 3 · Can a repo admin switch it off?
+  the request: gh api PATCH repos/<test-org>/brackenfold-rooms failed: gh: An enforced security configuration prevented modifying secret scanning push protection enablement. Contact your organization owner for details. (HTTP 422)
+{"message":"An enforced security configuration prevented modifying secret scanning push protection enablement. Contact your organization owner for details.","documentation_url":"https://docs.github.com/rest/repos/repos#update-a-repository","status":"422"}
+  push protection afterwards: enabled
+
+Step 3 · Wave by wave: CodeQL
+  brackenfold-rooms        brackenfold-2-scan       enforced
+  brackenfold-booking      brackenfold-2-scan       enforced
+  brackenfold-loyalty      brackenfold-2-scan       enforced
+  brackenfold-kiosk        brackenfold-2-scan       enforced
+  brackenfold-newsletter   brackenfold-2-scan       enforced
+  brackenfold-handbook     brackenfold-2-scan       enforced
+  OK  brackenfold-rooms is scanned
+  OK  brackenfold-booking is scanned
+  OK  brackenfold-loyalty is scanned
+  OK  brackenfold-kiosk is scanned
+  OK  brackenfold-newsletter is scanned
+  brackenfold-rooms        default setup: configured
+  brackenfold-booking      default setup: configured
+  brackenfold-loyalty      default setup: configured
+  brackenfold-kiosk        default setup: not-configured
+  brackenfold-newsletter   default setup: configured
+  brackenfold-handbook     default setup: configured
+  alerts  repos  level     class
+       4      4  high      js/path-injection
+       3      3  high      js/reflected-xss
+       1      1  high      js/insecure-randomness
+  
+  The campaign: js/path-injection. 4 alerts, 4 repos, 3 teams. The busiest team has 2, so: 1 weeks, until 2027-01-01. 1 batches to review.
+
+Next: ./campaign.ps1 -Phase Start

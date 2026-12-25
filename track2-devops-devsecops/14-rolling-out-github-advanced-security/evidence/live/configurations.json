@@ -1,0 +1,71 @@
+[
+  {
+    "advanced_security": "enabled",
+    "code_scanning_default_setup": "not_set",
+    "code_scanning_default_setup_options": {
+      "runner_label": null,
+      "runner_type": "not_set"
+    },
+    "code_scanning_delegated_alert_dismissal": "enabled",
+    "created_at": "2026-12-25T00:31:38Z",
+    "dependabot_alerts": "enabled",
+    "dependabot_delegated_alert_dismissal": "disabled",
+    "dependabot_security_updates": "not_set",
+    "dependency_graph": "enabled",
+    "dependency_graph_autosubmit_action": "disabled",
+    "dependency_graph_autosubmit_action_options": {
+      "labeled_runners": false
+    },
+    "description": "Day one, every repo. Stops new trouble and opens no big pile: no code scanning yet.",
+    "enforcement": "enforced",
+    "name": "brackenfold-1-prevent",
+    "private_vulnerability_reporting": "enabled",
+    "secret_scanning": "enabled",
+    "secret_scanning_delegated_alert_dismissal": "disabled",
+    "secret_scanning_delegated_bypass": "disabled",
+    "secret_scanning_extended_metadata": "disabled",
+    "secret_scanning_generic_secrets": "disabled",
+    "secret_scanning_generic_secrets_push_protection": "disabled",
+    "secret_scanning_non_provider_patterns": "disabled",
+    "secret_scanning_push_protection": "enabled",
+    "secret_scanning_validity_checks": "disabled",
+    "target_type": "organization",
+    "updated_at": "2026-12-25T00:31:38Z"
+  },
+  {
+    "advanced_security": "enabled",
+    "code_scanning_default_setup": "enabled",
+    "code_scanning_default_setup_options": {
+      "runner_label": null,
+      "runner_type": "not_set"
+    },
+    "code_scanning_delegated_alert_dismissal": "enabled",
+    "code_scanning_options": {
+      "allow_advanced": true
+    },
+    "created_at": "2026-12-25T00:32:09Z",
+    "dependabot_alerts": "enabled",
+    "dependabot_delegated_alert_dismissal": "disabled",
+    "dependabot_security_updates": "not_set",
+    "dependency_graph": "enabled",
+    "dependency_graph_autosubmit_action": "disabled",
+    "dependency_graph_autosubmit_action_options": {
+      "labeled_runners": false
+    },
+    "description": "Wave by wave. The same as 1-prevent, plus CodeQL default setup.",
+    "enforcement": "enforced",
+    "name": "brackenfold-2-scan",
+    "private_vulnerability_reporting": "enabled",
+    "secret_scanning": "enabled",
+    "secret_scanning_delegated_alert_dismissal": "disabled",
+    "secret_scanning_delegated_bypass": "disabled",
+    "secret_scanning_extended_metadata": "disabled",
+    "secret_scanning_generic_secrets": "disabled",
+    "secret_scanning_generic_secrets_push_protection": "disabled",
+    "secret_scanning_non_provider_patterns": "disabled",
+    "secret_scanning_push_protection": "enabled",
+    "secret_scanning_validity_checks": "disabled",
+    "target_type": "organization",
+    "updated_at": "2026-12-25T00:50:12Z"
+  }
+]

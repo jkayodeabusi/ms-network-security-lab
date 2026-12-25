@@ -1,0 +1,17 @@
+# The villain of this lab. "The security tab is so noisy, I wrote a little helper."
+# It closes every open code scanning alert as "won't fix", with no comment. Started by hand only.
+name: tidy-alerts
+on: workflow_dispatch
+permissions: {}
+jobs:
+  tidy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: { security-events: write }
+    steps:
+      - env: { GH_TOKEN: "${{ github.token }}", REPO: "${{ github.repository }}" }
+        run: |
+          for n in $(gh api "repos/$REPO/code-scanning/alerts?state=open&per_page=100" --jq '.[].number'); do
+            if gh api -X PATCH "repos/$REPO/code-scanning/alerts/$n" -f state=dismissed -f dismissed_reason="won't fix" --silent 2> err.txt; then echo "TIDY alert $n: closed"
+            else echo "TIDY alert $n: refused: $(tr '\n' ' ' < err.txt)"; fi
+          done

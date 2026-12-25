@@ -1,0 +1,14 @@
+PS> ./scripts/gate.ps1 -Confirm:$false
+
+Step 6 · One gate, every repo
+  OK  brackenfold-rooms
+  OK  brackenfold-booking
+  OK  brackenfold-loyalty
+  OK  brackenfold-kiosk
+  OK  brackenfold-newsletter
+
+Step 6 · brackenfold-rooms still has 1 old alert(s). Two pull requests:
+  opening-hours  CodeQL: success  merged: True  
+  new-hole       CodeQL: failure  merged: False  Repository rule violations found\n\nCodeQL has detected 1 security relevant alert blocking this code from being merged.\n\n
+
+Next: ./break-it.ps1 -Phase Open

@@ -1,0 +1,23 @@
+{
+    "ran":  "2026-12-24T19:48:37.8873337-05:00",
+    "repo":  "brackenfold-rooms",
+    "oldAlertsOpen":  1,
+    "pulls":  [
+                  {
+                      "what":  "opening-hours",
+                      "sha":  "d3438b414ec0b2611227c9359df05831d331371c",
+                      "pull":  5,
+                      "codeql":  "success",
+                      "merged":  true,
+                      "answer":  ""
+                  },
+                  {
+                      "what":  "new-hole",
+                      "sha":  "4f1b36c375e336ca43c3bb1af2afc79ec4b4c480",
+                      "pull":  6,
+                      "codeql":  "failure",
+                      "merged":  false,
+                      "answer":  "gh api PUT repos/\u003ctest-org\u003e/brackenfold-rooms/pulls/6/merge failed: gh: Repository rule violations found\r\nSystem.Management.Automation.RemoteException\r\nCodeQL has detected 1 security relevant alert blocking this code from being merged.\r\nSystem.Management.Automation.RemoteException\r\n (HTTP 405)\r\n{\"message\":\"Repository rule violations found\\n\\nCodeQL has detected 1 security relevant alert blocking this code from being merged.\\n\\n\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request\",\"status\":\"405\"}"
+                  }
+              ]
+}

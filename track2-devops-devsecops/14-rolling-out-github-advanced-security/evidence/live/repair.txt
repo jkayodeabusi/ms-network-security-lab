@@ -1,0 +1,10 @@
+PS> ./scripts/campaign.ps1 -Phase Merge -Repair -Confirm:$false
+  OK  brackenfold-rooms: merged pull request 4
+  OK  brackenfold-kiosk: merged pull request 4
+  brackenfold-rooms        alert 2  pull 4  fix: repaired tests: success  CodeQL: success
+  brackenfold-booking      alert 2  pull 4  fix: autofix  tests: success  CodeQL: success
+  brackenfold-loyalty      alert 2  pull 4  fix: autofix  tests: success  CodeQL: success
+  brackenfold-kiosk        alert 1  pull 4  fix: repaired tests: success  CodeQL: success
+  js/path-injection: 4 fixed, 0 open. Dismissed: 0
+
+Next: ./gate.ps1

@@ -1,0 +1,32 @@
+[
+    {
+        "repo":  "brackenfold-rooms",
+        "configuration":  "brackenfold-1-prevent",
+        "status":  "enforced"
+    },
+    {
+        "repo":  "brackenfold-booking",
+        "configuration":  "brackenfold-1-prevent",
+        "status":  "enforced"
+    },
+    {
+        "repo":  "brackenfold-loyalty",
+        "configuration":  "brackenfold-1-prevent",
+        "status":  "enforced"
+    },
+    {
+        "repo":  "brackenfold-kiosk",
+        "configuration":  "brackenfold-1-prevent",
+        "status":  "enforced"
+    },
+    {
+        "repo":  "brackenfold-newsletter",
+        "configuration":  "brackenfold-1-prevent",
+        "status":  "enforced"
+    },
+    {
+        "repo":  "brackenfold-handbook",
+        "configuration":  "brackenfold-1-prevent",
+        "status":  "enforced"
+    }
+]

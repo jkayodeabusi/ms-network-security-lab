@@ -1,0 +1,18 @@
+--- src/files.js
+@@ -1,9 +1,12 @@
+ import { readFileSync } from 'node:fs';
+-import { join, normalize } from 'node:path';
++import { join, resolve, sep } from 'node:path';
+ 
+-const pages = join(import.meta.dirname, '..', 'files');
++const pages = resolve(join(import.meta.dirname, '..', 'files'));
+ 
+-// normalize() tidies the path up. It doesn't keep anybody inside the folder.
+ export async function openFile(name) {
+-  return readFileSync(normalize(join(pages, name)), 'utf8');
++  const filePath = resolve(pages, name);
++  if (filePath !== pages && !filePath.startsWith(pages + sep)) {
++    throw new Error('Invalid file path');
++  }
++  return readFileSync(filePath, 'utf8');
+ }

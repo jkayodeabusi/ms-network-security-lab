@@ -1,0 +1,10 @@
+PS> ./scripts/teardown.ps1 -Confirm:$false
+  OK  t214-security is a normal team again
+  OK  configuration detached. The repos keep their settings
+  brackenfold-rooms        default setup: not-configured
+  brackenfold-booking      default setup: not-configured
+  brackenfold-loyalty      default setup: not-configured
+  brackenfold-kiosk        default setup: not-configured
+  brackenfold-newsletter   default setup: not-configured
+  brackenfold-handbook     default setup: not-configured
+  ..  the gate stays and now waits for a scan. Before you open a pull request: ./deploy.ps1, then ./scan.ps1

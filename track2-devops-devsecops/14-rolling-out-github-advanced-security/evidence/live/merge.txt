@@ -1,0 +1,9 @@
+PS> ./scripts/campaign.ps1 -Phase Merge -Confirm:$false
+  OK  brackenfold-booking: merged pull request 4
+  OK  brackenfold-loyalty: merged pull request 4
+  brackenfold-rooms        alert 2  pull 4  fix: autofix  tests: success  CodeQL: failure
+  brackenfold-booking      alert 2  pull 4  fix: autofix  tests: success  CodeQL: success
+  brackenfold-loyalty      alert 2  pull 4  fix: autofix  tests: success  CodeQL: success
+  brackenfold-kiosk        alert 1  pull 4  fix: autofix  tests: success  CodeQL: failure
+  js/path-injection: 2 fixed, 2 open. Dismissed: 0
+  Red ones: read them, then ./campaign.ps1 -Phase Merge -Repair

@@ -1,0 +1,14 @@
+{
+  "name": "brackenfold-1-prevent",
+  "description": "Day one, every repo. Stops new trouble and opens no big pile: no code scanning yet.",
+  "advanced_security": "enabled",
+  "dependency_graph": "enabled",
+  "dependabot_alerts": "enabled",
+  "dependabot_security_updates": "not_set",
+  "code_scanning_default_setup": "not_set",
+  "code_scanning_delegated_alert_dismissal": "enabled",
+  "secret_scanning": "enabled",
+  "secret_scanning_push_protection": "enabled",
+  "private_vulnerability_reporting": "enabled",
+  "enforcement": "enforced"
+}

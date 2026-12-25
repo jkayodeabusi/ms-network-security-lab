@@ -1,0 +1,15 @@
+{
+    "ran":  "2026-12-24T19:49:34.1659393-05:00",
+    "repos":  [
+                  "brackenfold-rooms",
+                  "brackenfold-booking",
+                  "brackenfold-loyalty",
+                  "brackenfold-newsletter"
+              ],
+    "helper":  [
+                   "brackenfold-rooms: alert 1: closed",
+                   "brackenfold-booking: alert 1: closed",
+                   "brackenfold-loyalty: alert 1: closed",
+                   "brackenfold-newsletter: alert 1: closed"
+               ]
+}

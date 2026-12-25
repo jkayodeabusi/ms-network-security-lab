@@ -1,0 +1,15 @@
+PS> ./scripts/campaign.ps1 -Phase Start -Confirm:$false
+
+Step 4 · Campaign 'Stay inside the folder': js/path-injection, until 2027-01-07
+  OK  brackenfold-rooms: alert 2 for t214-rooms, issue 3
+  OK  brackenfold-booking: alert 2 for t214-booking, issue 3
+  OK  brackenfold-loyalty: alert 2 for t214-loyalty, issue 3
+  OK  brackenfold-kiosk: alert 1 for t214-rooms, issue 3
+
+Step 5 · Copilot Autofix writes the drafts, one test judges them all
+  brackenfold-rooms        alert 2  pull 4  fix: autofix  tests: success  CodeQL: failure
+  brackenfold-booking      alert 2  pull 4  fix: autofix  tests: success  CodeQL: success
+  brackenfold-loyalty      alert 2  pull 4  fix: autofix  tests: success  CodeQL: success
+  brackenfold-kiosk        alert 1  pull 4  fix: autofix  tests: success  CodeQL: failure
+
+Read the diffs (state\autofix-*.diff). Then: ./campaign.ps1 -Phase Merge

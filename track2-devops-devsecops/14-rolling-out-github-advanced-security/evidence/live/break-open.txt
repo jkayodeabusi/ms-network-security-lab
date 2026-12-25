@@ -1,0 +1,14 @@
+PS> ./scripts/break-it.ps1 -Phase Open -Confirm:$false
+
+Step 7 · Break it: Open
+  code_scanning_delegated_alert_dismissal: disabled
+  brackenfold-rooms: alert 1: closed
+  brackenfold-booking: alert 1: closed
+  brackenfold-loyalty: alert 1: closed
+  brackenfold-newsletter: alert 1: closed
+  open 0 · fixed 4 · dismissed 4
+  dismissed without a word: 4, high or critical: 4
+    won't fix: 4
+    LOOK: github-actions[bot] closed 4 in one minute (2026-12-25T00:49)
+
+Now restore it: ./break-it.ps1 -Phase Restore

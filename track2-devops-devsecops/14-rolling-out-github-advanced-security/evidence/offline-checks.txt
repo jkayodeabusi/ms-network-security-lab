@@ -1,0 +1,42 @@
+# 14-rolling-out-github-advanced-security offline checks · 2026-12-25T01:00Z · Node v24.16.0
+## YAML / JSON parse (PyYAML 6.0.4)
+OK   evidence/live/alerts-after.json
+OK   evidence/live/alerts-first.json
+OK   evidence/live/alerts-open.json
+OK   evidence/live/alerts-restored.json
+OK   evidence/live/break-it-Open.json
+OK   evidence/live/break-it-Restore.json
+OK   evidence/live/campaign.json
+OK   evidence/live/census.json
+OK   evidence/live/configurations.json
+OK   evidence/live/gate-proof.json
+OK   evidence/live/prevent.json
+OK   evidence/live/scan.json
+OK   repos/brackenfold-booking/package.json
+OK   repos/brackenfold-kiosk/package.json
+OK   repos/brackenfold-kiosk/.github/workflows/codeql.yml
+OK   repos/brackenfold-loyalty/package.json
+OK   repos/brackenfold-newsletter/package.json
+OK   repos/brackenfold-rooms/package.json
+OK   repos/_shared-service/.github/workflows/tests.yml
+OK   repos/_shared-service/.github/workflows/tidy-alerts.yml
+OK   security/1-prevent.json
+OK   security/2-scan.json
+OK   security/new-alerts-gate.json
+yaml/json failures: 0
+## PowerShell parse (Windows PowerShell 5.1.26100.10248 parser)
+OK   GitHubLab.ps1
+OK   break-it.ps1
+OK   campaign.ps1
+OK   deploy.ps1
+OK   gate.ps1
+OK   lab.ps1
+OK   paid-campaign.ps1
+OK   scan.ps1
+OK   teardown.ps1
+OK   verify.ps1
+OK   config.local.psd1 (Import-PowerShellDataFile)
+OK   config.psd1 (Import-PowerShellDataFile)
+ps1 failures: 0
+## actionlint
+actionlint exit: 0

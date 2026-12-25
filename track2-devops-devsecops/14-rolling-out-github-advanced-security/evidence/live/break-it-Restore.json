@@ -1,0 +1,10 @@
+{
+    "ran":  "2026-12-24T19:50:54.5061329-05:00",
+    "reopened":  4,
+    "helper":  [
+                   "brackenfold-rooms: alert 1: refused: gh: Delegated alert dismissal is enabled. The alert cannot be dismissed when the create_request parameter is false. (HTTP 400)",
+                   "brackenfold-booking: alert 1: refused: gh: Delegated alert dismissal is enabled. The alert cannot be dismissed when the create_request parameter is false. (HTTP 400)",
+                   "brackenfold-loyalty: alert 1: refused: gh: Delegated alert dismissal is enabled. The alert cannot be dismissed when the create_request parameter is false. (HTTP 400)",
+                   "brackenfold-newsletter: alert 1: refused: gh: Delegated alert dismissal is enabled. The alert cannot be dismissed when the create_request parameter is false. (HTTP 400)"
+               ]
+}
