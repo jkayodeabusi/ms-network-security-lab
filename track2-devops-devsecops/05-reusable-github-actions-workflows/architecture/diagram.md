@@ -31,7 +31,7 @@ flowchart LR
     runner["GitHub-hosted runner<br/>ubuntu-24.04 (pinned)"]
   end
 
-  subgraph ADO["Azure DevOps · same design (not deployed)"]
+  subgraph ADO["Azure DevOps · same design (run live 2026-12-27)"]
     adoc["⑪ azure-pipelines.yml<br/>extends …@refs/tags/v1"]
     adot["extends template<br/>typed parameters"]
     vg["variable group<br/>brightwell-build"]

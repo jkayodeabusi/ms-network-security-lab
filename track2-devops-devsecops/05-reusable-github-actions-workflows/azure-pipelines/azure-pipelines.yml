@@ -18,7 +18,7 @@ resources:
   repositories:
     - repository: platform
       type: git
-      name: platform/platform-pipelines
+      name: platform-pipelines        # in another project: <project>/platform-pipelines
       ref: refs/tags/v1               # ≈ @v1: pin a tag, never the main branch
 
 extends:

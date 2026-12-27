@@ -1,0 +1,30 @@
+2026-12-27 · step 11 · ./scripts/prove-azure-pipelines.ps1
+
+
+Step 11a · Two repos: the shared template, and one service that extends it
+  OK  repo platform-pipelines, tag v1
+  OK  repo orders-api
+
+Step 11b · The shared values, and the check that protects them
+  OK  variable group brightwell-build
+  OK  required template on brightwell-build: platform-pipelines, refs/tags/v1, templates/build-service.yml
+
+Step 11c · Four pipelines: the good one, and three ways around the template
+  OK  all four are permitted to use the values and the template repo
+
+Step 11d · Run all four
+  orders-api                   succeeded
+  ..      build: succeeded
+  ..      test_node_24: succeeded
+  ..      test_node_22: succeeded
+  ..      check approved: Extends required template templates/build-service.yml
+  orders-api-1-no-template     failed
+  ..      check failed: Does not extend required template file templates/build-service.yml
+  orders-api-2-wrong-ref       failed
+  ..      check failed: Does not extend required template file templates/build-service.yml
+  orders-api-3-tests-off       succeeded
+  ..      build: succeeded
+  ..      check approved: Extends required template templates/build-service.yml
+  OK  all four pipelines are disabled again (no nightly runs)
+
+  OK  the template can be required. Way 3 went through, because the template itself offers that switch

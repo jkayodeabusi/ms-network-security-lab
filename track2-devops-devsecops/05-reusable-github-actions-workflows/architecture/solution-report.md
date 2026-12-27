@@ -1,6 +1,6 @@
 # T2·05 · Building Reusable GitHub Actions Workflows for 200 Repositories
 
-**Solution report** · status: **built, checked offline and run in a test org 2026-12-16** (verify all PASS, break-it reproduced and restored) · real output in [`../evidence/`](../evidence/), screenshots in [`../guide/`](../guide/click-through.md)
+**Solution report** · status: **built, checked offline and run in a test org 2026-12-16** (verify all PASS, break-it reproduced and restored); Azure Pipelines version run live 2026-12-27 · real output in [`../evidence/`](../evidence/), screenshots in [`../guide/`](../guide/click-through.md)
 
 | | |
 |---|---|
@@ -28,7 +28,7 @@ See the table in the [README](../README.md#what-each-piece-does-here).
 | 4 · Callers | orders-api, payments-api `@v1` | zero pasted pipelines |
 | 5 · AI draft, human review | Copilot draft vs `ai-review/README.md` | a review checklist |
 | 6 · New repos | `.github` workflow template | repo 201 starts right |
-| 7 · Azure Pipelines | extends template, `refs/tags/v1`, variable group | the same design for AZ-401 |
+| 7 · Azure Pipelines | extends template, `refs/tags/v1`, variable group | the same design for AZ-401; two bypasses refused, one allowed by our own parameter |
 
 ## 4. Exhibits
 | | Exhibit | Result |

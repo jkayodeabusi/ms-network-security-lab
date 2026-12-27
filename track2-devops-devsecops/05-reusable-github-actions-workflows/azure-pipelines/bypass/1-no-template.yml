@@ -1,0 +1,10 @@
+# T2·05 · Step 11 · Way around no. 1: don't use the template at all, but still ask for the shared values.
+# The "Required template" check on the variable group must refuse this.
+trigger: none
+variables:
+  - group: brightwell-build
+pool:
+  vmImage: ubuntu-24.04
+steps:
+  - script: echo "No tests here. Team $(TEAM)"
+    displayName: Ship it anyway

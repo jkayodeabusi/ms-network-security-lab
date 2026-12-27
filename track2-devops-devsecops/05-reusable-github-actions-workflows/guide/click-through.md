@@ -28,7 +28,7 @@ Labels checked against GitHub's docs on 2026-12-16. GitHub moves buttons now and
 | 10 | (none) | Re-run jobs > Re-run failed jobs | not shown: needs a run with a failed job; the lab's failures stop at startup, before any job runs |
 | break | `img/t2-05-step-break-orders-red.png` | break-it: orders-api on @main, startup failure, the "Invalid input" annotation | done |
 | break | `img/t2-05-step-break-payments-green.png` | break-it: payments-api on @v1, still green | done |
-| 11 | (none) | Azure DevOps Library and Required template check | optional, not run (G11 isn't deployed by the scripts) |
+| 11 | `prove-azure-pipelines.ps1` | Azure DevOps Library and Required template check | run live 2026-12-27 ([G11](#g11)) |
 | ai | (none) | Copilot Chat draft next to the review checklist | on recording day, from your own Copilot session |
 
 ---
@@ -159,23 +159,49 @@ job** (runner image) → the caller's inputs. A run can be re-run up to 50 times
 **Same thing as code:** `gh run rerun <run-id> --failed -R <org>/<repo>`, or `POST /repos/{owner}/{repo}/actions/runs/{run_id}/rerun-failed-jobs`.
 
 <a id="g11"></a>
-## G11 · Azure Pipelines version (not deployed by the scripts)  (step 11)
+## G11 · Azure Pipelines version  (step 11)
 
-If you want to run it in your own Azure DevOps organization:
+**The script** does all of this in your **test** project, and runs the tries below. Free, one hosted job at a time:
+`./scripts/prove-azure-pipelines.ps1 -Organization https://dev.azure.com/<org> -Project <project>` (add `-WhatIf` first).
 
-1. **Repos:** create two repos in one project: `platform-pipelines` (push `azure-pipelines/templates/`) and a service
-   repo (push `azure-pipelines/azure-pipelines.yml` plus one `service-repos/*` folder). Tag `platform-pipelines` with
-   `v1`.
-2. **Variable group:** **Pipelines** (left menu) → **Library** → **+ Variable group** → name `brightwell-build` → add
-   one variable, e.g. `TEAM = platform` (the template only needs the group to exist) → optional: turn on **Link secrets from an Azure key vault as variables** (Key Vault is taught in
-   FF03) → **Save** → **Pipeline permissions** → add your pipeline.
-3. **Pipeline:** **Pipelines** → **New pipeline** → your service repo → **Existing Azure Pipelines YAML file** →
-   `/azure-pipelines.yml` → **Run**.
-4. **Required template check** (the guard that makes "extends" mean something): **Project settings** (bottom left) →
-   **Service connections** (or **Environments**) → pick the protected resource → **⋮** → **Approvals and checks** →
-   **+** → **Required template** → repo `platform-pipelines`, ref `refs/tags/v1`, path `templates/build-service.yml`.
+![Four pipelines, two refused](img/g11-script.png)
 
-**Where it lives:** Project settings for checks; Pipelines → Library for variable groups.
+**By hand:**
+
+1. **Repos:** create two repos in one project: `platform-pipelines` (push `azure-pipelines/templates/`, tag `v1`) and `orders-api` (push
+   `azure-pipelines/azure-pipelines.yml`, `azure-pipelines/bypass/` and the `service-repos/orders-api` folder).
+2. **Variable group:** **Pipelines** (left menu) → **Library** → **+ Variable group** → name `brightwell-build` → add one variable, `TEAM = platform` →
+   **Save**. Optional: **Link secrets from an Azure key vault as variables** (Key Vault is taught in FF03).
+3. **The check.** On the same page: **Approvals and checks** → **+ Add new** → **Required template**: Azure Repos, repo `platform-pipelines`, ref
+   `refs/tags/v1`, path `templates/build-service.yml`:
+
+![Only pipelines that extend this template get the shared values](img/g11-check.png)
+
+   ⚠️ Write the repo **exactly as the pipeline does**. Both repos are in one project, so it's only `platform-pipelines`. We first wrote `<project>/platform-pipelines`,
+   and the check refused every pipeline, the good one too ([output](../evidence/azure-pipelines-first-try.txt)).
+4. **Pipelines** → **New pipeline** → **Azure Repos Git** → `orders-api` → **Existing Azure Pipelines YAML file** → `/azure-pipelines.yml` → **Run**.
+   The first run can ask you to **Permit** the variable group and the template repo.
+
+![The good one: two test jobs, one build, check passed](img/g11-good.png)
+
+5. Now try to get around it. Make a pipeline from each file in `/bypass`:
+
+| Try | What it does | What happened |
+|---|---|---|
+| `1-no-template.yml` | asks for the shared values without the template | **refused**, before any job started |
+| `2-wrong-ref.yml` | the right template, from `main` instead of `v1` | **refused** |
+| `3-tests-off.yml` | the right template and tag, with `runTests: false` | **went through, without tests** |
+
+![Refused: 0 checks passed](img/g11-refused.png)
+![Allowed: the check passed, and Test was skipped](img/g11-tests-off.png)
+
+   Number 3 isn't a mistake in the check. Our template offers that switch. **Every parameter is a door**: if nobody may skip the tests, take `runTests` out of the template.
+   The GitHub version has the same door (`run-tests`).
+6. **Turn the nightly schedule off** when you're done: pipeline → **⋮** → **Settings** → **Disabled**. The script does that for you.
+
+![All four runs](img/g11-pipelines.png)
+
+**Where it lives:** Pipelines → Library for the variable group and its checks. Environments and service connections have the same **Approvals and checks** page.
 
 <a id="g-ai"></a>
 ## G-AI · The Copilot draft and its review  (AI beat)

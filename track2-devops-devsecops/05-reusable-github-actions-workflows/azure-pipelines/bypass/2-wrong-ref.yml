@@ -1,0 +1,13 @@
+# T2·05 · Step 11 · Way around no. 2: the right template, but from the main branch, where nobody has approved a version.
+# The check asks for refs/tags/v1, so it must refuse this.
+trigger: none
+resources:
+  repositories:
+    - repository: platform
+      type: git
+      name: platform-pipelines
+      ref: refs/heads/main
+extends:
+  template: templates/build-service.yml@platform
+  parameters:
+    serviceName: orders-api

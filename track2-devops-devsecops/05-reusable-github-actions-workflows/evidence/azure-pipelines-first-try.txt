@@ -1,0 +1,11 @@
+2026-12-27 · the first try: the check names the repo as <project>/platform-pipelines, and it refuses the good pipeline too
+
+Step 11d · Run all four
+  orders-api                   failed
+  orders-api-1-no-template     failed
+  orders-api-2-wrong-ref       failed
+  orders-api-3-tests-off       failed
+  OK  all four pipelines are disabled again (no nightly runs)
+
+The check's own message, for the good pipeline: Does not extend required template file templates/build-service.yml
+With the bare name (platform-pipelines), as the YAML writes it: Extends required template templates/build-service.yml

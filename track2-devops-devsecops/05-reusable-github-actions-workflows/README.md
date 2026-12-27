@@ -13,8 +13,7 @@ maintain actions; Manage GitHub Actions for the enterprise) · AZ-401 (pipeline 
 >   the reusable workflow repo needs its Actions access setting opened to the org (the deploy script does that).
 > - **Copilot** (the AI beat) needs any Copilot plan, including Copilot Free. It's optional: the review checklist
 >   works on any draft.
-> - **Azure DevOps** files are shipped and parsed, **not deployed**. Running them needs an Azure DevOps organization
->   (the free tier covers it).
+> - **Azure DevOps** (step 11, optional) needs an Azure DevOps organization with one free hosted job. We ran it live on 2026-12-27.
 > - Nothing in this lab touches Azure.
 
 > ⚠️ **Use a test organization, never your main one.** The scripts create repos, push code, tag releases and start
@@ -104,7 +103,7 @@ Then the break-it ([break-it.md](break-it.md)), and teardown:
 | 8 | Callers pinned `@v1` | `service-repos/*/.github/workflows/ci.yml` | — |
 | 9 | Org workflow template | `org-dotgithub/workflow-templates/` | [G9](guide/click-through.md#g9) |
 | 10 | Re-run failed jobs | `gh run rerun <id> --failed` | [G10](guide/click-through.md#g10) |
-| 11 | Azure Pipelines version (not deployed) | `azure-pipelines/` | [G11](guide/click-through.md#g11) |
+| 11 | Azure Pipelines version, and three ways around it | `azure-pipelines/`, `scripts/prove-azure-pipelines.ps1` | [G11](guide/click-through.md#g11) |
 | AI | Copilot draft → review | `ai-review/` | [G-AI](guide/click-through.md#g-ai) |
 
 ## Folder map
@@ -113,9 +112,9 @@ Then the break-it ([break-it.md](break-it.md)), and teardown:
 platform-workflows/      becomes <org>/platform-workflows (reusable workflow, composite action, merge-key test)
 service-repos/           orders-api and payments-api (callers), legacy-cart (a pasted copy, manual-only)
 org-dotgithub/           becomes <org>/.github (the workflow template)
-azure-pipelines/         the same design as an Azure Pipelines extends template (parsed, not deployed)
+azure-pipelines/         the same design as an Azure Pipelines extends template, plus three bypass tries
 ai-review/               the review checklist; your Copilot draft goes here on recording day
-scripts/                 config, deploy, verify, drift-report, break-it, teardown
+scripts/                 config, deploy, verify, drift-report, break-it, teardown; prove-azure-pipelines for step 11
 guide/                   click-through for the pages that have no API
 architecture/            diagram, solution report, ADR, threat notes, interactive report
 evidence/                real output, dated

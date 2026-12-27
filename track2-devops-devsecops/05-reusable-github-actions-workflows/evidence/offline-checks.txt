@@ -1,4 +1,4 @@
-# 05-reusable-github-actions-workflows offline checks · 2026-12-16T21:41Z · Node v24.16.0
+# 05-reusable-github-actions-workflows offline checks · 2026-12-27T20:35Z · Node v24.16.0
 ## service-repos/legacy-cart: node --test
 tests 2
 pass 2
@@ -14,6 +14,9 @@ fail 0
 ## YAML / JSON parse (PyYAML 6.0.4)
 OK   ai-review/example-draft.yml
 OK   azure-pipelines/azure-pipelines.yml
+OK   azure-pipelines/bypass/1-no-template.yml
+OK   azure-pipelines/bypass/2-wrong-ref.yml
+OK   azure-pipelines/bypass/3-tests-off.yml
 OK   azure-pipelines/templates/build-service.yml
 OK   org-dotgithub/workflow-templates/service-ci.properties.json
 OK   org-dotgithub/workflow-templates/service-ci.yml
@@ -32,7 +35,13 @@ OK   GitHubLab.ps1
 OK   break-it.ps1
 OK   deploy.ps1
 OK   drift-report.ps1
+OK   prove-azure-pipelines.ps1
 OK   teardown.ps1
 OK   verify.ps1
+OK   config.local.psd1 (Import-PowerShellDataFile)
 OK   config.psd1 (Import-PowerShellDataFile)
 ps1 failures: 0
+## actionlint
+./platform-workflows/.github/workflows/anchors-merge-key-test.yml:18:7: GitHub Actions does not support YAML merge key "<<" [syntax-check]
+./platform-workflows/.github/workflows/anchors-merge-key-test.yml:18:11: anchor "base" is defined but not used [syntax-check]
+actionlint exit: 1

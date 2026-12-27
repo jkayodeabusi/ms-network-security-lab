@@ -1,0 +1,14 @@
+# T2·05 · Step 11 · Way around no. 3: the right template, the right tag, and the template's own switch set to "no tests".
+# The check can't see this. Every parameter you offer is a door you leave open.
+trigger: none
+resources:
+  repositories:
+    - repository: platform
+      type: git
+      name: platform-pipelines
+      ref: refs/tags/v1
+extends:
+  template: templates/build-service.yml@platform
+  parameters:
+    serviceName: orders-api
+    runTests: false
