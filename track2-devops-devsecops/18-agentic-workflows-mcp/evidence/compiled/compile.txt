@@ -1,0 +1,20 @@
+2026-12-27 · step 7 · ./scripts/compile.ps1
+
+Step 7 · Compile triage.md, strict · gh aw version v1.4.8
+  compiles  our workflow
+  REFUSED   strangers may write, shell not mentioned
+  ..             when 'tools.github.min-integrity' is set to 'none', 'tools.bash' must be explicitly specified so that shell access is intentional
+  REFUSED   the AI itself gets issues: write
+  ..             write permission 'issues: write' is not allowed for security reasons
+  REFUSED   the AI may talk to every website
+  ..             wildcard '*' is not allowed in network.allowed domains to prevent unrestricted internet access
+  compiles  wishes: close ANY issue, 50 times
+
+Step 7 · 41 lines of Markdown became 2312 lines of workflow, in 5 jobs
+  activation      actions: read, contents: read, id-token: write, issues: write
+  agent           contents: read, issues: read
+  conclusion      actions: read, checks: read, id-token: write, issues: write, pull-requests: write
+  detection       contents: read
+  safe_outputs    issues: write, pull-requests: write
+  OK  the job with the AI in it can only read
+  ..  the last one compiles. The compiler checks how you ask, not what you ask for

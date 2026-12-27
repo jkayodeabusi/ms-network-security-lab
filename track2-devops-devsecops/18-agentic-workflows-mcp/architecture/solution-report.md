@@ -35,9 +35,10 @@
 | D | tools on offer | GitHub 11 → 6, Azure DevOps 45 → 13 → 7 (`evidence/live/mcp.txt`) |
 | E | `issues: write` | the security report was closed (`evidence/live/break-open.txt`) |
 | F | the fix | work item 1 → pull request 5 → deployed (`evidence/live/fix.txt`) |
+| H | `triage.md`, compiled for real | 5 jobs; the one with the AI can only read (`evidence/compiled/`) |
 | G | everything, read back | 14 PASS, 1 INFO (`evidence/live/verify.txt`) |
 
 ## 4. Decisions and limits
 - [ADR-001](adr-001-wishes-not-rights.md): the AI gets wishes, not rights.
-- The AI and the gate are stand-ins. `triage.md` was neither compiled nor run.
+- The AI and the gate are stand-ins. `triage.md` compiles (gh-aw v1.4.8), but no AI has run it.
 - `AB#1` is text until the Azure Boards app is installed. The deployment is a record.

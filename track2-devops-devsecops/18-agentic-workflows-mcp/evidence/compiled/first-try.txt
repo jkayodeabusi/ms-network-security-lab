@@ -1,0 +1,33 @@
+2026-12-27 · the file as we first published it: refused
+
+✗ Compiled 1 workflow: 0 succeeded, 1 failed, 1 error, 0 warnings
+
+✗ Failed workflows:
+✗ triage.md
+
+✗ triage.md (1 error(s)):
+  • 🟠 HIGH PRIORITY:
+  • 1. .github\workflows\triage.md:11:1: error: Validation failed for field 'tools.bash'
+
+Value: not specified
+Reason: strict mode: when 'tools.github.min-integrity' is set to 'none', 'tools.bash' must be explicitly specified so that shell access is intentional
+Suggestion: Run 'gh aw fix --write' to disable shell access and shell-backed CLI modes, or configure them explicitly. To disable shell access:
+
+tools:
+  bash: false
+  cli-proxy: false
+  github:
+    min-integrity: none
+
+Alternatively, set 'tools.bash' to a limited allowlist of commands the workflow needs.
+ 8 |   contents: read
+ 9 |   issues: read                   # the agent reads. It never writes
+10 | 
+11 | engine: copilot
+     ^^^^^^
+12 | max-ai-credits: 50               # one run may cost 0.50 USD at most
+13 | timeout-minutes: 10
+14 | network: defaults
+i → Either enable strict mode for the workflow or remove the unsupported network configuration.
+✗ compilation failed
+

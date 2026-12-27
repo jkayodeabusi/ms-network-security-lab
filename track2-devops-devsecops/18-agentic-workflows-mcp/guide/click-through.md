@@ -82,12 +82,22 @@ Microsoft says it, too: text in a work item can hold orders for the AI.
 Then the work item shows the pull request, and `Fixes AB#1` can change its state.
 
 <a id="g7"></a>
-## G7 · The real thing  (step 7, not run by us)
+## G7 · The real thing  (step 7)
+
+**Compile: run by us on 2026-12-27.** Free, and no AI starts.
 
 1. Install the extension: `gh extension install github/gh-aw`
-2. In a clone of the repo: `gh aw compile`. It writes `triage.lock.yml`. **Commit both files.** Edit the `.md`, never the lock file.
-3. An engine. With a Copilot plan for the org: add `copilot-requests: write` to `permissions`. Without: a repository secret with a key for the engine.
-4. Switch the stand-in off: **Actions** → **stand-in triage** → **…** → **Disable workflow**.
-5. Open an issue. Then `gh aw logs`, and `gh aw audit <run-id>`: what did it read, what did it want, what did it cost?
+2. `./scripts/compile.ps1`. It compiles our file and four unsafe versions of it, in a temporary folder:
+
+![Three refused, and one that shouldn't make you happy](img/i7-compile.png)
+
+   Look at the last green line. "Close any issue, 50 times" compiles. The compiler checks how you ask, not what you ask for. So a person still reads the list of wishes.
+
+**Run it with an AI: not run by us.**
+
+3. In a clone of the repo: `gh aw compile`. It writes `triage.lock.yml`. **Commit both files.** Edit the `.md`, never the lock file.
+4. An engine. With a Copilot plan for the org: add `copilot-requests: write` to `permissions`. Without: a repository secret with a key for the engine.
+5. Switch the stand-in off: **Actions** → **stand-in triage** → **…** → **Disable workflow**.
+6. Open an issue. Then `gh aw logs`, and `gh aw audit <run-id>`: what did it read, what did it want, what did it cost?
 
 ![verify.ps1](img/i7-verify.png)

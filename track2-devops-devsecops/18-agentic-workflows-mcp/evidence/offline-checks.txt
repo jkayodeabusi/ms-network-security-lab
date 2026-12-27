@@ -1,5 +1,6 @@
-# 18-agentic-workflows-mcp offline checks · 2026-12-25T05:21Z · Node v24.16.0
+# 18-agentic-workflows-mcp offline checks · 2026-12-27T20:51Z · Node v24.16.0
 ## YAML / JSON parse (PyYAML 6.0.4)
+OK   evidence/compiled/triage.lock.yml
 OK   evidence/live/flow-data.json
 OK   evidence/live/mcp.json
 OK   evidence/live/triage.json
@@ -12,6 +13,7 @@ yaml/json failures: 0
 ## PowerShell parse (Windows PowerShell 5.1.26100.10248 parser)
 OK   GitHubLab.ps1
 OK   break-it.ps1
+OK   compile.ps1
 OK   deploy.ps1
 OK   fix.ps1
 OK   lab.ps1

@@ -14,6 +14,8 @@ timeout-minutes: 10
 network: defaults
 
 tools:
+  bash: false                    # no shell. The compiler asks for a decision, because strangers' text comes in
+  cli-proxy: false
   github:
     toolsets: [issues]
     min-integrity: none          # on a public repo, the default hides text from strangers

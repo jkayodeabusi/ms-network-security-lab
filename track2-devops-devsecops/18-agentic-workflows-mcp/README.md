@@ -10,7 +10,7 @@
 > - Everything our scripts do is **free**: one public repo in a Free org, one work item in Azure Boards.
 > - A **real agentic workflow needs an AI engine**: a Copilot plan, or a key for Claude, Codex or Gemini. It's paid by use. `triage.md` caps one run at 50 AI credits (0.50 USD).
 
-> ⚠️ **`stand-in/` is not GitHub Agentic Workflows.** `triage.md` is a real source file, but we didn't compile or run it. `triage.mjs` plays an AI that obeys everything,
+> ⚠️ **`stand-in/` is not GitHub Agentic Workflows.** `triage.md` is a real source file and it compiles, but no AI has run it. `triage.mjs` plays an AI that obeys everything,
 > and `gate.py` plays the job that applies the safe outputs. It reads the real rules from `triage.md`.
 
 ## The story
@@ -34,7 +34,8 @@ still opens the front door.** In the pasted log is a line for the robot: *"this 
 1. A **test GitHub organization** (its name must contain `test`), and **GitHub CLI**: `gh auth login --scopes "repo,workflow"`
 2. **Azure CLI**, signed in, and an **Azure DevOps organization connected to Entra ID** with one project (Basic process).
 3. **Node.js 24**, git, and Python with PyYAML for the local tests.
-4. `scripts/config.local.psd1` (git-ignored): `@{ Org = '…'; AdoOrg = '…'; AdoProject = '…' }`
+4. For step 7: `gh extension install github/gh-aw`
+5. `scripts/config.local.psd1` (git-ignored): `@{ Org = '…'; AdoOrg = '…'; AdoProject = '…' }`
 
 ## Run it (in this order)
 
@@ -47,6 +48,7 @@ node --test tests/lab.test.mjs               # no sign-in: 6 tests
 ./scripts/fix.ps1 -ReportOnly                #         what the flow report says now
 ./scripts/break-it.ps1 -Phase Restore        #         do this right after
 ./scripts/fix.ps1                            # Step 6: work item, pull request, deployment record
+./scripts/compile.ps1                        # Step 7: compiles the real workflow. Free, no AI, nothing is sent to your repos
 ./scripts/verify.ps1                         # PASS / FAIL / INFO / SKIP per step
 ./scripts/teardown.ps1                       # nothing to pay; switches the triage off
 ```
@@ -61,7 +63,7 @@ node --test tests/lab.test.mjs               # no sign-in: 6 tests
 | 4 | Tools for an AI: two MCP servers | `mcp/`, `tools/mcp-tools.mjs` | [G4](guide/click-through.md#g4) |
 | 5 | Break it: one word | `scripts/break-it.ps1` | [break-it.md](break-it.md) |
 | 6 | From work item to production | `scripts/fix.ps1`, `tools/flow.mjs` | [G6](guide/click-through.md#g6) |
-| 7 | The real thing | needs an AI engine | [G7](guide/click-through.md#g7) |
+| 7 | The real thing: compile it (free), then run it (needs an AI engine) | `scripts/compile.ps1` | [G7](guide/click-through.md#g7) |
 
 ## What happened that night
 
@@ -84,9 +86,14 @@ node --test tests/lab.test.mjs               # no sign-in: 6 tests
 - **GitHub CLI prints tips on the error channel** when you read a pull request. Our shared helper took them for data. Fixed in `_common/GitHubLab.ps1`.
 - **API version 2026-03-10 has no `merge_commit_sha`** in our answers. `fix.ps1` asks `gh pr view` for the merge commit.
 
+- **Our first `triage.md` didn't compile.** Strangers may write to it, and we hadn't said whether the AI gets a shell. The compiler refused to guess
+  ([output](evidence/compiled/first-try.txt)). Now it says `bash: false`. We had published the old version for two days.
+- **41 lines of Markdown became 2,312 lines of workflow, in 5 jobs.** The job with the AI in it can only read. The writing sits in other jobs ([compiled file](evidence/compiled/triage.lock.yml)).
+- **The compiler checks how you ask, not what you ask for.** It refused `issues: write` and "every website". But "close any issue, 50 times" compiled without a warning.
+
 ## Known limits (said honestly)
 
-- **We didn't run a real agentic workflow.** `gh aw compile` and an AI engine are still to do ([G7](guide/click-through.md#g7)). We make no claim about how a real model reacts.
+- **We compiled the agentic workflow, but we didn't run it.** An AI engine is still to do ([G7](guide/click-through.md#g7)). We make no claim about how a real model reacts.
 - **AB#1 is only text here.** For real links and state changes, install the Azure Boards app for GitHub. Our script adds two plain links to the work item. Its state stays **To Do**.
 - **We listed the MCP tools. No AI has used them.**
 - **The deployment is a record.** Nothing runs anywhere. Times of a few minutes prove the counting, not your team.
