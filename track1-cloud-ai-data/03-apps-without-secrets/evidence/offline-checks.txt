@@ -1,0 +1,22 @@
+# 03-apps-without-secrets offline checks · 2026-12-27T20:10Z · Node v24.16.0
+## YAML / JSON parse (PyYAML 6.0.4)
+OK   bicep/bicepconfig.json
+yaml/json failures: 0
+## PowerShell parse (Windows PowerShell 5.1.26100.10248 parser)
+OK   common.ps1
+OK   deploy.ps1
+OK   plant-before.ps1
+OK   review-grants.ps1
+OK   revoke-app.ps1
+OK   teardown.ps1
+OK   verify.ps1
+OK   config.local.psd1 (Import-PowerShellDataFile)
+OK   config.psd1 (Import-PowerShellDataFile)
+OK   requirements.psd1 (Import-PowerShellDataFile)
+OK   config.good.psd1 (Import-PowerShellDataFile)
+ps1 failures: 0
+## actionlint
+no workflows in this lab
+## bicep build
+OK   bicep/before.bicep
+OK   bicep/main.bicep

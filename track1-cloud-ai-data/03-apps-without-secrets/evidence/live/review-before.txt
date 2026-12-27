@@ -1,0 +1,10 @@
+# Step 1 · Which apps can reach our data, and who said yes?
+HIGH    T1-03 AI Mail Assistant (simulated)
+        said yes: 3 user(s) · verified: no · enabled: True · secrets: 0
+        as the user: Mail.Read User.Read (and keeps access when the user is away)
+REVIEW  T1-03 Payroll Sync
+        said yes: admin · verified: no · enabled: True · secrets: 1
+        on its own:  User.Read.All
+
+1 HIGH · 1 REVIEW · 0 OK
+finished: review-grants.ps1

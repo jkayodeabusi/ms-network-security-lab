@@ -1,0 +1,15 @@
+2026-12-27 · ./scripts/teardown.ps1
+
+  PORTAL ONLY: app governance stays on until you turn it off (guide, Teardown).
+Teardown finished. Delete state/ too before you run the lab again: it holds the saved settings.
+
+Read back with Microsoft Graph, against the settings saved before the lab:
+PASS  user consent setting is the saved one
+PASS  low-impact list is the saved one ('')
+PASS  admin consent requests are the saved ones (False|False|False|0|0)
+PASS  no-secrets policies left: 0
+PASS  lab apps left: 0
+PASS  their service principals left: 0
+PASS  managed identity left: 0
+PASS  test users left: 0
+PASS  resource group deleted

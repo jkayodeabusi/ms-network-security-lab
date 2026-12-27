@@ -1,0 +1,13 @@
+2026-12-27 · Step 9 · app governance, two and a half days after it was switched on
+
+App governance (Defender portal, read by hand)
+  apps found 4 · overprivileged 1 · highly privileged 1 · risky 0 · cases 0 · predefined policies active 9 of 12
+
+  App                                   Status   Risk  Privilege  Consent    Permission usage
+  T1-03 AI Mail Assistant (simulated)   Enabled  36    Medium     User (3)   Some unused (Mail.Read: not in use)
+  T1-03 Payroll Sync                    Enabled  18    Low        Admin      N/A
+
+Entra, the same minute (Microsoft Graph)
+  T1-03 AI Mail Assistant (simulated)   accountEnabled = false   consents left = 0   (cut off 2026-12-25, see revoke.txt)
+
+Policy "Overprivileged app": wizard opened up to "Review and finish", then cancelled. Nothing was saved.

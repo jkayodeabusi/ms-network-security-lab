@@ -1,0 +1,32 @@
+# Step 3 · Limit what users can say yes to
+  before: ManagePermissionGrantsForSelf.microsoft-user-default-recommended, ManagePermissionGrantsForSelf.microsoft-user-default-allow-consent-apps
+  after:  microsoft-user-default-low
+  This only affects NEW consents. Old ones stay until you revoke them (Step 2).
+
+# Step 4 · Give people somewhere to ask: the admin consent workflow
+  It can take up to an hour to show for users. A reviewer also needs a role that can grant consent.
+
+# Step 5 · A managed identity with one read role, and storage with its keys switched off (Bicep)
+
+# Step 6 · The app trusts that identity instead of a secret (Graph Bicep), then a proof with no secret
+
+  Waiting 2 minutes for the trust and the role to spread, then proof run 1...
+  PASS  managed identity read the payslips container (no key, no secret)
+  PASS  another app can't use the same token (AADSTS7000112)
+  PASS  payroll sync app signed in with a federated token (no secret)
+  PASS  payroll sync app read users from Microsoft Graph
+  PASS  the app can't read groups: it holds User.Read.All and nothing else
+  PROOF OK
+
+  Old client secret deleted
+
+# Step 7 · No new secrets on this app
+
+# Step 8 · Conditional Access for the app itself
+  SKIPPED: needs Workload ID Premium. Turn on EnableWorkloadIdCa in config when the tenant has it.
+
+# Step 9 · App governance: something that keeps watching
+  PORTAL ONLY: turn on app governance and create the over-privileged app policy (guide Step 9). It can take up to 10 hours to start.
+
+Done. Check it: .\verify.ps1
+finished: deploy.ps1

@@ -1,0 +1,6 @@
+# Step 2 · Cut off 'T1-03 AI Mail Assistant (simulated)'
+  1. App switched off: no new tokens
+  2. Removed 3 user consent(s) and 0 application permission(s)
+  3. Signed out 3 user(s): their refresh tokens no longer work
+  Tokens already out can last until they expire. Next: search the audit log for what the app read (guide Step 2).
+finished: revoke-app.ps1

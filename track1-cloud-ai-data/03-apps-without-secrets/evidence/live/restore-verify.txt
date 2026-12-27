@@ -1,0 +1,23 @@
+Step 2  PASS   AI Mail Assistant holds no consent  (0 left)
+Step 2  PASS   AI Mail Assistant is switched off
+Step 3  PASS   Users can only consent to low-impact permissions (or not at all)  (ManagePermissionGrantsForSelf.microsoft-user-default-low)
+Step 3  PASS   Consent for risky apps stays blocked
+Step 3  PASS   No mail, file or chat permission is classed as low impact  (low: User.Read, offline_access, email, profile, openid)
+Step 4  PASS   Users can ask an admin to approve an app
+Step 4  PASS   Somebody reviews the requests  (1 reviewer(s))
+Step 4  WARN   More than one reviewer  (one person is a queue, not a workflow)
+Step 5  PASS   Managed identity exists
+Step 5  PASS   Storage account keys are switched off
+Step 5  PASS   The identity has one role: read one container  (1 role(s))
+Step 6  PASS   Payroll sync app exists
+Step 6  PASS   It has no client secret
+Step 6  PASS   It trusts the managed identity, and nothing else  (1 federated credential(s))
+Step 6  PASS   It holds User.Read.All and nothing else  (User.Read.All)
+Step 6  PASS   Signed in with no secret (last proof run)
+Step 7  PASS   A policy blocks new secrets on it
+Step 7  WARN   New secrets are blocked for the whole tenant  (off: the lab covers one app only. Start in report mode (guide Step 7))
+Step 8  MANUAL Conditional Access for the app  (not built: needs Workload ID Premium)
+Step 9  MANUAL App governance on, with an over-privileged app policy  (guide Step 9 (portal only))
+
+16 PASS · 0 FAIL · 2 WARN · 2 MANUAL
+finished: verify.ps1

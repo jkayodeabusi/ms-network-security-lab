@@ -1,0 +1,33 @@
+# Step 3 · Limit what users can say yes to
+What if: Performing the operation "POST" on target "classify openid as low impact".
+What if: Performing the operation "POST" on target "classify profile as low impact".
+What if: Performing the operation "POST" on target "classify email as low impact".
+What if: Performing the operation "POST" on target "classify offline_access as low impact".
+What if: Performing the operation "POST" on target "classify User.Read as low impact".
+  before: ManagePermissionGrantsForSelf.microsoft-user-default-recommended, ManagePermissionGrantsForSelf.microsoft-user-default-allow-consent-apps
+  after:  microsoft-user-default-low
+What if: Performing the operation "PATCH" on target "TENANT-WIDE user consent -> microsoft-user-default-low".
+  This only affects NEW consents. Old ones stay until you revoke them (Step 2).
+
+# Step 4 · Give people somewhere to ask: the admin consent workflow
+What if: Performing the operation "PUT" on target "TENANT-WIDE admin consent requests on, 1 reviewer(s)".
+  It can take up to an hour to show for users. A reviewer also needs a role that can grant consent.
+
+# Step 5 · A managed identity with one read role, and storage with its keys switched off (Bicep)
+
+# Step 6 · The app trusts that identity instead of a secret (Graph Bicep), then a proof with no secret
+What if: Performing the operation "deploy" on target "rg-t103-wrenfield: managed identity, storage, federated credential, proof container".
+What if: Performing the operation "POST" on target "client secret on 'T1-03 Payroll Sync' (delete)".
+  Old client secret deleted
+
+# Step 7 · No new secrets on this app
+What if: Performing the operation "POST" on target "no-secrets policy (create)".
+
+# Step 8 · Conditional Access for the app itself
+  SKIPPED: needs Workload ID Premium. Turn on EnableWorkloadIdCa in config when the tenant has it.
+
+# Step 9 · App governance: something that keeps watching
+  PORTAL ONLY: turn on app governance and create the over-privileged app policy (guide Step 9). It can take up to 10 hours to start.
+
+Done. Check it: .\verify.ps1
+finished: deploy.ps1

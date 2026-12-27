@@ -1,0 +1,11 @@
+# Step 3 · Limit what users can say yes to
+  before: ManagePermissionGrantsForSelf.microsoft-user-default-recommended, ManagePermissionGrantsForSelf.microsoft-user-default-allow-consent-apps
+  want:   microsoft-user-default-low
+  stored: ManagePermissionGrantsForSelf.microsoft-user-default-low
+  This only affects NEW consents. Old ones stay until you revoke them (Step 2).
+
+# Step 4 · Give people somewhere to ask: the admin consent workflow
+  It can take up to an hour to show for users. A reviewer also needs a role that can grant consent.
+
+Steps 3 and 4 done, the rest skipped (-ConsentOnly). Check it: .\verify.ps1
+finished: deploy.ps1
