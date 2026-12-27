@@ -1,0 +1,11 @@
+2026-12-24 · what Azure had switched on after our first request, before the script named every part
+
+Defender CSPM: Standard, free time left: P29DT23H59M
+  SensitiveDataDiscovery                       on
+  ContainerRegistriesVulnerabilityAssessments  on
+  AgentlessDiscoveryForKubernetes              on
+  AgentlessVmScanning                          on
+  EntraPermissionsManagement                   on
+  ApiPosture                                   off
+  AgentlessServerlessPosture                   on
+  ServerlessContainers                         on

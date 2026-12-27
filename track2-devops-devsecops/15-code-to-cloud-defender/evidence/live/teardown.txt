@@ -1,0 +1,17 @@
+2026-12-27 · ./scripts/teardown.ps1 -Force
+
+  OK  Defender CSPM is off
+  OK  deleted rg-t215-quillon
+
+Read back: resource group exists = False; Defender CSPM = Free; connectors left = 0
+ The free repos and teams stay.
+
+By hand: the six 'Defender ...' role assignments that came with the plan, deleted one by one
+
+Read back:
+  resource group exists          false
+  Azure resources of this lab    0
+  Defender CSPM                  Free
+  'Defender ...' roles left      0
+  the public site answers        HTTP 000 (000 = no answer)
+  code scanning                  quillon-watch=not-configured quillon-subtitles=not-configured quillon-recommender=not-configured

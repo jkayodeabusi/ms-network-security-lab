@@ -1,0 +1,18 @@
+[
+    {
+        "repo":  "quillon-watch",
+        "app":  "quillon-watch",
+        "internet":  true,
+        "holds":  "viewer-data",
+        "commit":  "ba9fa46d19f6f11cb0273405d855cc0b42358bda",
+        "digest":  "sha256:fc75bfff9b5991a52f70b7130929ee5a64eba50a402700c23e5ac1171591a2de"
+    },
+    {
+        "repo":  "quillon-subtitles",
+        "app":  "quillon-subtitles",
+        "internet":  false,
+        "holds":  "nothing",
+        "commit":  "2747d624a9c538272cc3fbffc13d7a058f8a31be",
+        "digest":  "sha256:fbb7aeadd914a231337076e6eda3bde1ac9bf8bed02a73da13e15294521646e2"
+    }
+]

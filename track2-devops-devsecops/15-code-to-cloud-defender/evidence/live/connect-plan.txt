@@ -1,0 +1,11 @@
+Step 2 · Defender for Cloud
+  Defender CSPM: ON. Free time left: P29DT23H59M
+    SensitiveDataDiscovery                       off
+    ContainerRegistriesVulnerabilityAssessments  on
+    AgentlessDiscoveryForKubernetes              off
+    AgentlessVmScanning                          off
+    EntraPermissionsManagement                   off
+    ApiPosture                                   off
+    AgentlessServerlessPosture                   off
+    ServerlessContainers                         on
+  GitHub connector: none yet. Guide G2 shows the clicks.

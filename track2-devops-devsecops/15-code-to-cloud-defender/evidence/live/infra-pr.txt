@@ -1,0 +1,6 @@
+Step 6 · Infrastructure is code too
+  NEW  checkov            infra/posters.bicep (line 3): 
+  NEW  templateanalyzer   infra/posters.bicep (line 8): Disallow anonymous access to blob service.
+  NEW  templateanalyzer   infra/posters.bicep (line 8): Enforce encrypted Storage connections.
+  NEW  templateanalyzer   infra/posters.bicep (line 8): Configure Azure Storage firewall.
+  OK  pull request 1: 4 new findings. Closed, not merged

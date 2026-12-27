@@ -1,0 +1,13 @@
+Step 1a · Three public repos, each with a team that owns it
+  OK  pushed <test-org>/quillon-watch @ ba9fa46
+  OK  pushed <test-org>/quillon-subtitles @ 2747d62
+  OK  pushed <test-org>/quillon-recommender @ 91a2daa
+
+Step 1b · Azure: a registry, two apps, and one build identity per app
+  OK  registry, environment and two apps are there. One is on the internet, one is not
+
+Step 1c · Build both, label them, run them
+  ..  quillon-watch already runs the newest commit
+  ..  quillon-subtitles already runs the newest commit
+
+Step 1d · The first scan of all three

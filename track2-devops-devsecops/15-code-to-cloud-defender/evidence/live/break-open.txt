@@ -1,0 +1,11 @@
+Step 7 · Connected: quillon-subtitles, quillon-recommender
+3 open alerts > 1 in code that runs > 0 on the internet > 0 next to viewer data > 0 high or critical
+By severity:
+   1. quillon-recommender  critical js/command-line-injection  not running
+   2. quillon-subtitles    critical js/code-injection          inside
+   3. quillon-watch        high     js/sql-injection           not connected
+By where it runs:
+   1. quillon-subtitles    critical js/code-injection          inside   (was number 2)
+   2. quillon-watch        high     js/sql-injection           not connected   (was number 3)
+   3. quillon-recommender  critical js/command-line-injection  not running   (was number 1)
+NOT CONNECTED: quillon-watch. We don't know where this code runs. That isn't the same as "it doesn't run".

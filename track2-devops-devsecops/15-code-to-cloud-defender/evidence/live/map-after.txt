@@ -1,0 +1,14 @@
+2026-12-27 · ./scripts/map.ps1, after the fix
+
+Step 3 · What runs, and where it came from
+  quillon-watch        INTERNET   holds: viewer-data  built from: quillon-watch @ ba3a0f7
+  quillon-subtitles    inside     holds: nothing      built from: quillon-subtitles @ 2747d62
+
+Step 4 · The same alerts, in two orders
+2 open alerts > 1 in code that runs > 0 on the internet > 0 next to viewer data > 0 high or critical
+By severity:
+   1. quillon-recommender  critical js/command-line-injection  not running
+   2. quillon-subtitles    critical js/code-injection          inside
+By where it runs:
+   1. quillon-subtitles    critical js/code-injection          inside   (was number 2)
+   2. quillon-recommender  critical js/command-line-injection  not running   (was number 1)

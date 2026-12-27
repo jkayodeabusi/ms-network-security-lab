@@ -1,0 +1,8 @@
+2.27.7
+today: 3 result(s)
+   9.8 · js/command-line-injection · recommender/src/server.js
+   9.3 · js/code-injection · subtitles/src/server.js
+   8.8 · js/sql-injection · watch/src/search.js
+fixed: 2 result(s)
+   9.8 · js/command-line-injection · recommender/src/server.js
+   9.3 · js/code-injection · subtitles/src/server.js

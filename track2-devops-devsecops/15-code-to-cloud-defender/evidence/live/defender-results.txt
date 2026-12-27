@@ -1,0 +1,38 @@
+2026-12-27 17:46 UTC · Defender for Cloud, read with Azure Resource Graph · 2 days 16 hours after the plan went on
+The hole on the public site was still open.
+
+RISK    SEVERITY  ON        NAME                 FACTORS  PATHS  FINDING
+Medium  High      image     quillon-subtitles    0        0      Update busybox  (2 images)
+Medium  High      image     quillon-subtitles    0        0      Update postcss-selector-parser  (2 images)
+Medium  High      image     quillon-watch        0        0      Update busybox  (2 images)
+Medium  High      image     quillon-watch        0        0      Update postcss-selector-parser  (2 images)
+Low     Medium    image     quillon-subtitles    0        0      Update glob  (2 images)
+Low     Medium    image     quillon-subtitles    0        0      Update minimatch  (2 images)
+Low     High      image     quillon-subtitles    0        0      Update tar  (2 images)
+Low     Medium    image     quillon-watch        0        0      Update glob  (2 images)
+Low     Medium    image     quillon-watch        0        0      Update minimatch  (2 images)
+Low     High      image     quillon-watch        0        0      Update tar  (2 images)
+Low     Medium    registry  <registry>           0        0      Container registries should not allow unrestricted network access
+Low     Medium    registry  <registry>           0        0      Container registries should use private link
+Low     Medium    repo      quillon-recommender  0        0      GitHub repositories should have Dependabot scanning enabled
+Low     High      repo      quillon-recommender  0        0      GitHub repositories should have protection policies for default branch enabled
+Low     High      repo      quillon-recommender  0        0      GitHub repositories should have secret scanning enabled
+Low     High      repo      quillon-recommender  0        0      Uncontrolled command line
+Low     High      repo      quillon-subtitles    0        0      Code injection
+Low     Medium    repo      quillon-subtitles    0        0      GitHub repositories should have Dependabot scanning enabled
+Low     High      repo      quillon-subtitles    0        0      GitHub repositories should have protection policies for default branch enabled
+Low     High      repo      quillon-subtitles    0        0      GitHub repositories should have secret scanning enabled
+Low     High      repo      quillon-watch        0        0      Database query built from user-controlled sources
+Low     Medium    repo      quillon-watch        0        0      GitHub repositories should have Dependabot scanning enabled
+Low     High      repo      quillon-watch        0        0      GitHub repositories should have protection policies for default branch enabled
+Low     High      repo      quillon-watch        0        0      GitHub repositories should have secret scanning enabled
+
+Attack paths in the subscription: 0
+
+Cloud Security Explorer, same day:
+  Azure Container Apps                                        2: quillon-subtitles, quillon-watch
+  Container Images                                            4: two of each app
+  Container Images, pushed by a repo                          4 of 4, each with its own repo
+  Azure Container Apps, validated exposure to the internet    No results found
+
+First seen: code findings 2026-12-25 05:11 UTC. Image findings of quillon-watch 2026-12-25 11:45 UTC.

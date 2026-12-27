@@ -1,0 +1,14 @@
+Step 3 · What runs, and where it came from
+  quillon-watch        INTERNET   holds: viewer-data  built from: quillon-watch @ ba9fa46
+  quillon-subtitles    inside     holds: nothing      built from: quillon-subtitles @ 2747d62
+
+Step 4 · The same alerts, in two orders
+3 open alerts > 2 in code that runs > 1 on the internet > 1 next to viewer data > 1 high or critical
+By severity:
+   1. quillon-recommender  critical js/command-line-injection  not running
+   2. quillon-subtitles    critical js/code-injection          inside
+   3. quillon-watch        high     js/sql-injection           internet, viewer-data
+By where it runs:
+   1. quillon-watch        high     js/sql-injection           internet, viewer-data   (was number 3)
+   2. quillon-subtitles    critical js/code-injection          inside   (was number 2)
+   3. quillon-recommender  critical js/command-line-injection  not running   (was number 1)

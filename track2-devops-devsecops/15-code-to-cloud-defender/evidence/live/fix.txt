@@ -1,0 +1,12 @@
+2026-12-27 · step 5
+
+./scripts/fix.ps1 -Phase Start
+Step 5 · quillon-watch goes first: js/sql-injection, internet, viewer-data
+  OK  issue 2 for t215-watch
+  OK  pull request 3, draft by Copilot Autofix. tests: success, CodeQL: success
+
+Read the diff (state\autofix.diff). Then: ./fix.ps1 -Phase Merge
+
+./scripts/fix.ps1 -Phase Merge
+  OK  merged pull request 3
+  OK  alert 6: fixed. Running now: commit ba3a0f7, merged: commit ba3a0f7

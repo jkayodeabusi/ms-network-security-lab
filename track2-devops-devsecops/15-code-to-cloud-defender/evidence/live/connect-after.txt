@@ -1,0 +1,13 @@
+Step 2 · Defender for Cloud
+  Defender CSPM: ON. Free time left: P29DT23H31M
+    SensitiveDataDiscovery                       off
+    ContainerRegistriesVulnerabilityAssessments  on
+    AgentlessDiscoveryForKubernetes              off
+    AgentlessVmScanning                          off
+    EntraPermissionsManagement                   off
+    ApiPosture                                   off
+    AgentlessServerlessPosture                   off
+    ServerlessContainers                         on
+  GitHub connector: quillon-github. New orgs join by themselves: Disabled. State: Succeeded
+    organizations: 1
+    repos it knows: 3. Of this lab: quillon-watch, quillon-subtitles, quillon-recommender

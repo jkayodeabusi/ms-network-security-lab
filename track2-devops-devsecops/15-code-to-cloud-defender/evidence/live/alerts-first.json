@@ -1,0 +1,29 @@
+[
+    {
+        "repo":  "quillon-watch",
+        "number":  6,
+        "rule":  "js/sql-injection",
+        "level":  "high",
+        "score":  8.8,
+        "created_at":  "2026-12-25T01:45:03Z",
+        "file":  "src/search.js"
+    },
+    {
+        "repo":  "quillon-subtitles",
+        "number":  1,
+        "rule":  "js/code-injection",
+        "level":  "critical",
+        "score":  9.3,
+        "created_at":  "2026-12-25T01:44:50Z",
+        "file":  "src/server.js"
+    },
+    {
+        "repo":  "quillon-recommender",
+        "number":  1,
+        "rule":  "js/command-line-injection",
+        "level":  "critical",
+        "score":  9.8,
+        "created_at":  "2026-12-25T01:45:22Z",
+        "file":  "src/server.js"
+    }
+]

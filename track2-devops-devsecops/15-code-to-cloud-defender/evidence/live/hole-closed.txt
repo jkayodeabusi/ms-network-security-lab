@@ -1,0 +1,7 @@
+2026-12-27 · the live site, after the fix. The viewers are made up
+
+GET https://<quillon-watch>/search?q=Lantern
+[{"name":"Nine Lanterns","year":"2026"}]
+
+The same search box, with a sentence that ends our question and starts another one:
+[]

@@ -1,0 +1,21 @@
+2026-12-27 · ./scripts/verify.ps1
+
+Step Check                                        Result Detail
+---- -----                                        ------ ------
+1    quillon-watch runs, on the internet          PASS
+3    quillon-watch's image names its own repo     PASS   commit ba3a0f7, read from the registry
+1    quillon-subtitles runs, inside only          PASS
+3    quillon-subtitles's image names its own repo PASS   commit 2747d62, read from the registry
+1    quillon-recommender runs nowhere             PASS
+1    The registry has no password                 PASS
+2    Defender CSPM is on                          PASS   free time left: P27DT7H59M
+2    GitHub is connected to Defender for Cloud    PASS
+4    CodeQL alerts on main                        INFO   quillon-subtitles: js/code-injection; quillon-recommender: js/command-line-injection
+5    The number one is fixed, not dismissed       PASS   fixed
+5    And the fixed code is what runs              PASS
+6    The infrastructure pull request was caught   PASS   4 new findings
+7    Everything is connected                      PASS
+
+
+
+All checks PASS (INFO/SKIP lines are evidence, not failures).

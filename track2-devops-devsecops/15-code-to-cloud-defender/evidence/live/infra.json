@@ -1,0 +1,29 @@
+{
+    "pull":  1,
+    "new":  [
+                {
+                    "tool":  "checkov",
+                    "rule":  "CKV_AZURE_3",
+                    "says":  "",
+                    "line":  3
+                },
+                {
+                    "tool":  "templateanalyzer",
+                    "rule":  "AZR-000198",
+                    "says":  "Disallow anonymous access to blob service.",
+                    "line":  8
+                },
+                {
+                    "tool":  "templateanalyzer",
+                    "rule":  "AZR-000196",
+                    "says":  "Enforce encrypted Storage connections.",
+                    "line":  8
+                },
+                {
+                    "tool":  "templateanalyzer",
+                    "rule":  "AZR-000202",
+                    "says":  "Configure Azure Storage firewall.",
+                    "line":  8
+                }
+            ]
+}

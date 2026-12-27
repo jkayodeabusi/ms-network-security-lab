@@ -1,0 +1,31 @@
+2026-12-24 · node --test tests/lab.test.mjs
+✔ today, the search box gives away the viewers
+✔ after the fix, it finds nothing
+✔ after the fix, a normal search still works
+✔ by severity, the exposed one is last
+✔ by place, it is first
+✔ two copies of an app: the exposed one counts
+✔ not connected is said out loud, and beats "not running"
+✔ the made-up 12,000 become one
+✔ that one was number 4,850 by severity
+✔ its place after each question: 4,850, 789, 119, 1
+✔ both images carry the address of their repo
+ℹ tests 11
+ℹ pass 11
+ℹ fail 0
+
+SAMPLE DATA (made up): 12,000 alerts in 900 repos
+12,000 open alerts > 2,029 in code that runs > 339 on the internet > 39 next to viewer data > 1 high or critical
+Its place after each question: 4,850 > 789 > 119 > 1. Critical alerts: 1,388, of which 1,178 in code that does not run (from the tests)
+By severity:
+   1. repo-761             critical js/command-line-injection  not running
+   2. repo-245             critical js/command-line-injection  not running
+   3. repo-360             critical js/command-line-injection  not running
+   4. repo-094             critical js/code-injection          not running
+   5. repo-669             critical js/command-line-injection  not running
+By where it runs:
+   1. quillon-watch        high     js/sql-injection           internet, viewer-data   (was number 4,850)
+   2. repo-250             medium   js/log-injection           internet, viewer-data   (was number 6,473)
+   3. repo-148             medium   js/log-injection           internet, viewer-data   (was number 6,974)
+   4. repo-627             medium   js/log-injection           internet, viewer-data   (was number 7,022)
+   5. repo-148             medium   js/log-injection           internet, viewer-data   (was number 7,303)

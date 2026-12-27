@@ -1,0 +1,9 @@
+2026-12-24 · the live site, before the fix. The viewers are made up
+
+GET https://<quillon-watch>/search?q=Lantern
+[{"name":"Nine Lanterns","year":"2026"}]
+
+The same search box, with a sentence that ends our question and starts another one:
+[{"name":"ada@viewer.example","year":"family"},{"name":"sam@viewer.example","year":"basic"}]
+
+GET https://<quillon-subtitles>/ from the internet: HTTP 404

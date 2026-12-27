@@ -1,0 +1,36 @@
+# 15-code-to-cloud-defender offline checks · 2026-12-27T18:57Z · Node v24.16.0
+## YAML / JSON parse (PyYAML 6.0.4)
+OK   bicep/bicepconfig.json
+OK   evidence/live/alerts-first.json
+OK   evidence/live/infra.json
+OK   evidence/live/running.json
+OK   repos/quillon-recommender/package.json
+OK   repos/quillon-recommender/.github/workflows/tests.yml
+OK   repos/quillon-subtitles/package.json
+OK   repos/quillon-subtitles/.github/workflows/ship.yml
+OK   repos/quillon-subtitles/.github/workflows/tests.yml
+OK   repos/quillon-watch/package-lock.json
+OK   repos/quillon-watch/package.json
+OK   repos/quillon-watch/.github/workflows/infra-scan.yml
+OK   repos/quillon-watch/.github/workflows/ship.yml
+OK   repos/quillon-watch/.github/workflows/tests.yml
+yaml/json failures: 0
+## PowerShell parse (Windows PowerShell 5.1.26100.10248 parser)
+OK   GitHubLab.ps1
+OK   azure.ps1
+OK   break-it.ps1
+OK   connect.ps1
+OK   deploy.ps1
+OK   fix.ps1
+OK   infra-pr.ps1
+OK   lab.ps1
+OK   map.ps1
+OK   teardown.ps1
+OK   verify.ps1
+OK   config.local.psd1 (Import-PowerShellDataFile)
+OK   config.psd1 (Import-PowerShellDataFile)
+ps1 failures: 0
+## actionlint
+actionlint exit: 0
+## bicep build
+OK   bicep/main.bicep

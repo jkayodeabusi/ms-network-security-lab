@@ -1,0 +1,11 @@
+--- src/search.js
+@@ -2,7 +2,7 @@
+ const { db } = require('./catalogue');
+ 
+ function search(words) {
+-  // The hole: the visitor's words become part of the question to the database
+-  return db.prepare(`SELECT name, year FROM titles WHERE name LIKE '%${words}%'`).all();
++  // Use a bound parameter so user input is treated as data, not SQL code.
++  return db.prepare('SELECT name, year FROM titles WHERE name LIKE ?').all(`%${words}%`);
+ }
+ module.exports = { search };
