@@ -2,6 +2,8 @@
 
 **The video:** Track 2 · Block A · GH-100 (identities and access, enterprise administration).
 
+**New here? Start with the story:** [play it in your browser](https://jkayodeabusi.github.io/ms-network-security-lab/track2-devops-devsecops/01-github-enterprise-entra-sso-scim/in-plain-english.html) or [read it in plain English](in-plain-english.md)
+
 **Architecture:** [diagram](architecture/diagram.md) · [solution report](architecture/solution-report.md) ·
 [interactive report](https://jkayodeabusi.github.io/ms-network-security-lab/track2-devops-devsecops/01-github-enterprise-entra-sso-scim/architecture/solution-report.html) ·
 [ADR-001](architecture/adr-001-managed-users-oidc.md) · [threat notes](architecture/threat-notes.md)
