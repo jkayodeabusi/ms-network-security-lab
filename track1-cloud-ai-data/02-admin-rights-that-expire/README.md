@@ -3,6 +3,8 @@
 **Microsoft Entra PIM, administrative units, custom roles, protected actions and a resource lock, built as one
 solution.** Track 1 · Block A · Identity and access. The video: *Just-in-Time Admin Access with Microsoft Entra Privileged Identity Management* on SecureTechWithJKA.
 
+**New here? Start with the story:** [read it in plain English](in-plain-english.md)
+
 **Interactive solution report:** [open it in your browser](https://jkayodeabusi.github.io/ms-network-security-lab/track1-cloud-ai-data/02-admin-rights-that-expire/architecture/solution-report.html) (architecture diagram, build phases and the live results)
 
 - [Architecture diagram (Mermaid) and trust boundaries](architecture/diagram.md)
