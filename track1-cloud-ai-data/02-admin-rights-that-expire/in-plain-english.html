@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Rights That Expire: Making Powerful Access Temporary</title>
+<style>
+:root{
+  --night:#06302a; --deep:#0a4a3c; --emerald:#0c7d5a; --mint:#c9f0df; --snow:#f6fbf9; --ink:#0b2b25;
+  --attack:#ff8126; --brown:#2a1303; --yellow:#ffcb3d; --blue:#2270c2; --violet:#6a45c9; --rose:#c92f69;
+  --font:"Avenir Next","Segoe UI Variable Display","Segoe UI",Candara,"Trebuchet MS",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 1.15rem/1.6 var(--font);color:var(--ink);background:var(--snow)}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{list-style:none;padding:0}
+h1,h2{font-weight:800;letter-spacing:-.028em;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(2.4rem,6vw,5rem);max-width:15ch}
+h2{font-size:clamp(1.9rem,4vw,3.1rem);max-width:22ch}
+h3{font-size:1.35rem;line-height:1.25;font-weight:780}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+.band{padding:clamp(4rem,9vw,7rem) 0}
+.prose{max-width:60ch}
+.prose p+p,.prose{margin-top:1.1rem}
+.big{font-size:clamp(1.35rem,2.6vw,2rem);line-height:1.32;font-weight:700;letter-spacing:-.015em;max-width:30ch;margin-top:1.6rem}
+button{font:inherit;color:inherit;cursor:pointer;border:0;text-align:left}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--ink)}
+
+/* the opening */
+.start{background:var(--yellow);padding:clamp(3rem,7vw,6rem) 0 clamp(3.5rem,7vw,6rem)}
+.start h2{margin-top:clamp(2.5rem,6vw,4.5rem)}
+
+/* the question */
+.ask{background:var(--night);color:var(--snow)}
+.ask .grid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.ask .q{font-size:clamp(1.7rem,3.6vw,2.8rem);line-height:1.25;font-weight:800;letter-spacing:-.025em;margin-top:1.2rem}
+.ask .q button{display:block;width:fit-content;margin-top:.7rem;padding:.35rem 1.2rem .45rem;border-radius:16px;background:#14493f;font-weight:800;letter-spacing:inherit;min-height:56px}
+.ask .q button:hover{background:#1d5f52}
+.ask .q button[aria-pressed=true]{background:var(--yellow);color:var(--ink)}
+.ask .q button.late[aria-pressed=true]{background:var(--attack)}
+.held{display:grid;justify-items:center;gap:1.6rem}
+.held>svg{width:min(260px,70%);color:var(--yellow);transition:color .4s}
+.held.late>svg{color:var(--attack)}
+.days{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;width:100%;max-width:440px}
+.days i{aspect-ratio:1;border-radius:50%;background:#14493f;transition:background .25s}
+.days i.on{background:var(--yellow)}
+.held.late .days i.on{background:var(--attack)}
+.risk{background:var(--attack)}
+
+/* the goal */
+.goal .grid{display:grid;grid-template-columns:1.25fr .9fr;gap:clamp(1.5rem,4vw,3.5rem);margin-top:1.4rem;align-items:stretch}
+.goal li+li{margin-top:8px}
+.goal li button{width:100%;padding:1rem 1.3rem;border-radius:16px;background:#e2efe9;font-weight:650;line-height:1.4;min-height:60px}
+.goal li button[aria-pressed=true]{background:var(--c);color:var(--t,#fff)}
+.lockup{border-radius:28px;background:var(--c,var(--blue));color:#fff;display:grid;place-items:center;min-height:320px;transition:background .35s}
+.lockup svg{width:62%;max-width:230px}
+.lockup .shape{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.lockup g{display:none}.lockup g.on{display:block}
+.lockup.dark{color:var(--ink)}
+
+/* people, process, technology */
+.three{background:#e3edf9}
+.doors{display:flex;gap:8px;margin-top:2rem;min-height:400px}
+.door{flex:1;min-width:0;border-radius:24px;background:var(--c);color:var(--t,#fff);transition:flex .4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.door.open{flex:3.4}
+.door h3{display:flex}
+.door:not(.open) h3{flex:1}
+.door h3 button{width:100%;background:none;padding:1.5rem 1.4rem;font-weight:800;line-height:1.2;display:flex;flex-direction:column;gap:1rem;border-radius:24px}
+.door.open h3 button{font-size:1.9rem;letter-spacing:-.02em}
+.door svg{width:50px;height:50px;flex:none}
+.door .in{padding:0 1.4rem 1.6rem;max-width:60ch}
+.door .in>*+*{margin-top:.9rem}
+.door li{padding:.65rem 0;border-top:1px solid rgba(255,255,255,.35)}
+[hidden]{display:none!important}
+
+/* the five stages */
+.stages{background:var(--deep);color:var(--snow)}
+.track{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:2.4rem;position:relative}
+.track li{display:flex;flex-direction:column}
+.track h3{font-size:1.12rem;display:flex;flex:none}
+.track h3 button{width:100%;border-radius:20px;background:#14594a;padding:1.1rem;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;gap:1rem;font-weight:780;line-height:1.28}
+.track li.on h3 button{background:var(--c);color:var(--t,#fff)}
+.track svg{width:58px;height:58px;opacity:0;transform:translateX(-14px);transition:opacity .3s,transform .3s}
+.track li.here svg{opacity:1;transform:none}
+.track li:nth-child(-n+2) use{stroke-dasharray:.1 6} /* asked for, not in hand yet */
+.track p{padding:1rem .3rem 0;font-size:1.05rem;line-height:1.5;color:#a9cabf}
+.track li.on p{color:var(--snow)}
+.stages .prose{color:#c9e2d9}
+.stages .prose.big{color:var(--yellow)}
+
+/* what it helps with */
+.why{background:linear-gradient(var(--yellow),var(--yellow)) left/var(--fill,0%) 100% no-repeat var(--mint);transition:background-size .5s}
+.why ul{margin-top:1.4rem;max-width:860px}
+.why li+li{margin-top:8px}
+.why li button{display:grid;grid-template-columns:36px 1fr;gap:1rem;align-items:center;width:100%;padding:1rem 1.2rem;background:#fff;border-radius:16px;font-weight:650;line-height:1.4;min-height:64px}
+.why svg{width:36px;height:36px;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.why svg path{stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .3s}
+.why button[aria-pressed=true] svg circle{fill:var(--emerald);stroke:var(--emerald)}
+.why button[aria-pressed=true] svg path{stroke:#fff;stroke-dashoffset:0}
+
+.end{background:var(--night);color:var(--snow)}
+.end .big{color:var(--yellow)}
+
+@media (max-width:860px){
+  .ask .grid,.goal .grid{grid-template-columns:1fr}
+  .held>svg{width:150px}
+  .lockup{min-height:210px;order:-1}
+  .lockup svg{max-width:150px}
+  .doors{flex-direction:column;min-height:0}
+  .door,.door.open{flex:none}
+  .door h3 button{flex-direction:row;align-items:center;padding:1.1rem 1.3rem}
+  .door.open h3 button{font-size:1.5rem}
+  .door svg{width:38px;height:38px}
+  .track{grid-template-columns:1fr}
+  .track h3 button{min-height:0;flex-direction:row;align-items:center}
+  .track svg{width:42px;height:42px;flex:none}
+  .track p{padding:.7rem .4rem 1rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="k" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="24" r="9"/><path d="M23 24h21M35 24v8M43 24v7"/></g></symbol></svg>
+<main>
+
+<section class="start"><div class="wrap">
+  <h1>Admin Rights That Expire: Making Powerful Access Temporary</h1>
+  <h2>1. The problem I wanted to solve</h2>
+  <div class="prose">
+    <p>Imagine working in a company where someone from IT needs to make an important change to the company's cloud environment.</p>
+    <p>To do that job, they need special access that allows them to make changes to systems, manage users or control important resources.</p>
+    <p>The company gives them that access because the job needs to get done.</p>
+  </div>
+</div></section>
+
+<section class="ask band"><div class="wrap grid">
+  <div>
+    <p>But here's the problem: what happens when the job is finished?</p>
+    <p class="q">Does the person still have those powerful permissions <button aria-pressed="false" data-d="1">tomorrow?</button> <button aria-pressed="false" data-d="7">Next week?</button> <button class="late" aria-pressed="false" data-d="180">Six months later?</button></p>
+  </div>
+  <div class="held" id="held" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#k"/></svg><div class="days" id="days"></div></div>
+</div></section>
+
+<section class="risk band"><div class="wrap">
+  <p class="big" style="margin-top:0;max-width:38ch">This creates a security risk. Someone could have access they no longer need, and if their account is compromised, an attacker could potentially use those permissions too.</p>
+  <p class="prose" style="margin-top:1.6rem">I wanted to explore how an organization can give people the access they need to do their jobs without allowing those permissions to remain active indefinitely.</p>
+</div></section>
+
+<section class="goal band"><div class="wrap">
+  <h2>2. What I wanted to achieve</h2>
+  <div class="prose">
+    <p>My goal was to understand how temporary administrative access works in a cloud environment.</p>
+    <p>Rather than giving someone permanent administrative privileges, the idea is to make access temporary and controlled.</p>
+    <p>The person should be able to:</p>
+  </div>
+  <div class="grid">
+    <ul id="goals">
+      <li><button aria-pressed="true" style="--c:var(--blue)">Request additional permissions when there is a genuine business need.</button></li>
+      <li><button aria-pressed="false" style="--c:var(--yellow);--t:var(--ink)">Receive the appropriate authorization.</button></li>
+      <li><button aria-pressed="false" style="--c:var(--emerald)">Use those permissions to complete their task.</button></li>
+      <li><button aria-pressed="false" style="--c:var(--rose)">Lose the elevated permissions when the approved period ends.</button></li>
+      <li><button aria-pressed="false" style="--c:var(--violet)">Have the activity recorded so the organization can review what happened.</button></li>
+    </ul>
+    <div class="lockup" id="lockup" aria-hidden="true"><svg viewBox="0 0 64 64">
+      <g class="on"><path class="shape" d="M22 34V16a4 4 0 0 1 8 0v14M30 28v-4a4 4 0 0 1 8 0v7M38 28a4 4 0 0 1 8 0v12c0 10-6 16-14 16-7 0-10-3-13-8l-6-10a4 4 0 0 1 7-4l2 3"/></g>
+      <g><path class="shape" d="M32 6l20 8v15c0 13-9 22-20 27-11-5-20-14-20-27V14zM22 31l7 7 13-14"/></g>
+      <g><circle class="shape" cx="18" cy="32" r="12"/><path class="shape" d="M30 32h28M46 32v10M57 32v9"/></g>
+      <g><circle class="shape" cx="32" cy="35" r="21"/><path class="shape" d="M32 23v12l8 6M26 6h12M32 6v8"/></g>
+      <g><path class="shape" d="M14 6h26l10 10v42H14zM39 6v11h11M22 28h20M22 38h20M22 48h12"/></g>
+    </svg></div>
+  </div>
+  <p class="big">The principle behind this is simple: people should have enough access to do their jobs, but not more access than they need.</p>
+</div></section>
+
+<section class="three band"><div class="wrap">
+  <h2>3. How the people, process and technology work together</h2>
+  <p class="prose">Think about this as a company process, not just a technology configuration.</p>
+  <div class="doors" id="doors">
+    <div class="door open" style="--c:var(--blue)"><h3><button aria-expanded="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="16" r="8"/><path d="M4 41c0-9 6-14 14-14s14 5 14 14M31 9a8 8 0 0 1 0 14M37 29c4 2 7 6 7 12"/></svg>The people</button></h3>
+      <div class="in"><p>An IT administrator needs additional access to complete a task. A manager or authorized approver may need to confirm that the request is justified. The security or IT team is responsible for making sure access is properly controlled.</p></div></div>
+    <div class="door" style="--c:var(--yellow);--t:var(--ink)"><h3><button aria-expanded="false"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 20A17 17 0 0 0 9 16M8 28a17 17 0 0 0 31 4M9 6v10h10M39 42V32H29"/></svg>The process</button></h3>
+      <div class="in" hidden><p>The organization establishes rules around requesting, approving, activating, using and removing elevated permissions.</p><p>The access is not supposed to remain available forever. It has a defined lifecycle.</p></div></div>
+    <div class="door" style="--c:var(--violet)"><h3><button aria-expanded="false"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 38a9 9 0 0 1-1-18 13 13 0 0 1 25-2 10 10 0 0 1-1 20z"/><path d="M19 28l4 4 7-8"/></svg>The technology</button></h3>
+      <div class="in" hidden><p>The cloud identity and access management system helps enforce those rules.</p><p>Depending on the platform and configuration, this can involve:</p>
+        <ul><li>Identity management to identify the person requesting access.</li><li>Role-based access control to determine what permissions are available.</li><li>Privileged access management to control elevated permissions.</li><li>Time limits to restrict how long access remains active.</li><li>Audit logs to provide a record of access and activity.</li></ul></div></div>
+  </div>
+  <p class="big">The technology enforces the process, while people remain accountable for making appropriate access decisions.</p>
+</div></section>
+
+<section class="stages band"><div class="wrap">
+  <h2>4. What happens behind the scenes?</h2>
+  <p class="prose">The process can be understood in five stages.</p>
+  <ol class="track" id="track">
+    <li style="--c:var(--blue)"><h3><button>Stage 1: Someone needs access<svg viewBox="0 0 48 48" aria-hidden="true"><use href="#k"/></svg></button></h3><p>An administrator identifies a task that requires additional permissions.</p></li>
+    <li style="--c:var(--yellow);--t:var(--ink)"><h3><button>Stage 2: Access is authorized<svg viewBox="0 0 48 48" aria-hidden="true"><use href="#k"/></svg></button></h3><p>The organization checks that the request is appropriate. Depending on the configuration, approval may be required.</p></li>
+    <li style="--c:var(--violet)"><h3><button>Stage 3: Permissions become available<svg viewBox="0 0 48 48" aria-hidden="true"><use href="#k"/></svg></button></h3><p>The administrator receives the elevated permissions needed to perform the task.</p></li>
+    <li style="--c:var(--emerald)"><h3><button>Stage 4: The work gets done<svg viewBox="0 0 48 48" aria-hidden="true"><use href="#k"/></svg></button></h3><p>The administrator completes the authorized activity using those permissions.</p></li>
+    <li style="--c:var(--rose)"><h3><button>Stage 5: Access expires<svg viewBox="0 0 48 48" aria-hidden="true"><use href="#k"/><path d="M8 42L42 7" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></svg></button></h3><p>When the approved period ends, the elevated permissions are removed. Records can then be reviewed to understand who accessed what and when.</p></li>
+  </ol>
+  <p class="prose big">This reduces the organization's reliance on someone remembering to manually remove permissions later.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>5. What I learned from this project</h2>
+  <p class="big">The biggest lesson for me is that cloud security is not simply about stopping people from accessing systems.</p>
+  <div class="prose">
+    <p>People need access to do their jobs. The challenge is making sure that access is appropriate, controlled and accountable.</p>
+    <p>I learned to look at administrative access as a complete lifecycle rather than a one-time activity.</p>
+    <p>I also understood how identity management, access policies, administrative roles, time restrictions and audit records work together to address a business security risk.</p>
+  </div>
+</div></section>
+
+<section class="why band" id="why"><div class="wrap">
+  <h2>6. Why this matters to an organization</h2>
+  <p class="prose">This approach helps organizations:</p>
+  <ul>
+    <li><button aria-pressed="false"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15"/><path d="M11 18l5 5 9-10"/></svg><span>Reduce unnecessary permanent administrative privileges.</span></button></li>
+    <li><button aria-pressed="false"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15"/><path d="M11 18l5 5 9-10"/></svg><span>Limit the potential impact of compromised accounts.</span></button></li>
+    <li><button aria-pressed="false"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15"/><path d="M11 18l5 5 9-10"/></svg><span>Establish accountability around privileged access.</span></button></li>
+    <li><button aria-pressed="false"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15"/><path d="M11 18l5 5 9-10"/></svg><span>Support security policies and compliance requirements.</span></button></li>
+    <li><button aria-pressed="false"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15"/><path d="M11 18l5 5 9-10"/></svg><span>Give employees the access they need without unnecessarily increasing risk.</span></button></li>
+  </ul>
+  <p class="big">Ultimately, the organization does not have to choose between allowing employees to work and keeping its cloud environment secure.</p>
+  <p class="prose">It can do both by controlling how elevated access is granted and how long it lasts.</p>
+</div></section>
+
+<section class="end band"><div class="wrap">
+  <h2>7. My takeaway</h2>
+  <p class="prose">What I wanted to demonstrate with this project is that I understand the relationship between a real business security problem, the people involved, the processes that should govern it and the technology used to enforce it.</p>
+  <p class="big">The objective is not simply to give someone administrator access. It is to make sure that access is justified, limited, monitored and removed when it is no longer needed.</p>
+</div></section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const press=(l,b)=>l.forEach(x=>x.setAttribute('aria-pressed',x===b));
+/* the question: the key stays lit however many days pass */
+$('#days').innerHTML='<i></i>'.repeat(180);
+$$('.q button').forEach(b=>b.onclick=()=>{press($$('.q button'),b);const d=+b.dataset.d;$('#held').classList.toggle('late',d===180);$$('#days i').forEach((x,i)=>x.classList.toggle('on',i<d));});
+/* the goal */
+const cols=['var(--blue)','var(--yellow)','var(--emerald)','var(--rose)','var(--violet)'];
+$$('#goals button').forEach((b,i)=>b.onclick=()=>{press($$('#goals button'),b);const l=$('#lockup');l.style.setProperty('--c',cols[i]);l.classList.toggle('dark',i===1);$$('#lockup g').forEach((g,k)=>g.classList.toggle('on',k===i));});
+/* people, process, technology */
+$$('.door').forEach(d=>d.querySelector('button').onclick=()=>$$('.door').forEach(x=>{const on=x===d;x.classList.toggle('open',on);x.querySelector('button').setAttribute('aria-expanded',on);x.querySelector('.in').hidden=!on;}));
+/* the five stages */
+const st=n=>$$('#track li').forEach((l,i)=>{l.classList.toggle('on',i<=n);l.classList.toggle('here',i===n);const b=l.querySelector('button');i===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');});
+$$('#track button').forEach((b,i)=>b.onclick=()=>st(i));st(0);
+/* why it matters */
+$$('#why button').forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');$('#why').style.setProperty('--fill',$$('#why [aria-pressed=true]').length*20+'%');});
+</script>
+</body>
+</html>
