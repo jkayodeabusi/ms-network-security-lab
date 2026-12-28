@@ -3,6 +3,8 @@
 **Track 1, Microsoft · Cloud, AI and Data Security · Block A · Identity and access**
 Episode: *(YouTube link goes here)* · Code tag: `t1-01-v1`
 
+**New here? Start with the story:** [play it in your browser](https://jkayodeabusi.github.io/ms-network-security-lab/track1-cloud-ai-data/01-phishing-resistant-sign-in/in-plain-english.html) or [read it in plain English](in-plain-english.md) (the problem, the five layers, and what was really tested)
+
 **Interactive solution report:** [open it in your browser](https://jkayodeabusi.github.io/ms-network-security-lab/track1-cloud-ai-data/01-phishing-resistant-sign-in/architecture/solution-report.html) (architecture diagram, build phases and the real test results)
 
 - [Architecture diagram (Mermaid) and trust boundaries](architecture/diagram.md)

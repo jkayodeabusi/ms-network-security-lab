@@ -1,4 +1,6 @@
-# The story in plain English
+# How to implement Phishing-Resistant Sign-In with Microsoft Entra Passkeys and Conditional Access
+
+**The story in plain English**
 
 This project uses Microsoft Entra ID to stop phishing and social engineering from taking over employee accounts. The company is Harbourline Mutual, a fictional insurer with 2,000 employees.
 
