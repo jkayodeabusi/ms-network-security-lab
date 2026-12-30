@@ -7,8 +7,8 @@ working. Track 1 · Block C.
 - [Click-through guide](guide/click-through.md)
 - [Break it](break-it.md)
 
-**Status: run live on 2026-12-30** in a test subscription. The portal screenshots are in the guide (steps 3, 4 and 12 have none). The lab has not been torn
-down yet. Real output is in `evidence/`.
+**Status: run live on 2026-12-30** in a test subscription. The portal screenshots are in the guide (steps 3, 4 and 12 have none). Rebuilt with `run-lab.ps1` against the
+same resources (0 FAIL), then torn down the same day. A second build from an empty subscription has not been run. Real output is in `evidence/`.
 
 | Test | Result |
 |---|---|

@@ -1,0 +1,5 @@
+Torn down 2026-12-30 with scripts/teardown.ps1 -Yes, then read back:
+resource group exists: false
+Key Vault Defender plan: Free (as before the lab)
+role assignments scoped to the group: 0
+vault: soft-deleted, scheduled purge 2027-01-06 (purge protection)
