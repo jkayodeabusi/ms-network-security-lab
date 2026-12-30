@@ -1,0 +1,26 @@
+
+# Step 1 · Who may look
+  already in: Insider Risk Management
+  already in: eDiscovery Manager
+
+# Step 5 · Adaptive Protection: DLP
+WARNING: Rule 'T1-19 Adaptive Protection for leavers - moderate and minor' contains no actions. Rule will be logged and
+ reported, but no actions will be applied to the content.
+
+# Step 6 · Keep the records
+
+# Step 2 · The HR connector's app
+  Paste this application ID into the connector: <id>
+  PORTAL ONLY: create the connector and copy its job ID into config.local.psd1 (guide, Step 2). Then run upload-hr.ps1.
+
+# Step 3 · Insider Risk settings
+  PORTAL ONLY: privacy, indicators, timeframes, sharing (guide, Step 3)
+
+# Step 4 · The policy
+  PORTAL ONLY: Data theft by departing users (guide, Step 4)
+
+# Step 5 · Adaptive Protection: Conditional Access
+  PORTAL ONLY: choose what earns each level and turn Adaptive Protection on (guide, Step 5)
+
+Next: guide steps 2 to 5 in the portal, then .\upload-hr.ps1
+== deploy FINISHED exit 0 ==

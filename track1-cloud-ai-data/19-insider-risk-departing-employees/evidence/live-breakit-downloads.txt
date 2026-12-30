@@ -1,0 +1,6 @@
+Break-it downloads, 2026-12-30 (UTC), from the T1-19 Formulations site
+t119.chemist: 40 of 40 served. formula-001 saved through the browser at about 16:45. formula-002 to 040 read in full from the same
+SharePoint download link by a small browser script, 16:46:09 to 16:46:29, no copy kept. All HTTP 200.
+t119.colleague: 40 of 40 served the same way, 16:58:56 to 16:59:17. All HTTP 200. Account confirmed on the site before the run.
+Audit log check at about 17:00: NOT CONFIRMED. The search returned a Bad Request warning and 0 rows. A control search for the operator's own
+uploads from over an hour earlier also returned 0 rows, so the search itself isn't giving usable answers yet. Try again later.

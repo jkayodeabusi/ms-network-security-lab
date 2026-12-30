@@ -1,0 +1,5 @@
+# Step 2 · HR feed: 1 of 2 leavers
+  Not ready yet. Retry 1 in 15 s...
+  Accepted: HTTP 200, 1 rows. The secret is gone.
+== upload-hr FINISHED exit 0 ==
+Portal, connector page: Connected, last import Dec 30, 2026 11:29 AM, 1 log

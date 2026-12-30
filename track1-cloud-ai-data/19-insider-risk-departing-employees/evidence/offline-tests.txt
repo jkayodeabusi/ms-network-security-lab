@@ -1,0 +1,23 @@
+PASS  -WhatIf on plant and deploy writes nothing
+PASS  plant: 2 leavers, 2 groups, sample files, licences
+PASS  verify before the build exits 1
+1 PASS, 7 FAIL, 1 WARN, 6 MANUAL
+PASS  second run changes nothing, and HR dates stay put
+PASS  safe by default: simulation and report-only
+PASS  the break-it is exactly one line
+PASS  upload: right job ID, chemist sent, colleague not
+PASS  upload: plain CSV, no quotes, no hidden marker
+PASS  upload: the secret is deleted afterwards
+15 PASS, 1 FAIL, 1 WARN, 6 MANUAL
+PASS  broken: exactly 1 FAIL, and it names the colleague
+PASS  -WhatIf on open-case writes nothing
+PASS  open-case twice: one case, no duplicates
+19 PASS, 0 FAIL, 0 WARN, 6 MANUAL
+PASS  restored: 0 FAIL, exit 0
+PASS  audit search: reads every page, drops repeats
+PASS  audit search: a refused search stops, never reads as zero
+PASS  file check: good row passes
+PASS  file check: refuses a last day over a year away, a UK-style date, and 501 rows
+PASS  -WhatIf on teardown writes nothing
+PASS  teardown leaves only the admin
+offline test failures: 0

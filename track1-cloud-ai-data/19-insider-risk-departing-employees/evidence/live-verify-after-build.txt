@@ -1,0 +1,27 @@
+
+Step Status Check                                                     Detail                                                                
+---- ------ -----                                                     ------                                                                
+   1 PASS   You are in: eDiscovery Manager                                                                                                  
+   1 PASS   You are in: Insider Risk Management                                                                                             
+   1 PASS   Auditing is on                                                                                                                  
+   2 FAIL   Every leaver HR knows about has reached Purview           0 of 2: nothing has been uploaded                                     
+   2 MANUAL RecordsSaved in the connector log matches                 Settings > Data connectors > My connectors > Download log             
+   2 PASS   The connector's app exists                                                                                                      
+   2 PASS   No secret left on it                                                                                                            
+   3 MANUAL Names are masked, indicators are on, look-back is 90 days Insider Risk Management > Settings                                    
+   4 MANUAL The policy is healthy and scoped to the leavers group     Insider Risk Management > Policies                                    
+   5 PASS   It covers only the leavers group                                                                                                
+   5 PASS   It reads the Elevated insider risk level, and blocks                                                                            
+   5 MANUAL Adaptive Protection is On                                 Insider Risk Management > Adaptive protection > Settings              
+   5 PASS   It is report-only                                                                                                               
+   5 PASS   DLP policy is in simulation                                                                                                     
+   5 PASS   DLP policy exists                                                                                                               
+   5 PASS   Conditional Access policy exists                                                                                                
+   5 PASS   Its rule blocks outside sharing at Elevated risk                                                                                
+   6 PASS   It keeps AI chats and laptop events for a year            CopilotInteraction, DLPEndpoint, TwelveMonths                         
+   6 PASS   Audit retention policy exists                                                                                                   
+   7 MANUAL The alert is triaged and shows in Defender XDR            Insider Risk Management > Alerts, then security.microsoft.com > Alerts
+   8 WARN   eDiscovery case                                           not open: run open-case.ps1 after you have read the alert             
+   9 MANUAL Risky AI usage policy exists                              Insider Risk Management > Policies
+14 PASS, 1 FAIL, 1 WARN, 6 MANUAL
+== verify FINISHED exit 1 ==

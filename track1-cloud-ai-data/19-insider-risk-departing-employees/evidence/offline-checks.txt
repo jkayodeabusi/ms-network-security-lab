@@ -1,0 +1,21 @@
+# 19-insider-risk-departing-employees offline checks · 2026-12-30T17:03Z · Node v24.16.0
+## YAML / JSON parse (PyYAML 6.0.4)
+yaml/json failures: 0
+## PowerShell parse (Windows PowerShell 5.1.26100.10248 parser)
+OK   check-licence.ps1
+OK   common.ps1
+OK   deploy.ps1
+OK   open-case.ps1
+OK   plant-before.ps1
+OK   purview-part.ps1
+OK   search-audit.ps1
+OK   teardown.ps1
+OK   upload-hr.ps1
+OK   verify.ps1
+OK   offline-tests.ps1
+OK   config.local.psd1 (Import-PowerShellDataFile)
+OK   config.psd1 (Import-PowerShellDataFile)
+OK   requirements.psd1 (Import-PowerShellDataFile)
+ps1 failures: 0
+## actionlint
+no workflows in this lab

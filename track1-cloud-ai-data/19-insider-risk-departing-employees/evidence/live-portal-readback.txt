@@ -1,0 +1,4 @@
+Read in the Purview portal, 2026-12-30, after a page reload
+HR connector T1-19 HR leavers: Connected
+Policy T1-19 Leavers taking data: Healthy, users in scope 0, active alerts 0
+Adaptive Protection: On. Policy T1-19 Leavers taking data. Elevated = High severity alert generated for user
