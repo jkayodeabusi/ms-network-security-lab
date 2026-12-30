@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SC-500 Portfolio Lab — Entra App Registration & Admin Consent</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+:root {
+  --bg:         #0d1117;
+  --surface:    #161b22;
+  --surface-2:  #1c2333;
+  --border:     #30363d;
+  --border-2:   #21262d;
+  --ink:        #e6edf3;
+  --muted:      #8b949e;
+  --subtle:     #484f58;
+  --blue:       #0078d4;
+  --blue-dim:   #1f6feb;
+  --blue-glow:  rgba(0,120,212,.12);
+  --blue-bg:    rgba(31,111,235,.08);
+  --green:      #3fb950;
+  --green-bg:   rgba(63,185,80,.08);
+  --amber:      #d29922;
+  --amber-bg:   rgba(210,153,34,.08);
+  --red:        #f85149;
+  --red-bg:     rgba(248,81,73,.08);
+  --purple:     #bc8cff;
+  --mono:       'JetBrains Mono', 'Fira Code', monospace;
+  --sans:       'Inter', -apple-system, sans-serif;
+  box-sizing: border-box;
+}
+*, *::before, *::after { box-sizing: inherit; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.7;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* ── Layout ─────────────────────────── */
+.shell {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  grid-template-rows: 52px 1fr;
+  min-height: 100vh;
+}
+
+/* ── Top bar ────────────────────────── */
+.topbar {
+  grid-column: 1 / -1;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 16px;
+}
+.topbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--ink);
+  letter-spacing: -.01em;
+}
+.topbar-logo .dot { width: 8px; height: 8px; background: var(--blue); border-radius: 50%; }
+.topbar-meta {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--muted);
+  font-family: var(--mono);
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: var(--sans);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.tag-blue   { background: var(--blue-bg); color: var(--blue-dim); border: 1px solid rgba(31,111,235,.25); }
+.tag-green  { background: var(--green-bg); color: var(--green); border: 1px solid rgba(63,185,80,.25); }
+.tag-amber  { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(210,153,34,.25); }
+.tag-purple { background: rgba(188,140,255,.08); color: var(--purple); border: 1px solid rgba(188,140,255,.25); }
+
+/* ── Sidebar ────────────────────────── */
+.sidebar {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 20px 0;
+  position: sticky;
+  top: 52px;
+  height: calc(100vh - 52px);
+  overflow-y: auto;
+}
+.sidebar-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--subtle);
+  padding: 0 16px 8px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 16px;
+  font-size: 12.5px;
+  color: var(--muted);
+  cursor: pointer;
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: color .15s, border-color .15s, background .15s;
+}
+.nav-item:hover { color: var(--ink); background: var(--surface-2); }
+.nav-item.active { color: var(--blue-dim); border-left-color: var(--blue); background: var(--blue-bg); font-weight: 500; }
+.nav-num {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--subtle);
+  font-size: 10px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-family: var(--mono);
+  border: 1px solid var(--border);
+  transition: all .15s;
+}
+.nav-item.active .nav-num { background: var(--blue); color: #fff; border-color: var(--blue); }
+.nav-divider { border: none; border-top: 1px solid var(--border-2); margin: 8px 16px; }
+
+/* ── Main ───────────────────────────── */
+.main {
+  padding: 40px 48px 80px;
+  max-width: 820px;
+}
+
+/* ── Hero ───────────────────────────── */
+.hero { margin-bottom: 48px; }
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--blue-dim);
+  font-weight: 600;
+  letter-spacing: .08em;
+  margin-bottom: 12px;
+}
+.hero-title {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+  letter-spacing: -.02em;
+  margin-bottom: 14px;
+}
+.hero-desc {
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 620px;
+  line-height: 1.75;
+  margin-bottom: 20px;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ── Scenario box ───────────────────── */
+.scenario {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--blue);
+  border-radius: 0 8px 8px 0;
+  padding: 18px 20px;
+  margin-bottom: 40px;
+  font-size: 13.5px;
+}
+.scenario-title {
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--blue-dim);
+}
+.scenario p { color: var(--muted); margin-bottom: 8px; }
+.scenario p:last-child { margin-bottom: 0; }
+.scenario strong { color: var(--ink); }
+
+/* ── Section ────────────────────────── */
+.section { margin-bottom: 56px; scroll-margin-top: 70px; }
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 6px;
+}
+.section-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--blue-dim);
+  font-weight: 700;
+  background: var(--blue-bg);
+  border: 1px solid rgba(31,111,235,.3);
+  border-radius: 4px;
+  padding: 2px 8px;
+  flex-shrink: 0;
+}
+.section-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -.01em;
+}
+.section-goal {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-bottom: 24px;
+  padding-left: 2px;
+  border-left: 2px solid var(--border);
+  padding-left: 12px;
+  margin-left: 2px;
+}
+
+/* ── Steps ──────────────────────────── */
+.step {
+  margin-bottom: 28px;
+  padding-left: 28px;
+  position: relative;
+}
+.step::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 28px;
+  bottom: -28px;
+  width: 1px;
+  background: var(--border-2);
+}
+.step:last-child::before { display: none; }
+.step-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.step-bullet {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 18px; height: 18px;
+  background: var(--surface-2);
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: 9px;
+  font-weight: 700;
+  font-family: var(--mono);
+  color: var(--subtle);
+}
+.step-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.step-body {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+/* ── Portal path ────────────────────── */
+.portal-path {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin: 10px 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+.portal-path .crumb { color: var(--blue-dim); font-weight: 600; }
+.portal-path .sep { color: var(--subtle); }
+
+/* ── Code block ─────────────────────── */
+.cmd-block {
+  background: #010409;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin: 12px 0;
+  overflow: hidden;
+}
+.cmd-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border-2);
+  font-size: 11px;
+  color: var(--muted);
+  font-family: var(--mono);
+}
+.cmd-lang {
+  color: var(--subtle);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.copy-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 10px;
+  font-family: var(--sans);
+  padding: 2px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all .15s;
+  letter-spacing: .03em;
+}
+.copy-btn:hover { border-color: var(--blue); color: var(--blue-dim); }
+.copy-btn.copied { border-color: var(--green); color: var(--green); }
+pre {
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #c9d1d9;
+}
+pre .comment { color: var(--subtle); }
+pre .keyword { color: #ff7b72; }
+pre .string  { color: #a5d6ff; }
+pre .var     { color: #ffa657; }
+pre .cmd     { color: var(--blue-dim); }
+
+/* ── Callout ────────────────────────── */
+.callout {
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  font-size: 13px;
+  line-height: 1.7;
+  display: flex;
+  gap: 12px;
+}
+.callout-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.callout-body { flex: 1; }
+.callout-title { font-weight: 700; margin-bottom: 4px; font-size: 12.5px; }
+.callout.why    { background: var(--blue-bg);  border: 1px solid rgba(31,111,235,.2);  color: #a5c8ff; }
+.callout.warn   { background: var(--amber-bg); border: 1px solid rgba(210,153,34,.2);  color: #e0b97a; }
+.callout.exam   { background: rgba(188,140,255,.08); border: 1px solid rgba(188,140,255,.2); color: #cdb4ff; }
+.callout.check  { background: var(--green-bg); border: 1px solid rgba(63,185,80,.2);   color: #7ee787; }
+.callout.danger { background: var(--red-bg);   border: 1px solid rgba(248,81,73,.2);   color: #ffa198; }
+.callout p { margin-bottom: 6px; }
+.callout p:last-child { margin-bottom: 0; }
+.callout strong { color: inherit; font-weight: 700; }
+
+/* ── Evidence box ───────────────────── */
+.evidence {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 12px 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.evidence-title {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--subtle);
+  margin-bottom: 8px;
+  font-family: var(--mono);
+}
+.evidence ul { padding-left: 16px; display: flex; flex-direction: column; gap: 4px; }
+.evidence li { color: var(--muted); }
+.evidence li strong { color: var(--ink); }
+
+/* ── Token diagram ──────────────────── */
+.token-diagram {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+}
+.token-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  text-align: center;
+}
+.token-box .label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--subtle); margin-bottom: 6px; }
+.token-box .value { font-family: var(--mono); font-size: 12px; color: var(--blue-dim); font-weight: 600; }
+.token-arrow { color: var(--subtle); font-size: 18px; text-align: center; }
+
+/* ── Comparison table ───────────────── */
+.compare-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 12.5px; }
+.compare-table th {
+  text-align: left;
+  padding: 8px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  font-family: var(--mono);
+}
+.compare-table td {
+  padding: 10px 12px;
+  border: 1px solid var(--border-2);
+  color: var(--muted);
+  vertical-align: top;
+  line-height: 1.6;
+}
+.compare-table tr:nth-child(odd) td { background: var(--surface); }
+.compare-table tr:nth-child(even) td { background: var(--bg); }
+.compare-table td strong { color: var(--ink); display: block; margin-bottom: 2px; }
+.col-correct td:last-child { color: var(--green); }
+.col-correct td:nth-child(2) { color: var(--red); }
+
+/* ── Cleanup block ──────────────────── */
+.cleanup {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--amber);
+  border-radius: 0 0 8px 8px;
+  padding: 18px 20px;
+  margin-top: 48px;
+}
+.cleanup-title { font-weight: 700; color: var(--amber); font-size: 13px; margin-bottom: 10px; }
+
+/* ── Summary matrix ─────────────────── */
+.matrix {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 16px 0;
+}
+.matrix-cell {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+}
+.matrix-cell .q { font-size: 11px; font-weight: 600; color: var(--subtle); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; font-family: var(--mono); }
+.matrix-cell .a { font-size: 13px; color: var(--ink); line-height: 1.5; }
+
+/* scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+hr.divider { border: none; border-top: 1px solid var(--border-2); margin: 40px 0; }
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- top bar -->
+<header class="topbar">
+  <div class="topbar-logo">
+    <div class="dot"></div>
+    SecureTechWithJKA — Portfolio Lab
+  </div>
+  <div class="topbar-meta">
+    <span class="tag tag-blue">SC-500</span>
+    <span class="tag tag-purple">Identity &amp; Access</span>
+    <span class="tag tag-green">Live Azure Tenant</span>
+    <span class="tag tag-amber">~35 min</span>
+  </div>
+</header>
+
+<!-- sidebar -->
+<nav class="sidebar">
+  <div class="sidebar-label">Lab Sections</div>
+  <a class="nav-item active" href="#scenario"><div class="nav-num">→</div>Scenario</a>
+  <hr class="nav-divider">
+  <a class="nav-item" href="#s1"><div class="nav-num">1</div>Disable user consent</a>
+  <a class="nav-item" href="#s2"><div class="nav-num">2</div>Register the app</a>
+  <a class="nav-item" href="#s3"><div class="nav-num">3</div>Add delegated permissions</a>
+  <a class="nav-item" href="#s4"><div class="nav-num">4</div>Observe the block</a>
+  <a class="nav-item" href="#s5"><div class="nav-num">5</div>Grant admin consent</a>
+  <a class="nav-item" href="#s6"><div class="nav-num">6</div>Verify with your own app</a>
+  <a class="nav-item" href="#s7"><div class="nav-num">7</div>Test wrong answers</a>
+  <hr class="nav-divider">
+  <a class="nav-item" href="#debrief"><div class="nav-num">★</div>Exam debrief</a>
+  <a class="nav-item" href="#cleanup"><div class="nav-num">⌫</div>Cleanup</a>
+</nav>
+
+<!-- main -->
+<main class="main">
+
+  <!-- Hero -->
+  <div class="hero" id="scenario">
+    <div class="hero-eyebrow">SC-500 · Manage Identity, Access &amp; Governance</div>
+    <h1 class="hero-title">Entra App Registration<br>&amp; Admin Consent</h1>
+    <p class="hero-desc">You will configure a real app registration in your Entra tenant, reproduce the consent-blocked state, then fix it the correct way — admin consent — and verify the result by signing in to your own app as a regular user. Every step maps to the knowledge the SC-500 exam tests.</p>
+    <div class="hero-meta">
+      <span class="tag tag-blue">App Registrations</span>
+      <span class="tag tag-blue">API Permissions</span>
+      <span class="tag tag-blue">Admin Consent</span>
+      <span class="tag tag-purple">Microsoft Graph</span>
+      <span class="tag tag-green">portal.azure.com</span>
+      <span class="tag tag-green">entra.microsoft.com</span>
+    </div>
+  </div>
+
+  <!-- Scenario -->
+  <div class="scenario">
+    <div class="scenario-title">What you are building</div>
+    <p>A web application called <strong>ReportsPortal</strong> needs to authenticate employees of your organisation and call Microsoft Graph on their behalf — reading their profile and calendar. Your tenant has user consent <strong>disabled</strong>.</p>
+    <p>Your job: register the app correctly, configure delegated Graph permissions, and make it so employees can sign in with <strong>zero consent prompt</strong> — without relaxing the tenant-wide consent policy.</p>
+    <p>This lab makes you touch every concept the SC-500 question tests: account type selection, delegated vs application permissions, the service principal, and why admin consent is the only correct path when user consent is off.</p>
+  </div>
+
+  <!-- ── SECTION 1 ─────────────────────────────────────── -->
+  <section class="section" id="s1">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Disable user consent in your tenant</h2>
+    </div>
+    <p class="section-goal">This creates the condition the exam question describes. You need to feel what it means to operate with user consent off before you can understand why admin consent is the fix.</p>
+
+    <div class="step">
+      <div class="step-bullet">1</div>
+      <div class="step-label">Open the Entra admin centre</div>
+      <div class="step-body">
+        Go to <strong>entra.microsoft.com</strong> — sign in with your Azure account that has at least Global Administrator or Privileged Role Administrator rights.
+        <div class="portal-path">
+          <span class="crumb">entra.microsoft.com</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-bullet">2</div>
+      <div class="step-label">Navigate to user consent settings</div>
+      <div class="step-body">
+        <div class="portal-path">
+          <span class="crumb">Identity</span><span class="sep"> › </span>
+          <span class="crumb">Applications</span><span class="sep"> › </span>
+          <span class="crumb">Enterprise applications</span><span class="sep"> › </span>
+          <span class="crumb">Consent and permissions</span><span class="sep"> › </span>
+          <span class="crumb">User consent settings</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-bullet">3</div>
+      <div class="step-label">Set user consent to "Do not allow user consent"</div>
+      <div class="step-body">
+        Under <strong>User consent for applications</strong>, select <strong>Do not allow user consent</strong>. Click Save.
+        <div class="callout why">
+          <div class="callout-icon">💡</div>
+          <div class="callout-body">
+            <div class="callout-title">Why this setting exists</div>
+            <p>By default, users can consent to apps asking for low-risk permissions. Most enterprises disable this entirely because a user granting an OAuth app access to their mailbox or files is a common phishing vector — attackers register a malicious app and trick users into consenting. Disabling user consent centralises approval with admins.</p>
+          </div>
+        </div>
+        <div class="callout exam">
+          <div class="callout-icon">🎯</div>
+          <div class="callout-body">
+            <div class="callout-title">Exam anchor</div>
+            <p>Every SC-500 question that mentions <strong>"user consent is disabled"</strong> is telling you: no user can approve permissions for any app. The only path forward is admin consent or a pre-authorised app (via app permissions + admin consent). Remember this setup — it's the premise of many identity questions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="evidence">
+      <div class="evidence-title">✓ Evidence to capture for your portfolio</div>
+      <ul>
+        <li>Screenshot of the consent settings page showing <strong>"Do not allow user consent"</strong> selected</li>
+        <li>Include the tenant name visible in the top-right corner of the portal</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── SECTION 2 ─────────────────────────────────────── -->
+  <section class="section" id="s2">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Register ReportsPortal as a single-tenant app</h2>
+    </div>
+    <p class="section-goal">You are creating the app's identity in Entra ID. The account type you choose here determines who can sign in — and it's the first decision the SC-500 question tests.</p>
+
+    <div class="step">
+      <div class="step-bullet">1</div>
+      <div class="step-label">Open App registrations</div>
+      <div class="step-body">
+        <div class="portal-path">
+          <span class="crumb">entra.microsoft.com</span><span class="sep"> › </span>
+          <span class="crumb">Identity</span><span class="sep"> › </span>
+          <span class="crumb">Applications</span><span class="sep"> › </span>
+          <span class="crumb">App registrations</span><span class="sep"> › </span>
+          <span class="crumb">+ New registration</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-bullet">2</div>
+      <div class="step-label">Fill in the registration form</div>
+      <div class="step-body">
+        <p style="margin-bottom:10px;">Fill in the fields as follows:</p>
+        <div class="cmd-block">
+          <div class="cmd-header"><span class="cmd-lang">form values</span></div>
+          <pre><span class="comment"># Name</span>
+<span class="string">ReportsPortal</span>
+
+<span class="comment"># Supported account types</span>
+<span class="keyword">Accounts in this organizational directory only</span>
+<span class="comment"># (single-tenant — the correct choice)</span>
+
+<span class="comment"># Redirect URI — add this for testing later</span>
+<span class="var">Platform:</span> <span class="string">Web</span>
+<span class="var">URI:</span>      <span class="string">https://oauth.pstmn.io/v1/callback</span>
+<span class="comment"># This is Postman's OAuth redirect — lets you
+# get a real token in section 6</span></pre>
+        </div>
+        Click <strong>Register</strong>.
+        <div class="callout why">
+          <div class="callout-icon">💡</div>
+          <div class="callout-body">
+            <div class="callout-title">Why single-tenant, and what the account type actually controls</div>
+            <p>The "Supported account types" field sets the <code>signInAudience</code> property on the app object. Single-tenant means only users in <em>your</em> Entra directory can authenticate. It also means the app's service principal only exists in your tenant.</p>
+            <p>Multi-tenant means users from <em>any</em> Entra ID organisation can sign in — and a service principal gets created in each org that consents. That's a completely different trust model. The scenario says "employees must be able to sign in" — that's internal users only, so single-tenant.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-bullet">3</div>
+      <div class="step-label">Note the key identifiers from the overview page</div>
+      <div class="step-body">
+        After registration, you land on the app overview. Copy these — you'll need them later.
+        <div class="cmd-block">
+          <div class="cmd-header"><span class="cmd-lang">values to copy</span></div>
+          <pre><span class="var">Application (client) ID</span>  → your-app-client-id
+<span class="var">Directory (tenant) ID</span>   → your-tenant-id
+<span class="var">Object ID</span>               → your-app-object-id</pre>
+        </div>
+        <div class="callout why">
+          <div class="callout-icon">💡</div>
+          <div class="callout-body">
+            <div class="callout-title">App registration vs service principal — don't confuse them</div>
+            <p>What you just created is the <strong>app registration</strong> — the app's definition, living in your home tenant. It's the blueprint.</p>
+            <p>The <strong>service principal</strong> is the runtime identity created when the app is used in a tenant. For your single-tenant app, a service principal was automatically created in your tenant when you registered. You can see it under <strong>Enterprise applications → ReportsPortal</strong>. This distinction matters on the SC-500 — especially for multi-tenant apps where each consuming tenant gets its own service principal.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="evidence">
+      <div class="evidence-title">✓ Evidence to capture</div>
+      <ul>
+        <li>Screenshot of the <strong>Overview</strong> tab of your new app registration showing the Client ID, Tenant ID, and <strong>Supported account types: My organization only</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── SECTION 3 ─────────────────────────────────────── -->
+  <section class="section" id="s3">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Add delegated Microsoft Graph permissions</h2>
+    </div>
+    <p class="section-goal">This is the permission type decision — the one the exam expects you to get right by understanding the difference between delegated and application permissions at the token level.</p>
+
+    <div class="step">
+      <div class="step-bullet">1</div>
+      <div class="step-label">Open API permissions for your app</div>
+      <div class="step-body">
+        <div class="portal-path">
+          <span class="crumb">App registrations</span><span class="sep"> › </span>
+          <span class="crumb">ReportsPortal</span><span class="sep"> › </span>
+          <span class="crumb">API permissions</span><span class="sep"> › </span>
+          <span class="crumb">+ Add a permission</span>
+        </div>
+        Select <strong>Microsoft Graph</strong>.
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-bullet">2</div>
+      <div class="step-label">Choose Delegated permissions — understand why before you click</div>
+      <div class="step-body">
+        You will see two options. Before you click, understand what each produces at the token level:
+
+        <table class="compare-table" style="margin-top:14px;">
+          <tr>
+            <th style="width:30%">Property</th>
+            <th>Delegated permissions</th>
+            <th>Application permissions</th>
+          </tr>
+          <tr>
+            <td><strong>Who is the caller?</strong></td>
+            <td>The signed-in user, via the app</td>
+            <td>The app itself — no user involved</td>
+          </tr>
+          <tr>
+            <td><strong>Token type</strong></td>
+            <td>Access token with user identity + granted scopes</td>
+            <td>Access token with app identity only</td>
+          </tr>
+          <tr>
+            <td><strong>Effective permissions</strong></td>
+            <td>Intersection of granted scopes and what the user themselves can do</td>
+            <td>Exactly the granted permissions — no user ceiling</td>
+          </tr>
+          <tr>
+            <td><strong>Use case</strong></td>
+            <td>User is present: web apps, mobile apps, interactive sign-in</td>
+            <td>No user: daemons, batch jobs, background services</td>
+          </tr>
+          <tr>
+            <td><strong>Consent required</strong></td>
+            <td>User consent OR admin consent</td>
+            <td>Admin consent always — no user consent option</td>
+          </tr>
+        </table>
+
+        The scenario says <em>"access Microsoft Graph resources on behalf of each signed-in employee"</em>. That phrase — <strong>on behalf of</strong> — is the SC-500 signal for delegated. Click <strong>Delegated permissions</strong>.
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-bullet">3</div>
+      <div class="step-label">Add these specific permissions</div>
+      <div class="step-body">
+        Search for and add the following:
+        <div class="cmd-block">
+          <div class="cmd-header"><span class="cmd-lang">delegated permissions to add</span></div>
+          <pre><span class="string">User.Read</span>       <span class="comment"># Sign in and read user profile (likely pre-added)</span>
+<span class="string">Calendars.Read</span>  <span class="comment"># Read user's calendars on their behalf</span></pre>
+        </div>
+        Click <strong>Add permissions</strong>.
+
+        <div class="callout why">
+          <div class="callout-icon">💡</div>
+          <div class="callout-body">
+            <div class="callout-title">What "not granted" means right now</div>
+            <p>After adding, you will see a yellow warning column: <strong>Status: Not granted for [your tenant]</strong>. This is the state you need to understand. The permissions are configured on the app — but nobody has approved them yet. With user consent disabled, no user can approve them either. Any employee who tries to sign in to ReportsPortal right now will hit a consent-required error screen.</p>
+            <p>This is exactly the blocked state you are about to fix.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="evidence">
+      <div class="evidence-title">✓ Evidence to capture</div>
+      <ul>
+        <li>Screenshot of the API permissions tab showing <strong>User.Read</strong> and <strong>Calendars.Read</strong> as Delegated, with status <strong>"Not granted for [tenant]"</strong></li>
+        <li>This is your "before" state — important for your portfolio writeup</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── SECTION 4 ─────────────────────────────────────── -->
+  <section class="section" id="s4">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Observe the consent block on ReportsPortal</h2>
+    </div>
+    <p class="section-goal">Don't skip this step. Seeing the error state before you fix it is what makes the fix meaningful. This is what your employees would hit.</p>
+
+    <div class="step">
+      <div class="step-bullet">1</div>
+      <div class="step-label">Build the sign-in URL for ReportsPortal itself</div>
+      <div class="step-body">
+        The test must use <strong>ReportsPortal's own client ID</strong>. Graph Explorer is a different Microsoft app with its own registration and its own consent, so it tells you nothing about ReportsPortal. Replace the two placeholders and keep the URL in a text file.
+        <div class="cmd-block">
+          <div class="cmd-header"><span class="cmd-lang">Authorize URL</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+          <pre>https://login.microsoftonline.com/&lt;tenant-id&gt;/oauth2/v2.0/authorize
+  ?client_id=&lt;ReportsPortal-client-id&gt;
+  &amp;response_type=code
+  &amp;redirect_uri=https%3A%2F%2Foauth.pstmn.io%2Fv1%2Fcallback
+  &amp;scope=openid%20User.Read%20Calendars.Read
+  &amp;state=lab1</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-bullet">2</div>
+      <div class="step-label">Open it in a private window as a non-admin user</div>
+      <div class="step-body">
+        Paste the URL into an InPrivate/incognito window and sign in with a regular user from your tenant. User consent is disabled, so the user cannot approve the permissions themselves.
+        <div class="callout warn">
+          <div class="callout-icon">⚠️</div>
+          <div class="callout-body">
+            <div class="callout-title">What you should see</div>
+            <p>A <strong>"Need admin approval"</strong> page for ReportsPortal. The underlying error is <code>AADSTS90094</code>: the app needs permission that only an admin can grant. Microsoft Learn lists this among the consent errors you can get when user consent is disabled at the tenant.</p>
+            <p><code>AADSTS65001</code> ("the user or administrator has not consented") is the related error you get when a request is non-interactive and no consent exists. Do not expect it on this interactive step.</p>
+            <p>Screenshot the page. It is exactly what an employee would hit.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="evidence">
+      <div class="evidence-title">✓ Evidence to capture</div>
+      <ul>
+        <li>Screenshot of the "Need admin approval" page (AADSTS90094) for ReportsPortal — the "before" state that motivates the fix</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── SECTION 5 ─────────────────────────────────────── -->
+  <section class="section" id="s5">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Grant admin consent — the correct fix</h2>
+    </div>
+    <p class="section-goal">This is the answer to the exam question. You are approving the delegated permissions on behalf of all users in the tenant — without changing the user consent policy.</p>
+
+    <div class="step">
+      <div class="step-bullet">1</div>
+      <div class="step-label">Go back to your app's API permissions</div>
+      <div class="step-body">
+        <div class="portal-path">
+          <span class="crumb">App registrations</span><span class="sep"> › </span>
+          <span class="crumb">ReportsPortal</span><span class="sep"> › </span>
+          <span class="crumb">API permissions</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-bullet">2</div>
+      <div class="step-label">Click "Grant admin consent for [your tenant]"</div>
+      <div class="step-body">
+        At the top of the permissions table you will see the button: <strong>Grant admin consent for [your-tenant-name]</strong>. Click it. Confirm in the dialog that appears.
+
+        <div class="callout why">
+          <div class="callout-icon">💡</div>
+          <div class="callout-body">
+            <div class="callout-title">What Entra just did under the hood</div>
+            <p>When you clicked that button, Entra created an <strong>OAuth 2.0 permission grant</strong> on the service principal of ReportsPortal. Specifically, it wrote a <code>oAuth2PermissionGrant</code> object to the Microsoft Graph with:</p>
+            <ul style="padding-left:16px;margin-top:6px;display:flex;flex-direction:column;gap:4px;">
+              <li><code>consentType: AllPrincipals</code> — applies to all users in the tenant</li>
+              <li><code>scope: "User.Read Calendars.Read"</code> — the specific scopes approved</li>
+              <li><code>principalId: null</code> — no individual user, it's tenant-wide</li>
+            </ul>
+            <p style="margin-top:8px;">From now on, when any employee signs in to ReportsPortal and Entra evaluates the consent, it finds an existing tenant-wide grant and issues the token — no prompt.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-bullet">3</div>
+      <div class="step-label">Confirm the status column changed</div>
+      <div class="step-body">
+        The <strong>Status</strong> column for both permissions should now show a green checkmark: <strong>Granted for [your tenant]</strong>.
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-bullet">4</div>
+      <div class="step-label">Verify the grant via Microsoft Graph API (PowerShell)</div>
+      <div class="step-body">
+        This is the practitioner step — you are reading the actual permission grant object from the API, not just trusting the portal UI.
+        <div class="cmd-block">
+          <div class="cmd-header">
+            <span class="cmd-lang">powershell · Microsoft Graph SDK</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><span class="comment"># Install if needed</span>
+<span class="keyword">Install-Module</span> Microsoft.Graph -Scope CurrentUser
+
+<span class="comment"># Connect with the right scope</span>
+<span class="keyword">Connect-MgGraph</span> -Scopes <span class="string">"Application.Read.All"</span>, <span class="string">"DelegatedPermissionGrant.ReadWrite.All"</span>
+
+<span class="comment"># Get the service principal for ReportsPortal</span>
+<span class="var">$sp</span> = <span class="keyword">Get-MgServicePrincipal</span> -Filter <span class="string">"displayName eq 'ReportsPortal'"</span>
+
+<span class="comment"># List all OAuth2 permission grants on this service principal</span>
+<span class="keyword">Get-MgServicePrincipalOauth2PermissionGrant</span> -ServicePrincipalId <span class="var">$sp</span>.Id |
+  Select-Object ConsentType, Scope, PrincipalId |
+  Format-List</pre>
+        </div>
+        <p style="color:var(--muted);margin-top:8px;">You should see:</p>
+        <div class="cmd-block">
+          <div class="cmd-header"><span class="cmd-lang">expected output</span></div>
+          <pre>ConsentType : <span class="string">AllPrincipals</span>
+Scope       : <span class="string">User.Read Calendars.Read</span>
+PrincipalId :</pre>
+        </div>
+        <div class="callout why">
+          <div class="callout-icon">💡</div>
+          <div class="callout-body">
+            <div class="callout-title">ConsentType: AllPrincipals — what it means</div>
+            <p><code>AllPrincipals</code> confirms this is tenant-wide admin consent — it applies to every user. If a user had individually consented, you would see <code>Principal</code> with their object ID in <code>PrincipalId</code>. That per-user consent model is what gets created when user consent IS enabled and a user approves a low-risk permission.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="evidence">
+      <div class="evidence-title">✓ Evidence to capture</div>
+      <ul>
+        <li>Screenshot of the API permissions page showing <strong>green checkmarks — "Granted for [tenant]"</strong> on both permissions</li>
+        <li>PowerShell output showing <strong>ConsentType: AllPrincipals</strong> — this is the strongest portfolio evidence because it shows you understand what happened at the API level, not just the UI</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── SECTION 6 ─────────────────────────────────────── -->
+  <section class="section" id="s6">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2 class="section-title">Verify with ReportsPortal — no consent prompt</h2>
+    </div>
+    <p class="section-goal">Close the loop. Sign in as a regular user and call the Graph endpoints your app would call — you should get data back with no consent screen.</p>
+
+    <div class="step">
+      <div class="step-bullet">1</div>
+      <div class="step-label">Create a lab-only client secret</div>
+      <div class="step-body">
+        Entra admin center → App registrations → ReportsPortal → <strong>Certificates &amp; secrets</strong> → New client secret, 1 day expiry. Copy the value now. Delete it in the cleanup section. Never commit it anywhere.
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-bullet">2</div>
+      <div class="step-label">Repeat the same sign-in URL as the non-admin user</div>
+      <div class="step-body">
+        Open the Section 4 URL in a fresh private window with the same regular user. This time there is <strong>no consent prompt</strong>. The browser lands on the redirect page with <code>?code=...</code> in the address bar. Copy the code value. That absence of a prompt is admin consent working.
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-bullet">3</div>
+      <div class="step-label">Exchange the code for tokens and call Graph</div>
+      <div class="step-body">
+        <div class="cmd-block">
+          <div class="cmd-header"><span class="cmd-lang">bash</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+          <pre>curl -s -X POST "https://login.microsoftonline.com/&lt;tenant-id&gt;/oauth2/v2.0/token" \
+  -d "client_id=&lt;ReportsPortal-client-id&gt;" \
+  -d "client_secret=&lt;lab-secret&gt;" \
+  -d "grant_type=authorization_code" \
+  -d "code=&lt;code-from-step-2&gt;" \
+  -d "redirect_uri=https://oauth.pstmn.io/v1/callback" \
+  -d "scope=User.Read Calendars.Read"
+# then:
+curl -s -H "Authorization: Bearer &lt;access_token&gt;" https://graph.microsoft.com/v1.0/me
+curl -s -H "Authorization: Bearer &lt;access_token&gt;" https://graph.microsoft.com/v1.0/me/calendars</pre>
+        </div>
+        Both calls return 200 with data for the signed-in user. The app acted on behalf of the user, with no consent screen.
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-bullet">4</div>
+      <div class="step-label">Inspect the access token to see what's inside</div>
+      <div class="step-body">
+        Copy the <code>access_token</code> from the token response and paste it into <strong>jwt.ms</strong> to decode the claims. Use a lab tenant only, since the token is a live credential for about an hour.
+        <div class="portal-path">
+          <span class="crumb">jwt.ms</span><span class="sep"> → </span>
+          <span class="crumb">paste your token</span>
+        </div>
+        Look for these claims:
+        <div class="cmd-block">
+          <div class="cmd-header"><span class="cmd-lang">jwt claims — what to look for</span></div>
+          <pre><span class="string">"scp"</span>: <span class="string">"Calendars.Read User.Read"</span>   <span class="comment"># granted scopes (delegated)</span>
+<span class="string">"oid"</span>: <span class="string">"&lt;user-object-id&gt;"</span>          <span class="comment"># the signed-in user's identity</span>
+<span class="string">"upn"</span>: <span class="string">"user@yourtenant.com"</span>       <span class="comment"># user principal name</span>
+<span class="string">"tid"</span>: <span class="string">"&lt;your-tenant-id&gt;"</span>          <span class="comment"># tenant ID</span>
+<span class="string">"appid"</span>: <span class="string">"&lt;client-id&gt;"</span>            <span class="comment"># ReportsPortal's client ID (v1 token; v2 tokens use "azp")</span></pre>
+        </div>
+        <div class="callout why">
+          <div class="callout-icon">💡</div>
+          <div class="callout-body">
+            <div class="callout-title">This is what "delegated" means in a token</div>
+            <p>The <code>scp</code> claim (scope) confirms delegated permissions. The <code>oid</code> and <code>upn</code> confirm the signed-in user's identity is embedded in the token. The app calls Graph with this token — Graph sees both the app's identity (<code>appid</code>/<code>azp</code>) AND the user's identity (<code>oid</code>/<code>upn</code>) and enforces the user's own data boundary.</p>
+            <p>If this were an application permission token, there would be no <code>scp</code> claim. Instead you would see a <code>roles</code> claim. And there would be no <code>upn</code> — because there is no user.</p>
+          </div>
+        </div>
+
+        <div class="token-diagram">
+          <div class="token-box">
+            <div class="label">Delegated token</div>
+            <div class="value">scp: User.Read<br>oid: user-guid<br>upn: user@tenant</div>
+          </div>
+          <div class="token-arrow">vs</div>
+          <div class="token-box">
+            <div class="label">App-only token</div>
+            <div class="value">roles: User.Read.All<br>(no oid, no upn)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="evidence">
+      <div class="evidence-title">✓ Evidence to capture</div>
+      <ul>
+        <li>Screenshot of a <strong>200 response from /me/calendars</strong> using a ReportsPortal token, signed in as a non-admin user, no consent prompt</li>
+        <li>Screenshot of <strong>jwt.ms showing the decoded token</strong> with the <code>scp</code> claim containing <code>Calendars.Read User.Read</code> and the <code>upn</code> of the signed-in user</li>
+        <li>These two screenshots together prove you understand the full flow at token level</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── SECTION 7 ─────────────────────────────────────── -->
+  <section class="section" id="s7">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2 class="section-title">Test the wrong answers — understand why they fail</h2>
+    </div>
+    <p class="section-goal">The SC-500 tests whether you can rule out plausible-sounding wrong answers. Do these checks so you understand the failure mode of each distractor, not just that they're wrong.</p>
+
+    <div class="step">
+      <div class="step-bullet">A</div>
+      <div class="step-label">Wrong answer 1 — Re-enable user consent and see what it breaks</div>
+      <div class="step-body">
+        Go back to the user consent settings and temporarily set it to <strong>Allow user consent</strong>. Then go back and set it to off again.
+        <div class="callout danger">
+          <div class="callout-icon">🚫</div>
+          <div class="callout-body">
+            <div class="callout-title">Why this is wrong</div>
+            <p>Re-enabling user consent <em>does</em> unblock the user — but it unblocks every user for every app across the entire tenant. You've removed a governance control that exists to prevent users from granting OAuth access to malicious apps.</p>
+            <p>The admin consent approach is scoped: you approved <em>these specific permissions</em> for <em>this specific app</em>. User consent is tenant-wide and ungoverned. These are not equivalent solutions — one is a targeted fix, one is removing a security control.</p>
+            <p>On the SC-500: "Do not allow user consent" + "employees must sign in without a prompt" = admin consent is the answer. Always.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-bullet">B</div>
+      <div class="step-label">Wrong answer 2 — Try adding a Managed Identity and observe what happens</div>
+      <div class="step-body">
+        Go to your app registration. Notice: there is no option to assign a Managed Identity here. Managed Identities are assigned to <strong>Azure resources</strong> — App Service, VMs, Functions — not to app registrations.
+        <div class="callout danger">
+          <div class="callout-icon">🚫</div>
+          <div class="callout-body">
+            <div class="callout-title">Why Managed Identity is the wrong answer</div>
+            <p>Managed Identity eliminates the need for credentials when an Azure resource authenticates to another Azure service. For example: an App Service calling Key Vault without storing a secret. It is a <strong>machine-to-machine, no-user-in-the-loop</strong> authentication pattern.</p>
+            <p>It does not handle user sign-in. It does not work with delegated permissions. It does not resolve a consent prompt. It solves a completely different problem in a completely different layer.</p>
+            <p>The distractor works because "assign an identity to the app" sounds vaguely relevant. The exam tests whether you know the actual scope of what Managed Identity does.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-bullet">C</div>
+      <div class="step-label">Wrong answer 3 — Register as multi-tenant and see what changes</div>
+      <div class="step-body">
+        Go to your app registration → Authentication → change Supported account types to multi-tenant. Observe that this changes the <code>signInAudience</code> in the manifest to <code>AzureADMultipleOrgs</code>. Then change it back.
+        <div class="callout danger">
+          <div class="callout-icon">🚫</div>
+          <div class="callout-body">
+            <div class="callout-title">Why multi-tenant doesn't solve the consent problem</div>
+            <p>Making the app multi-tenant does not grant any consent. It changes who is <em>eligible</em> to sign in — not whether they can get past the consent prompt. In a multi-tenant app, each external tenant that tries to use your app still needs to consent (either their users, or their admins).</p>
+            <p>And it actively makes things worse for your scenario: you are now exposing the app to users from other organisations — which is a trust boundary expansion that the scenario never asked for.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── DEBRIEF ─────────────────────────────────────────── -->
+  <section class="section" id="debrief">
+    <div class="section-header">
+      <span class="section-num">★</span>
+      <h2 class="section-title">SC-500 exam debrief</h2>
+    </div>
+    <p class="section-goal">Map what you just did back to the exam question — and lock in the mental models that make this knowledge transferable.</p>
+
+    <div class="callout exam">
+      <div class="callout-icon">🎯</div>
+      <div class="callout-body">
+        <div class="callout-title">The question, restated in the language you now understand</div>
+        <p>The question gives you: user consent disabled + single-tenant app + delegated Graph permissions + employees need to sign in without a prompt. It asks what configuration to use.</p>
+        <p>You now know the answer is admin consent because: (a) the token requires user identity, so delegated permissions are correct; (b) user consent is off, so users cannot approve those permissions themselves; (c) admin consent creates an <code>AllPrincipals</code> grant that pre-approves the permissions for every user; (d) the user consent policy stays disabled — you worked within it, not around it.</p>
+      </div>
+    </div>
+
+    <div class="matrix">
+      <div class="matrix-cell">
+        <div class="q">Trigger phrase on exam</div>
+        <div class="a">"on behalf of each signed-in user" → <strong>delegated permissions</strong></div>
+      </div>
+      <div class="matrix-cell">
+        <div class="q">Trigger phrase on exam</div>
+        <div class="a">"user consent is disabled" → <strong>admin consent is the only path</strong></div>
+      </div>
+      <div class="matrix-cell">
+        <div class="q">Token claim: delegated</div>
+        <div class="a"><code>scp</code> with scopes + <code>oid</code>/<code>upn</code> with user identity</div>
+      </div>
+      <div class="matrix-cell">
+        <div class="q">Token claim: application</div>
+        <div class="a"><code>roles</code> with permissions. No <code>upn</code>. No user in the token.</div>
+      </div>
+      <div class="matrix-cell">
+        <div class="q">App registration vs service principal</div>
+        <div class="a">Registration = blueprint (home tenant). Service principal = runtime identity (each tenant that uses the app).</div>
+      </div>
+      <div class="matrix-cell">
+        <div class="q">ConsentType: AllPrincipals</div>
+        <div class="a">Admin consent — applies to all users. No per-user prompt ever.</div>
+      </div>
+    </div>
+
+    <div class="callout exam" style="margin-top:20px;">
+      <div class="callout-icon">📌</div>
+      <div class="callout-body">
+        <div class="callout-title">Common exam trap to watch for</div>
+        <p>Some SC-500 questions will describe the same scenario but phrase the permission type differently — "the application must read all users' calendars without a signed-in user." That phrasing flips the answer: no user present = application permissions + admin consent. The <em>presence or absence of a signed-in user</em> is the deciding factor, not the word "consent."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CLEANUP ─────────────────────────────────────────── -->
+  <div class="cleanup" id="cleanup">
+    <div class="cleanup-title">⚠️ Cleanup — do this after the lab</div>
+    <p style="color:var(--muted);margin-bottom:14px;">Remove all resources you created so your tenant is clean. This is also good practice — documenting cleanup is part of a professional portfolio lab.</p>
+
+    <div class="cmd-block">
+      <div class="cmd-header">
+        <span class="cmd-lang">powershell · cleanup</span>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre><span class="comment"># Connect</span>
+<span class="keyword">Connect-MgGraph</span> -Scopes <span class="string">"Application.ReadWrite.All"</span>
+
+<span class="comment"># Find the app</span>
+<span class="var">$app</span> = <span class="keyword">Get-MgApplication</span> -Filter <span class="string">"displayName eq 'ReportsPortal'"</span>
+
+<span class="comment"># Delete the app registration
+# (this also removes its service principal and permission grants)</span>
+<span class="keyword">Remove-MgApplication</span> -ApplicationId <span class="var">$app</span>.Id
+
+<span class="comment"># Restore user consent settings if you changed them</span>
+<span class="comment"># Go to: entra.microsoft.com → Identity → Applications →
+# Enterprise applications → Consent and permissions →
+# User consent settings → restore your original setting</span></pre>
+    </div>
+
+    <div class="callout warn" style="margin-top:16px;">
+      <div class="callout-icon">⚠️</div>
+      <div class="callout-body">
+        <div class="callout-title">Restore the user consent setting</div>
+        <p>If your tenant had user consent enabled before this lab and you disabled it, go back and re-enable it. The PowerShell above does not restore consent settings — do that manually in the Entra portal.</p>
+      </div>
+    </div>
+  </div>
+
+</main>
+</div>
+
+<script>
+// ── Copy button ───────────────────────────────────────
+function copyCode(btn) {
+  const pre = btn.closest('.cmd-block').querySelector('pre');
+  const text = pre.innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copied';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+
+// ── Active nav on scroll ──────────────────────────────
+const sections = document.querySelectorAll('section[id], div[id="cleanup"], div[id="debrief"]');
+const navItems = document.querySelectorAll('.nav-item[href^="#"]');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navItems.forEach(n => n.classList.remove('active'));
+      const active = document.querySelector(`.nav-item[href="#${entry.target.id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { threshold: 0.25, rootMargin: '-52px 0px -40% 0px' });
+
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
