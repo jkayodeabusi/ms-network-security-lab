@@ -6,9 +6,9 @@ guest access, shadow AI discovery and session control, built as one solution.** 
 - [Click-through guide](guide/click-through.md)
 - [Break it](break-it.md)
 
-**Status: base deploy and Standard preset run live on 2026-12-30.** `verify.ps1` gives 13 PASS, 2 FAIL, 1 WARN, 5 MANUAL
-([output](evidence/live-10-practice-phish-english.txt)). The two FAILs are whole-tenant settings not changed yet: "Anyone" links and guest
-invites. Both need `-Enforce`.
+**Status: deployed live on 2026-12-30, with the Standard preset and the whole-tenant settings on.** `verify.ps1` gives
+15 PASS, 0 FAIL, 1 WARN, 5 MANUAL ([output](evidence/live-16-whole-tenant-settings.txt)). The WARN is Conditional Access, which stays
+report-only.
 
 A mail sent as the CFO from an outside address was quarantined by *T1-22 Protect the CFO*
 ([evidence](evidence/live-04-test-mail-cfo-caught.txt)).
@@ -23,11 +23,17 @@ and Payroll reported it. Payroll also reported the fake CFO mail, which started 
 which were approved by hand and completed ([evidence](evidence/live-15-soft-delete-approved.txt)). The first one was in Swedish, so it was cancelled and
 replaced ([first run](evidence/live-09-practice-phish-first-run.txt), [replacement](evidence/live-10-practice-phish-english.txt)).
 
-The made-up traffic log is uploaded to Cloud Discovery, and its report is still processing
-([evidence](evidence/live-13-cloud-discovery-upload.txt)).
+The made-up traffic log gave a report with 20 apps, 11 of them generative AI ([evidence](evidence/live-18-cloud-discovery-ready.txt)).
+Teams no longer accepts new chats from personal accounts ([evidence](evidence/live-17-teams-external-access.txt)).
 
-Not run live yet: `-Enforce`, the other portal-only steps, and teardown.
-Guide Steps 1 to 5 have their screenshots, and Step 7 has some. The architecture pack is still to do.
+Not done live:
+
+- **Tagging an app** (Step 8). Tags apply to the whole tenant, so the guide shows the menu only.
+- **The session policy** (Step 9). Defender refuses to create one while Conditional Access is report-only
+  ([evidence](evidence/live-19-session-policy-refused.txt)).
+- **Teardown.** So far it has only had a dry run (`-WhatIf`).
+
+The guide has its screenshots. The architecture pack is still to do.
 
 > **COST / LICENCE**
 > - Run in a **dev or trial tenant**. Mail policies reach only the lab's two groups. Three settings change the **whole tenant**,
@@ -86,11 +92,11 @@ Copy-Item .\scripts\config.local.example.psd1 .\scripts\config.local.psd1
 # 5. Send the practice phish, and make the sample traffic log for guide Step 7
 .\scripts\deploy.ps1 -LaunchSimulation
 .\scripts\make-sample-log.ps1
-# 6. Whole-tenant settings (guide Step 6). Not run live yet
+# 6. Whole-tenant settings (guide Step 6)
 .\scripts\deploy.ps1 -Enforce
 # 7. After the test mails (break-it.md), see where they went
 .\scripts\check-mail.ps1
-# 8. Clean up. Not run live yet
+# 8. Clean up. Not run live yet, only with -WhatIf
 .\scripts\teardown.ps1
 ```
 
@@ -113,8 +119,8 @@ Expect two sign-ins per run. The Graph and Exchange Online modules can't share o
 
 ## What isn't enforced, on purpose
 
-- **Conditional Access is report-only**, so no browser session goes to Defender for Cloud Apps, and the session policy in Step 9 has
-  nothing to act on. To see it work, turn the policy on for the test group only.
+- **Conditional Access is report-only**, so no browser session goes to Defender for Cloud Apps, and Defender won't let you create
+  the session policy in Step 9. To see it work, turn the policy on for the test group only.
 - **App blocking** needs a device in Defender for Endpoint. This lab tags apps and stops there.
 
 ## Test it offline

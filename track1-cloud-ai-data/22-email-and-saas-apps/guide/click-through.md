@@ -2,8 +2,8 @@
 
 Same end state as the scripts, step for step. When you're done, run `scripts/verify.ps1`.
 
-> **Run in a dev or trial tenant.** Portal paths come from Microsoft Learn, checked on 2026-12-30. **Steps 1 to 5 have
-> their screenshots and Step 7 has some. The rest are still pending,** and each one names the shots it needs. Paths marked *(check live)* weren't confirmed on a page.
+> **Run in a dev or trial tenant.** Portal paths come from Microsoft Learn, checked on 2026-12-30. **Every step has its
+> screenshots.** Two things weren't done live: tagging an app (Step 8) and creating the session policy (Step 9).
 
 **Before you start:** run `scripts/deploy.ps1` once. It makes four fictional people and two groups: *T1-22 Finance desk* and *T1-22 Office
 staff*. By hand: create them in the Microsoft 365 admin center, give each person an E5 licence, and make both groups mail-enabled
@@ -127,18 +127,31 @@ The report updates every 10 to 15 minutes at first, so a click or a report doesn
 *Code: `deploy.ps1 -Enforce`. Write down the old values first.*
 
 1. SharePoint admin center > **Policies > Sharing**. Move SharePoint and OneDrive from **Anyone** to **New and existing guests**.
-2. Entra admin center > **External Identities > External collaboration settings** *(check live)*. Guest invites: only admins and people in
-   the guest inviter role.
-3. On the same menu, open **Cross-tenant access settings** and read the defaults *(check live)*. B2B collaboration is open both ways. Change
+
+   ![SharePoint and OneDrive sharing set to New and existing guests](img/t1-22-step-06-sharing.png)
+
+2. Entra admin center > **External Identities > External collaboration settings**. Under **Guest invite restrictions**, pick
+   **Only users assigned to specific admin roles can invite guest users**.
+
+   ![Guest invites limited to specific admin roles](img/t1-22-step-06-invites.png)
+
+3. On the same menu, open **Cross-tenant access settings** and read the **Default settings** tab. B2B collaboration is open both ways. Change
    it per partner, not here.
-4. Teams admin center > **Users > External access** *(check live)*. Stop personal accounts from starting a chat. The matching command, if you
-   have the MicrosoftTeams module:
+
+   ![Cross-tenant defaults: B2B collaboration allowed, B2B direct connect blocked](img/t1-22-step-06-cross-tenant.png)
+
+4. Teams admin center > **Users > External access > Organization settings**. Clear **People in my org can join external meetings and
+   receive new chats from users who have unmanaged Microsoft accounts**, then **Save**.
+
+   ![Teams external access before the change: new chats from unmanaged accounts allowed](img/t1-22-step-06-teams-before.png)
+
+   The matching command, if you have the MicrosoftTeams module:
 
 ```powershell
 Set-CsTenantFederationConfiguration -AllowTeamsConsumer $true -AllowTeamsConsumerInbound $false
 ```
 
-Shots: `t1-22-step-06-sharing.png`, `t1-22-step-06-invites.png`, `t1-22-step-06-cross-tenant.png`, `t1-22-step-06-teams.png`
+![Teams external access after the change: new chats from unmanaged accounts off](img/t1-22-step-06-teams.png)
 
 ## Step 7 · Find the apps people really use
 
@@ -155,7 +168,11 @@ Shots: `t1-22-step-06-sharing.png`, `t1-22-step-06-invites.png`, `t1-22-step-06-
 
 ![The snapshot report listed as processing](img/t1-22-step-07-processing.png)
 
-Shots still to take: `t1-22-step-07-dashboard.png`, `t1-22-step-07-generative-ai.png`
+![The snapshot report is ready](img/t1-22-step-07-ready.png)
+
+![Dashboard of the made-up traffic: 20 apps, with generative AI on top](img/t1-22-step-07-dashboard.png)
+
+![Generative AI apps sorted by risk score; a low score means more risk](img/t1-22-step-07-generative-ai.png)
 
 ## Step 8 · Decide, app by app
 
@@ -168,7 +185,9 @@ Shots still to take: `t1-22-step-07-dashboard.png`, `t1-22-step-07-generative-ai
 
 Tags apply to the whole tenant. Write down what you tagged, so you can clear it.
 
-Shots: `t1-22-step-08-risk.png`, `t1-22-step-08-tag.png`
+![One app's risk details](img/t1-22-step-08-risk.png)
+
+![The tag menu. No app was tagged in the live run](img/t1-22-step-08-tag.png)
 
 ## Step 9 · Control the session
 
@@ -178,12 +197,15 @@ Shots: `t1-22-step-08-risk.png`, `t1-22-step-08-tag.png`
    Browser. **Session > Use Conditional Access App Control > Use custom policy**. State: **Report-only**.
 2. Defender portal > **Cloud Apps > Policies > Policy management > Conditional Access > Create policy > Session policy**. Name: *T1-22
    Watch downloads*. Session control type: **Monitor only**.
-3. While Step 9.1 is report-only, no session comes through. That's expected.
+3. While Step 9.1 is report-only, Defender keeps the form in step 2 greyed out: *You don't have any apps deployed with Conditional Access
+   App Control*. To go further, turn the policy on for the test group only and sign in to SharePoint as the office test user. Not done in the live run.
 
-Shots: `t1-22-step-09-conditional-access.png`, `t1-22-step-09-session-policy.png`
+![The Conditional Access policy, report-only](img/t1-22-step-09-conditional-access.png)
+
+![Session policy form greyed out: no app deployed yet](img/t1-22-step-09-session-policy.png)
 
 ## Check, then clean up
 
-1. `scripts/verify.ps1`. Shot: `t1-22-verify.png`
+1. `scripts/verify.ps1` ([last output](../evidence/live-16-whole-tenant-settings.txt))
 2. `scripts/teardown.ps1`.
 3. By hand: delete the snapshot report, clear the app tags, delete the session policy, and put Teams external access back.

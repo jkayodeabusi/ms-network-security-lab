@@ -1,0 +1,4 @@
+# T1·22 Step 6, Teams external access (portal) · 2026-12-30
+Before:  people could join meetings hosted by unmanaged (personal) Microsoft accounts and receive new chats from them.
+After:   that box is cleared, saved and confirmed, and still cleared after a reload. Microsoft says it can take time to apply.
+Not tested: no personal account tried to start a chat.

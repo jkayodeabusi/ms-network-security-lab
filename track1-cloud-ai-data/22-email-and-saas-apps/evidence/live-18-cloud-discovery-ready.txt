@@ -1,0 +1,4 @@
+# T1·22 Step 7, Cloud Discovery snapshot · 2026-12-30
+Status Ready within about an hour of the upload. 20 apps, 18 users, 18 IP addresses, 930 MB. All of it is the made-up sample log.
+Generative AI: 11 apps, 492 MB. Microsoft's risk scores there run from 10 (Gemini) down to 5 (Midjourney, Deepseek). Low scores are the riskier ones.
+Step 8: opened the tag menu and one app's risk details. No app was tagged, because tags apply to the whole tenant.

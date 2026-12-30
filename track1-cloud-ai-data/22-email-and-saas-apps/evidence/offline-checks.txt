@@ -1,4 +1,4 @@
-# . offline checks · 2026-12-30T20:59Z · Node v24.16.0
+# . offline checks · 2026-12-30T21:20Z · Node v24.16.0
 ## YAML / JSON parse (PyYAML 6.0.4)
 yaml/json failures: 0
 ## PowerShell parse (Windows PowerShell 5.1.26100.10248 parser)

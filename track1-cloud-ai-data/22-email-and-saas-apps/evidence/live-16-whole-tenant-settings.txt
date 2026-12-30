@@ -1,0 +1,6 @@
+# T1·22 Step 6, whole-tenant settings · 2026-12-30 · deploy.ps1 -Enforce, then verify.ps1
+Before:  sharing = externalUserAndGuestSharing, guest invites = everyone (saved for teardown.ps1)
+After:   sharing = externalUserSharingOnly, guest invites = adminsAndGuestInviters
+Safe Attachments for SharePoint, OneDrive and Teams was already on, so the script left it alone.
+Read back: 15 PASS, 0 FAIL, 1 WARN (Conditional Access is report-only), 5 MANUAL. Both portals show the new values.
+Not changed: cross-tenant access defaults, and Teams chats from personal accounts (still allowed).

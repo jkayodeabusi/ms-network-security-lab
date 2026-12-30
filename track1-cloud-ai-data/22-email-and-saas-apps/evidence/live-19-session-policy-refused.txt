@@ -1,0 +1,3 @@
+# T1·22 Step 9, session policy · 2026-12-30
+Defender kept the session policy form greyed out: "You don't have any apps deployed with Conditional Access App Control."
+The Conditional Access policy exists but is report-only, so no app has been sent through Defender. The session policy was NOT created.
