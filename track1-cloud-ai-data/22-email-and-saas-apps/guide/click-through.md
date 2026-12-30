@@ -2,8 +2,8 @@
 
 Same end state as the scripts, step for step. When you're done, run `scripts/verify.ps1`.
 
-> **Run in a dev or trial tenant.** Portal paths come from Microsoft Learn, checked on 2026-12-30. **Step 1 has its
-> screenshots and Step 2 has some. The rest are still pending,** and each one names the shots it needs. Paths marked *(check live)* weren't confirmed on a page.
+> **Run in a dev or trial tenant.** Portal paths come from Microsoft Learn, checked on 2026-12-30. **Steps 1 to 5 have
+> their screenshots and Step 7 has some. The rest are still pending,** and each one names the shots it needs. Paths marked *(check live)* weren't confirmed on a page.
 
 **Before you start:** run `scripts/deploy.ps1` once. It makes four fictional people and two groups: *T1-22 Finance desk* and *T1-22 Office
 staff*. By hand: create them in the Microsoft 365 admin center, give each person an E5 licence, and make both groups mail-enabled
@@ -45,9 +45,15 @@ settings live under **Cloud apps**.
 2. **Users, groups, and domains > Groups:** *T1-22 Finance desk*. These are the people who **receive** the mail.
 3. Phishing threshold: **3 - More aggressive**.
 4. Tick **Enable users to protect**, open **Manage sender(s)**, and add *Morgan Ellery*. This is the person being **copied**.
+
+   ![Protected senders list with Morgan Ellery](img/t1-22-step-02-users-to-protect.png)
 5. Tick **Enable domains to protect** and **Include domains I own**. Keep mailbox intelligence on, and turn on **Enable intelligence for
    impersonation protection**.
 6. Actions: **Quarantine the message** for users and for domains, **Junk Email** for mailbox intelligence. Turn on the safety tips.
+
+   ![User and domain impersonation set to quarantine](img/t1-22-step-02-actions.png)
+
+   ![Mailbox intelligence set to Junk Email, safety tips on](img/t1-22-step-02-actions-tips.png)
 7. Submit. After the test mail ([break-it.md](../break-it.md), test 1), open **Quarantine** and select the mail. *Policy name* is our policy,
    and *Detection technologies* says **Impersonation user**.
 
@@ -56,18 +62,20 @@ settings live under **Cloud apps**.
 
    ![Impersonation insight: Morgan Ellery impersonated in the display name](img/t1-22-step-02-insight.png)
 
-Shots still to take: `t1-22-step-02-users-to-protect.png`, `t1-22-step-02-actions.png`
-
 ## Step 3 · Links and files
 
 *Code: `deploy.ps1`, Step 3*
 
 1. **Threat policies > Safe Links > Create**. Name: *T1-22 Safe Links*. Group: the finance desk. Turn it on for email, Teams and Office.
    Clear **Let users click through to the original URL**. The portal ticks it for you.
+
+   ![Safe Links: click through to the original URL is off](img/t1-22-step-03-safe-links.png)
 2. **Threat policies > Safe Attachments > Create**. Name: *T1-22 Safe Attachments*. Same group. Response: **Block**.
+
+   ![Safe Attachments: detection response Block](img/t1-22-step-03-safe-attachments.png)
 3. *Whole tenant:* on the Safe Attachments page, **Global settings** > turn on Defender for Office 365 for SharePoint, OneDrive and Teams.
 
-Shots: `t1-22-step-03-safe-links.png`, `t1-22-step-03-safe-attachments.png`, `t1-22-step-03-global-settings.png`
+   ![Global settings: file protection on for SharePoint, OneDrive and Teams](img/t1-22-step-03-global-settings.png)
 
 ## Step 4 · Report it, and let a person decide
 

@@ -6,8 +6,8 @@ guest access, shadow AI discovery and session control, built as one solution.** 
 - [Click-through guide](guide/click-through.md)
 - [Break it](break-it.md)
 
-**Status: base deploy and Standard preset run live on 2026-12-30.** `verify.ps1` gives 12 PASS, 2 FAIL, 1 WARN, 6 MANUAL
-([output](evidence/live-02-after-preset.txt)). The two FAILs are whole-tenant settings not changed yet: "Anyone" links and guest
+**Status: base deploy and Standard preset run live on 2026-12-30.** `verify.ps1` gives 13 PASS, 2 FAIL, 1 WARN, 5 MANUAL
+([output](evidence/live-10-practice-phish-english.txt)). The two FAILs are whole-tenant settings not changed yet: "Anyone" links and guest
 invites. Both need `-Enforce`.
 
 A mail sent as the CFO from an outside address was quarantined by *T1-22 Protect the CFO*
@@ -27,7 +27,7 @@ The made-up traffic log is uploaded to Cloud Discovery, and its report is still 
 ([evidence](evidence/live-13-cloud-discovery-upload.txt)).
 
 Not run live yet: `-Enforce`, the other portal-only steps, and teardown.
-Guide Step 1 has its screenshots, and Step 2 has some. The architecture pack is still to do.
+Guide Steps 1 to 5 have their screenshots, and Step 7 has some. The architecture pack is still to do.
 
 > **COST / LICENCE**
 > - Run in a **dev or trial tenant**. Mail policies reach only the lab's two groups. Three settings change the **whole tenant**,
@@ -67,20 +67,45 @@ So: **who is really writing to us, and where is our data going?**
 - **The Unsanctioned tag blocks nothing by itself.** Something has to enforce it: Defender for Endpoint, a supported web gateway,
   or a block script on your firewall.
 
-## Run it
+## Build it again from zero
+
+You need a dev or trial tenant with the licences above, and an admin account (roles are listed at the top of `deploy.ps1`).
+There's no Bicep, because nothing here is an Azure resource. The PowerShell scripts are the lab's infrastructure as code.
 
 ```powershell
-# 1. Create scripts/config.local.psd1 (git-ignored): TenantId, UpnSuffix, OperatorUpn, and LicenseSku if yours isn't SPE_E5
-# 2. Look first, then build. New mailboxes can take several minutes
+# 1. Install the two modules, for your user only
+Install-Module ExchangeOnlineManagement -MinimumVersion 3.7.0 -Scope CurrentUser
+Install-Module Microsoft.Graph.Authentication -MinimumVersion 2.25.0 -Scope CurrentUser
+# 2. Make your settings file, then fill it in
+Copy-Item .\scripts\config.local.example.psd1 .\scripts\config.local.psd1
+# 3. Look first, then build. New mailboxes can take several minutes
 .\scripts\deploy.ps1 -WhatIf
 .\scripts\deploy.ps1
-# 3. Turn the Standard preset on in the portal (guide Step 1). Then add the practice phish and the whole-tenant settings
-.\scripts\deploy.ps1 -LaunchSimulation -Enforce
-.\scripts\make-sample-log.ps1
+# 4. Turn the Standard preset on in the portal, for the office staff group only (guide Step 1). Then check
 .\scripts\verify.ps1
-# 4. Break it (break-it.md), put it back, clean up
+# 5. Send the practice phish, and make the sample traffic log for guide Step 7
+.\scripts\deploy.ps1 -LaunchSimulation
+.\scripts\make-sample-log.ps1
+# 6. Whole-tenant settings (guide Step 6). Not run live yet
+.\scripts\deploy.ps1 -Enforce
+# 7. After the test mails (break-it.md), see where they went
+.\scripts\check-mail.ps1
+# 8. Clean up. Not run live yet
 .\scripts\teardown.ps1
 ```
+
+**What the scripts can't do for you:**
+
+| By hand | Where |
+|---|---|
+| Turn the Standard preset on the first time | Guide Step 1 |
+| Send the fake CFO mails from an outside mailbox | [break-it.md](break-it.md) |
+| Report a mail, then approve or reject the clean-up | Guide Step 4 |
+| Open the practice phish as a test user (reset that user's password first) | Guide Step 5 |
+| Teams external access | Guide Step 6 |
+| Upload the traffic log and tag the apps | Guide Steps 7 and 8 |
+| The session policy | Guide Step 9 |
+| Cancel the practice phish if it's still running at teardown. The script tells you how | Defender portal |
 
 Expect two sign-ins per run. The Graph and Exchange Online modules can't share one PowerShell process, so `mail-part.ps1` runs in its own.
 
