@@ -1,0 +1,28 @@
+<policies>
+  <inbound>
+    <base />
+    <check-header name="X-Azure-FDID" failed-check-httpcode="403" failed-check-error-message="Come in through the front door." ignore-case="true">
+      <value>{{front-door-id}}</value>
+    </check-header>
+    <validate-jwt header-name="Authorization" require-scheme="Bearer" failed-validation-httpcode="401" output-token-variable-name="jwt">
+      <issuer-signing-keys>
+        <key>{{jwt-key}}</key>
+      </issuer-signing-keys>
+      <audiences>
+        <audience>t108-catalogue</audience>
+      </audiences>
+      <issuers>
+        <issuer>t108-lab</issuer>
+      </issuers>
+    </validate-jwt>
+    <rate-limit-by-key calls="__CALLS__" renewal-period="60" counter-key="@(((Jwt)context.Variables["jwt"]).Subject)" />
+    <return-response>
+      <set-status code="200" reason="OK" />
+      <set-header name="Content-Type" exists-action="override"><value>application/json</value></set-header>
+      <set-body>[{"sku":"KET-01","price":24.99},{"sku":"LMP-02","price":39.5}]</set-body>
+    </return-response>
+  </inbound>
+  <backend><base /></backend>
+  <outbound><base /></outbound>
+  <on-error><base /></on-error>
+</policies>

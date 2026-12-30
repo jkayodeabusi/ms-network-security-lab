@@ -1,0 +1,21 @@
+# WAF log summary, queried 2026-12-30T20:51Z (no client addresses)
+
+## Front Door WAF, by policy, rule and action
+policy_s | ruleName_s | action_s | requests
+t108wafweb | LimitSignIns | Block | 433
+t108wafweb | Microsoft_BotManagerRuleSet-1.1-UnknownBots-Bot300300 | Block | 4
+t108wafweb | Microsoft_DefaultRuleSet-2.1-SQLI-942180 | AnomalyScoring | 3
+t108wafweb | Microsoft_DefaultRuleSet-2.1-SQLI-942390 | AnomalyScoring | 3
+t108wafweb | Microsoft_DefaultRuleSet-2.1-SQLI-942100 | AnomalyScoring | 3
+t108wafweb | Microsoft_DefaultRuleSet-2.1-BLOCKING-EVALUATION-949110 | Block | 3
+t108wafweb | Microsoft_DefaultRuleSet-2.1-SQLI-942330 | AnomalyScoring | 3
+
+## Application Gateway WAF
+ruleId_s | action_s | requests
+942180 | Matched | 1
+942330 | Matched | 1
+942100 | Matched | 1
+942110 | Matched | 1
+942390 | Matched | 1
+949110 | Detected | 1
+942130 | Matched | 1

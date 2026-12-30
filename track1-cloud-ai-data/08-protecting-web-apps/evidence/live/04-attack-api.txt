@@ -1,0 +1,4 @@
+﻿
+API, one token, 40 calls · 2026-12-30 20:33:49Z
+  HTTP 200  x 28   answered
+  HTTP 429  x 12   rate limited

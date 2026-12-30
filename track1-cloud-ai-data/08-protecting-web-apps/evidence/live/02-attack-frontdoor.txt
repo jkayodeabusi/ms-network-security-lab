@@ -1,0 +1,4 @@
+﻿
+sign-ins sent through Front Door · 2026-12-30 15:29:27Z
+  HTTP 401  x 221  reached the app (wrong password)
+  HTTP 429  x 79   rate limited

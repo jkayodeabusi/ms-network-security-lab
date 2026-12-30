@@ -1,0 +1,21 @@
+﻿MANUAL  Step 1  the load balancer decision tree (guide)
+PASS  Step 2  WAF is in Prevention mode
+PASS  Step 2  Default rule set and Bot Manager are on
+PASS  Step 2  Sign-in rate limit exists
+PASS  Step 2  The shop answers through Front Door
+PASS  Step 2  An SQL injection probe is blocked
+PASS  Step 2  A scripted client is blocked on the web pages
+FAIL  Step 3  The shop has no public endpoint  (publicNetworkAccess=Enabled)
+PASS  Step 3  The Front Door private endpoint is approved
+PASS  Step 3  Going around Front Door gets nothing
+INFO  Step 4  gateway WAF mode: Detection
+PASS  Step 4  The partner portal answers through the gateway
+PASS  Step 4  The portal app refuses direct visitors
+PASS  Step 5  Second lock: unmatched traffic is denied
+PASS  Step 5  Second lock: only OUR Front Door ID is allowed
+PASS  Step 6  API without a token is refused
+PASS  Step 6  API with a token answers
+PASS  Step 6  API called around Front Door is refused
+PASS  Step 7  DDoS IP Protection is on the gateway IP
+
+16 PASS, 1 FAIL

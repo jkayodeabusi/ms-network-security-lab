@@ -1,0 +1,1861 @@
+[
+ {
+  "extendedLocation": null,
+  "id": "/subscriptions/<id>/resourcegroups/rg-t108-webshop/providers/Microsoft.Cdn/profiles/t108-afd",
+  "identity": null,
+  "kind": "frontdoor",
+  "location": "Global",
+  "managedBy": null,
+  "name": "t108-afd",
+  "plan": null,
+  "properties": {
+   "extendedProperties": {},
+   "frontDoorId": "<masked>",
+   "logScrubbing": null,
+   "originResponseTimeoutSeconds": 30,
+   "provisioningState": "Succeeded",
+   "resourceState": "Active"
+  },
+  "resourceGroup": "rg-t108-webshop",
+  "sku": {
+   "capacity": null,
+   "family": null,
+   "model": null,
+   "name": "Premium_AzureFrontDoor",
+   "size": null,
+   "tier": null
+  },
+  "tags": {},
+  "type": "Microsoft.Cdn/profiles"
+ },
+ {
+  "extendedLocation": null,
+  "id": "/subscriptions/<id>/resourcegroups/rg-t108-webshop/providers/Microsoft.Network/frontdoorwebapplicationfirewallpolicies/t108wafweb",
+  "identity": null,
+  "kind": null,
+  "location": "Global",
+  "managedBy": null,
+  "name": "t108wafweb",
+  "plan": null,
+  "properties": {
+   "customRules": {
+    "rules": [
+     {
+      "action": "Block",
+      "enabledState": null,
+      "groupBy": [
+       {
+        "variableName": "SocketAddr"
+       }
+      ],
+      "matchConditions": [
+       {
+        "matchValue": [
+         "/login"
+        ],
+        "matchVariable": "RequestUri",
+        "negateCondition": false,
+        "operator": "Contains",
+        "selector": null,
+        "transforms": [
+         "Lowercase"
+        ]
+       }
+      ],
+      "name": "LimitSignIns",
+      "priority": 20,
+      "rateLimitDurationInMinutes": 1,
+      "rateLimitThreshold": 100,
+      "ruleType": "RateLimitRule"
+     },
+     {
+      "action": "Block",
+      "enabledState": null,
+      "groupBy": [
+       {
+        "variableName": "SocketAddr"
+       }
+      ],
+      "matchConditions": [
+       {
+        "matchValue": [
+         "0"
+        ],
+        "matchVariable": "RequestHeader",
+        "negateCondition": false,
+        "operator": "GreaterThanOrEqual",
+        "selector": "Host",
+        "transforms": []
+       }
+      ],
+      "name": "LimitEveryone",
+      "priority": 30,
+      "rateLimitDurationInMinutes": 5,
+      "rateLimitThreshold": 1500,
+      "ruleType": "RateLimitRule"
+     }
+    ]
+   },
+   "frontendEndpointLinks": [],
+   "managedRules": {
+    "exceptionsList": {
+     "exceptions": []
+    },
+    "managedRuleSets": [
+     {
+      "exclusions": [],
+      "ruleGroupOverrides": [],
+      "ruleSetAction": "Block",
+      "ruleSetType": "Microsoft_DefaultRuleSet",
+      "ruleSetVersion": "2.1"
+     },
+     {
+      "exclusions": [],
+      "ruleGroupOverrides": [
+       {
+        "exclusions": [],
+        "ruleGroupName": "UnknownBots",
+        "rules": [
+         {
+          "action": "Block",
+          "enabledState": "Enabled",
+          "exclusions": [],
+          "ruleId": "Bot300200"
+         },
+         {
+          "action": "Block",
+          "enabledState": "Enabled",
+          "exclusions": [],
+          "ruleId": "Bot300300"
+         }
+        ]
+       }
+      ],
+      "ruleSetAction": null,
+      "ruleSetType": "Microsoft_BotManagerRuleSet",
+      "ruleSetVersion": "1.1"
+     }
+    ]
+   },
+   "policySettings": {
+    "captchaExpirationInMinutes": 30,
+    "customBlockResponseBody": null,
+    "customBlockResponseStatusCode": null,
+    "enabledState": "Enabled",
+    "javascriptChallengeExpirationInMinutes": 30,
+    "logScrubbing": null,
+    "mode": "Prevention",
+    "redirectUrl": null,
+    "requestBodyCheck": "Enabled"
+   },
+   "provisioningState": "Succeeded",
+   "resourceState": "Enabled",
+   "securityPolicyLinks": [
+    {
+     "id": "/subscriptions/<id>/resourcegroups/rg-t108-webshop/providers/Microsoft.Cdn/profiles/t108-afd/securitypolicies/web",
+     "resourceGroup": "rg-t108-webshop"
+    }
+   ]
+  },
+  "resourceGroup": "rg-t108-webshop",
+  "sku": {
+   "capacity": null,
+   "family": null,
+   "model": null,
+   "name": "Premium_AzureFrontDoor",
+   "size": null,
+   "tier": null
+  },
+  "tags": {},
+  "type": "Microsoft.Network/frontdoorwebapplicationfirewallpolicies"
+ },
+ {
+  "etag": "\"<id>\"",
+  "extendedLocation": null,
+  "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.OperationalInsights/workspaces/t108-logs",
+  "identity": null,
+  "kind": null,
+  "location": "swedencentral",
+  "managedBy": null,
+  "name": "t108-logs",
+  "plan": null,
+  "properties": {
+   "createdDate": "2026-12-30T20:00:41.4882421Z",
+   "customerId": "<masked>",
+   "features": {
+    "enableLogAccessUsingOnlyResourcePermissions": true,
+    "legacy": 0,
+    "searchVersion": 1
+   },
+   "modifiedDate": "2026-12-30T20:48:22.1163742Z",
+   "provisioningState": "Succeeded",
+   "publicNetworkAccessForIngestion": "Enabled",
+   "publicNetworkAccessForQuery": "Enabled",
+   "retentionInDays": 30,
+   "sku": {
+    "lastSkuUpdate": "2026-12-30T20:00:41.4882421Z",
+    "name": "PerGB2018"
+   },
+   "workspaceCapping": {
+    "dailyQuotaGb": -1.0,
+    "dataIngestionStatus": "RespectQuota",
+    "quotaNextResetTime": "2026-12-31T02:00:00Z"
+   }
+  },
+  "resourceGroup": "rg-t108-webshop",
+  "sku": null,
+  "tags": null,
+  "type": "Microsoft.OperationalInsights/workspaces"
+ },
+ {
+  "extendedLocation": null,
+  "id": "/subscriptions/<id>/resourcegroups/rg-t108-webshop/providers/Microsoft.Network/frontdoorwebapplicationfirewallpolicies/t108wafapi",
+  "identity": null,
+  "kind": null,
+  "location": "Global",
+  "managedBy": null,
+  "name": "t108wafapi",
+  "plan": null,
+  "properties": {
+   "customRules": {
+    "rules": [
+     {
+      "action": "Block",
+      "enabledState": null,
+      "groupBy": [
+       {
+        "variableName": "SocketAddr"
+       }
+      ],
+      "matchConditions": [
+       {
+        "matchValue": [
+         "0"
+        ],
+        "matchVariable": "RequestHeader",
+        "negateCondition": false,
+        "operator": "GreaterThanOrEqual",
+        "selector": "Host",
+        "transforms": []
+       }
+      ],
+      "name": "LimitEveryone",
+      "priority": 30,
+      "rateLimitDurationInMinutes": 5,
+      "rateLimitThreshold": 1500,
+      "ruleType": "RateLimitRule"
+     }
+    ]
+   },
+   "frontendEndpointLinks": [],
+   "managedRules": {
+    "exceptionsList": {
+     "exceptions": []
+    },
+    "managedRuleSets": [
+     {
+      "exclusions": [],
+      "ruleGroupOverrides": [],
+      "ruleSetAction": "Block",
+      "ruleSetType": "Microsoft_DefaultRuleSet",
+      "ruleSetVersion": "2.1"
+     },
+     {
+      "exclusions": [],
+      "ruleGroupOverrides": [],
+      "ruleSetAction": null,
+      "ruleSetType": "Microsoft_BotManagerRuleSet",
+      "ruleSetVersion": "1.1"
+     }
+    ]
+   },
+   "policySettings": {
+    "captchaExpirationInMinutes": 30,
+    "customBlockResponseBody": null,
+    "customBlockResponseStatusCode": null,
+    "enabledState": "Enabled",
+    "javascriptChallengeExpirationInMinutes": 30,
+    "logScrubbing": null,
+    "mode": "Prevention",
+    "redirectUrl": null,
+    "requestBodyCheck": "Enabled"
+   },
+   "provisioningState": "Succeeded",
+   "resourceState": "Enabled",
+   "securityPolicyLinks": [
+    {
+     "id": "/subscriptions/<id>/resourcegroups/rg-t108-webshop/providers/Microsoft.Cdn/profiles/t108-afd/securitypolicies/api",
+     "resourceGroup": "rg-t108-webshop"
+    }
+   ]
+  },
+  "resourceGroup": "rg-t108-webshop",
+  "sku": {
+   "capacity": null,
+   "family": null,
+   "model": null,
+   "name": "Premium_AzureFrontDoor",
+   "size": null,
+   "tier": null
+  },
+  "tags": {},
+  "type": "Microsoft.Network/frontdoorwebapplicationfirewallpolicies"
+ },
+ {
+  "etag": "AAAAAAztT1A=",
+  "extendedLocation": null,
+  "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.ApiManagement/service/t108-apim-acimgj",
+  "identity": null,
+  "kind": null,
+  "location": "Sweden Central",
+  "managedBy": null,
+  "name": "t108-apim-acimgj",
+  "plan": null,
+  "properties": {
+   "additionalLocations": null,
+   "apiVersionConstraint": {
+    "minApiVersion": null
+   },
+   "certificates": null,
+   "configurationApi": null,
+   "createdAtUtc": "2026-12-29T08:43:13.1453155Z",
+   "customProperties": {
+    "Microsoft.WindowsAzure.ApiManagement.Gateway.Protocols.Server.Http2": "False",
+    "Microsoft.WindowsAzure.ApiManagement.Gateway.Security.Backend.Protocols.Ssl30": "False",
+    "Microsoft.WindowsAzure.ApiManagement.Gateway.Security.Backend.Protocols.Tls10": "False",
+    "Microsoft.WindowsAzure.ApiManagement.Gateway.Security.Backend.Protocols.Tls11": "False",
+    "Microsoft.WindowsAzure.ApiManagement.Gateway.Security.Ciphers.TripleDes168": "False",
+    "Microsoft.WindowsAzure.ApiManagement.Gateway.Security.Protocols.Ssl30": "False",
+    "Microsoft.WindowsAzure.ApiManagement.Gateway.Security.Protocols.Tls10": "False",
+    "Microsoft.WindowsAzure.ApiManagement.Gateway.Security.Protocols.Tls11": "False"
+   },
+   "dataApiUrl": null,
+   "developerPortalStatus": "Disabled",
+   "developerPortalUrl": null,
+   "gatewayRegionalUrl": null,
+   "gatewayUrl": "https://t108-apim-acimgj.azure-api.net",
+   "hostnameConfigurations": [
+    {
+     "certificate": null,
+     "certificatePassword": null,
+     "certificateSource": "BuiltIn",
+     "certificateStatus": null,
+     "defaultSslBinding": true,
+     "encodedCertificate": null,
+     "hostName": "t108-apim-acimgj.azure-api.net",
+     "identityClientId": null,
+     "keyVaultId": null,
+     "negotiateClientCertificate": false,
+     "type": "Proxy"
+    }
+   ],
+   "legacyPortalStatus": "Disabled",
+   "managementApiUrl": null,
+   "natGatewayState": "Enabled",
+   "notificationSenderEmail": "<masked>",
+   "outboundPublicIPAddresses": null,
+   "platformVersion": "undetermined",
+   "portalUrl": null,
+   "privateEndpointConnections": null,
+   "privateIPAddresses": null,
+   "provisioningState": "Succeeded",
+   "publicIPAddresses": null,
+   "publicIpAddressId": null,
+   "publicNetworkAccess": "Enabled",
+   "publisherEmail": "<masked>",
+   "publisherName": "T1-08 lab",
+   "scmUrl": null,
+   "targetProvisioningState": "",
+   "virtualNetworkConfiguration": null,
+   "virtualNetworkType": "None"
+  },
+  "resourceGroup": "rg-t108-webshop",
+  "sku": {
+   "capacity": 1,
+   "family": null,
+   "model": null,
+   "name": "BasicV2",
+   "size": null,
+   "tier": null
+  },
+  "systemData": {
+   "createdAt": null,
+   "createdBy": null,
+   "createdByType": null,
+   "lastModifiedAt": "2026-12-30T20:48:19.4441157Z",
+   "lastModifiedBy": "<email>",
+   "lastModifiedByType": "User"
+  },
+  "tags": {},
+  "type": "Microsoft.ApiManagement/service",
+  "zones": null
+ },
+ {
+  "extendedLocation": null,
+  "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Web/serverfarms/t108-plan",
+  "identity": null,
+  "kind": "linux",
+  "location": "Sweden Central",
+  "managedBy": null,
+  "name": "t108-plan",
+  "plan": null,
+  "properties": {
+   "activeBackupHomeServerFarmName": null,
+   "adminRuntimeSiteName": null,
+   "adminSiteName": null,
+   "allowEquivalentSku": false,
+   "asyncScalingEnabled": false,
+   "computeMode": "Dedicated",
+   "createdTime": "2026-12-30T20:01:37.31",
+   "currentNumberOfWorkers": 1,
+   "currentNumberOfZonesUtilized": 1,
+   "currentWorkerSize": "Small",
+   "currentWorkerSizeId": 0,
+   "elasticScaleEnabled": false,
+   "eligibleLogCategories": "",
+   "existingServerFarmIds": null,
+   "freeOfferExpirationTime": null,
+   "geoRegion": "Sweden Central",
+   "hostingEnvironment": null,
+   "hostingEnvironmentId": null,
+   "hostingEnvironmentProfile": null,
+   "hyperV": false,
+   "isCustomMode": false,
+   "isSpot": false,
+   "isXenon": false,
+   "kind": "linux",
+   "kubeEnvironmentProfile": null,
+   "maximumElasticWorkerCount": 1,
+   "maximumNumberOfWorkers": 3,
+   "maximumNumberOfZones": 3,
+   "mdmId": "waws-prod-sec-025_13349",
+   "migrateToVMSS": null,
+   "name": "t108-plan",
+   "numberOfSites": 2,
+   "numberOfWorkers": 1,
+   "perSiteScaling": false,
+   "planName": "VirtualDedicatedPlan",
+   "powerState": "Running",
+   "provisioningState": "Succeeded",
+   "reserved": true,
+   "resourceGroup": "rg-t108-webshop",
+   "roamingEnabled": false,
+   "roamingStatus": "Stable",
+   "serverFarmId": 13349,
+   "siteMode": null,
+   "spotExpirationTime": null,
+   "status": "Ready",
+   "subscription": "<id>",
+   "tags": null,
+   "targetWorkerCount": 0,
+   "targetWorkerSizeId": 0,
+   "targetWorkerSku": "",
+   "vnetConnectionsMax": 2,
+   "vnetConnectionsUsed": 0,
+   "webSiteId": null,
+   "webSpace": "rg-t108-webshop-SwedenCentralwebspace-Linux",
+   "workerSize": "Small",
+   "workerSizeId": 0,
+   "workerTierName": null,
+   "zoneRedundant": false
+  },
+  "resourceGroup": "rg-t108-webshop",
+  "sku": {
+   "capacity": 1,
+   "family": "B",
+   "model": null,
+   "name": "B1",
+   "size": "B1",
+   "tier": "Basic"
+  },
+  "tags": null,
+  "type": "Microsoft.Web/serverfarms"
+ },
+ {
+  "extendedLocation": null,
+  "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Web/sites/t108-shop-acimgj",
+  "identity": null,
+  "kind": "app,linux",
+  "location": "Sweden Central",
+  "managedBy": null,
+  "name": "t108-shop-acimgj",
+  "plan": null,
+  "properties": {
+   "adminEnabled": true,
+   "afdEnabled": false,
+   "aiIntegration": null,
+   "autoGeneratedDomainNameLabelScope": null,
+   "availabilityState": "Normal",
+   "blockPathTraversal": false,
+   "buildVersion": null,
+   "cers": null,
+   "clientAffinityEnabled": true,
+   "clientAffinityProxyEnabled": false,
+   "clientCertEnabled": false,
+   "clientCertExclusionEndPoints": null,
+   "clientCertExclusionPaths": null,
+   "clientCertMode": "Required",
+   "cloningInfo": null,
+   "computeMode": null,
+   "containerAllocationSubnet": null,
+   "containerSize": 0,
+   "contentAvailabilityState": "Normal",
+   "csrs": [],
+   "customDomainVerificationId": "<masked>",
+   "dailyMemoryTimeQuota": 0,
+   "daprConfig": null,
+   "defaultHostName": "t108-shop-acimgj.azurewebsites.net",
+   "deploymentId": "t108-shop-acimgj",
+   "dnsConfiguration": {},
+   "domainVerificationIdentifiers": null,
+   "eligibleLogCategories": "AppServiceAppLogs,AppServiceConsoleLogs,AppServiceHTTPLogs,AppServicePlatformLogs,ScanLogs,AppServiceAuthenticationLogs,AppServiceAuditLogs,AppServiceIPSecAuditLogs",
+   "enabled": true,
+   "enabledHostNames": [
+    "t108-shop-acimgj.azurewebsites.net",
+    "t108-shop-acimgj.scm.azurewebsites.net"
+   ],
+   "endToEndEncryptionEnabled": false,
+   "ftpUsername": "t108-shop-acimgj\\$t108-shop-acimgj",
+   "ftpsHostName": "ftps://waws-prod-sec-025.ftp.azurewebsites.windows.net/site/wwwroot",
+   "functionAppConfig": null,
+   "functionExecutionUnitsCache": null,
+   "functionsRuntimeAdminIsolationEnabled": false,
+   "geoDistributions": null,
+   "homeStamp": "waws-prod-sec-025",
+   "hostNamePrivateStates": [],
+   "hostNameSslStates": [
+    {
+     "certificateResourceId": null,
+     "hostType": "Standard",
+     "ipBasedSslResult": null,
+     "ipBasedSslState": "NotConfigured",
+     "name": "t108-shop-acimgj.azurewebsites.net",
+     "sslState": "Disabled",
+     "thumbprint": null,
+     "toUpdate": null,
+     "toUpdateIpBasedSsl": null,
+     "virtualIP": null,
+     "virtualIPv6": null
+    },
+    {
+     "certificateResourceId": null,
+     "hostType": "Repository",
+     "ipBasedSslResult": null,
+     "ipBasedSslState": "NotConfigured",
+     "name": "t108-shop-acimgj.scm.azurewebsites.net",
+     "sslState": "Disabled",
+     "thumbprint": null,
+     "toUpdate": null,
+     "toUpdateIpBasedSsl": null,
+     "virtualIP": null,
+     "virtualIPv6": null
+    }
+   ],
+   "hostNames": [
+    "t108-shop-acimgj.azurewebsites.net"
+   ],
+   "hostNamesDisabled": false,
+   "hostingEnvironment": null,
+   "hostingEnvironmentId": null,
+   "hostingEnvironmentProfile": null,
+   "httpsOnly": true,
+   "hyperV": false,
+   "inFlightFeatures": [
+    "SiteContainers"
+   ],
+   "inProgressOperationId": null,
+   "inboundIpAddress": "<masked>",
+   "inboundIpv6Address": "2603:1020:1004:2::505",
+   "ipMode": "IPv4",
+   "isXenon": false,
+   "jA4Forwarding": false,
+   "keyVaultReferenceIdentity": "SystemAssigned",
+   "kind": "app,linux",
+   "lastModifiedTimeUtc": "2026-12-30T20:48:26.1066667",
+   "legacyServiceEndpointTrafficEvaluation": null,
+   "maintenanceEnabled": false,
+   "managedEnvironmentId": null,
+   "maxNumberOfWorkers": null,
+   "migrationState": null,
+   "name": "t108-shop-acimgj",
+   "outboundIpAddresses": "<masked>",
+   "outboundIpv6Addresses": "2603:1020:1001:24::1a5,2603:1020:1001:e::1c7,2603:1020:1001:13::269,2603:1020:1001:e::1c8,2603:1020:1001:14::1a3,2603:1020:1001:11::308,2603:1020:1001:13::26b,2603:1020:1001:e::1ca,2603:1020:1001:14::1a5,2603:1020:1001:26::109,2603:1020:1001:d::9a,2603:1020:1001:d::115,2603:1020:1001:14::1a6,2603:1020:1001:14::1a7,2603:1020:1001:24::1a8,2603:1020:1001:e::19d,2603:1020:1001:13::1e7,2603:1020:1001:e::1a6,2603:1020:1001:10::5e0,2603:1020:1001:24::1a3,2603:1020:1001:13::262,2603:1020:1001:24::1a4,2603:1020:1001:13::263,2603:1020:1001:13::264,2603:1020:1004:2::505,2603:10e1:100:2::330c:1f0b,2603:1020:1004:3::119,2603:10e1:100:2::330c:4a07",
+   "outboundVnetRouting": {
+    "allTraffic": false,
+    "applicationTraffic": false,
+    "backupRestoreTraffic": false,
+    "contentShareTraffic": false,
+    "imagePullTraffic": false,
+    "managedIdentityTraffic": false
+   },
+   "owner": null,
+   "platformVersion": "<ip>",
+   "possibleInboundIpAddresses": "<masked>",
+   "possibleInboundIpv6Addresses": "2603:1020:1004:2::505",
+   "possibleOutboundIpAddresses": "<masked>",
+   "possibleOutboundIpv6Addresses": "2603:1020:1001:24::1a5,2603:1020:1001:e::1c7,2603:1020:1001:13::269,2603:1020:1001:e::1c8,2603:1020:1001:14::1a3,2603:1020:1001:11::308,2603:1020:1001:13::26b,2603:1020:1001:e::1ca,2603:1020:1001:14::1a5,2603:1020:1001:26::109,2603:1020:1001:d::9a,2603:1020:1001:d::115,2603:1020:1001:14::1a6,2603:1020:1001:14::1a7,2603:1020:1001:24::1a8,2603:1020:1001:e::19d,2603:1020:1001:13::1e7,2603:1020:1001:e::1a6,2603:1020:1001:10::5e0,2603:1020:1001:24::1a3,2603:1020:1001:13::262,2603:1020:1001:24::1a4,2603:1020:1001:13::263,2603:1020:1001:13::264,2603:1020:1001:13::265,2603:1020:1001:26::1ef,2603:1020:1001:13::266,2603:1020:1001:10::5e1,2603:1020:1001:11::307,2603:1020:1001:10::5e2,2603:1020:1001:e::1c6,2603:1020:1001:13::267,2603:1020:1001:26::1f0,2603:1020:1001:13::268,2603:1020:1001:10::5e3,2603:1020:1001:10::5e4,2603:1020:1001:e::1c9,2603:1020:1001:14::1a4,2603:1020:1001:24::1a6,2603:1020:1001:24::1a7,2603:1020:1001:13::26a,2603:1020:1001:10::5e5,2603:1020:1004:2::505,2603:10e1:100:2::330c:1f0b,2603:1020:1004:3::119,2603:10e1:100:2::330c:4a07",
+   "privateEndpointConnections": [
+    {
+     "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Web/sites/t108-shop-acimgj/privateEndpointConnections/<id>-<id>",
+     "location": "Sweden Central",
+     "name": "<id>-<id>",
+     "properties": {
+      "groupIds": null,
+      "ipAddresses": "<masked>",
+      "privateEndpoint": {
+       "id": "/subscriptions/<id>/resourceGroups/eafd-Prod-swedencentral/providers/Microsoft.Network/privateEndpoints/<id>",
+       "resourceGroup": "eafd-Prod-swedencentral"
+      },
+      "privateLinkServiceConnectionState": {
+       "actionsRequired": "None",
+       "description": "t108 front door",
+       "status": "Approved"
+      },
+      "provisioningState": "Succeeded"
+     },
+     "resourceGroup": "rg-t108-webshop",
+     "type": "Microsoft.Web/sites/privateEndpointConnections"
+    }
+   ],
+   "privateLinkIdentifiers": "1275069759",
+   "publicNetworkAccess": "Disabled",
+   "redundancyMode": "None",
+   "repositorySiteName": "t108-shop-acimgj",
+   "reserved": true,
+   "resourceConfig": null,
+   "resourceGroup": "rg-t108-webshop",
+   "runtimeAvailabilityState": "Normal",
+   "sandboxType": null,
+   "scmSiteAlsoStopped": false,
+   "selfLink": "https://waws-prod-sec-025.api.azurewebsites.windows.net:455/subscriptions/<id>/webspaces/rg-t108-webshop-SwedenCentralwebspace-Linux/sites/t108-shop-acimgj",
+   "serverFarm": null,
+   "serverFarmId": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Web/serverfarms/t108-plan",
+   "siteConfig": {
+    "acrUseManagedIdentityCreds": false,
+    "acrUserManagedIdentityID": null,
+    "alwaysOn": false,
+    "antivirusScanEnabled": null,
+    "apiDefinition": null,
+    "apiManagementConfig": null,
+    "appCommandLine": null,
+    "appSettings": null,
+    "autoHealEnabled": null,
+    "autoHealRules": null,
+    "autoSwapSlotName": null,
+    "azureMonitorLogCategories": null,
+    "azureStorageAccounts": null,
+    "clusteringEnabled": false,
+    "connectionStrings": null,
+    "cors": null,
+    "customAppPoolIdentityAdminState": null,
+    "customAppPoolIdentityTenantState": null,
+    "defaultDocuments": null,
+    "detailedErrorLoggingEnabled": null,
+    "documentRoot": null,
+    "elasticWebAppScaleLimit": null,
+    "experiments": null,
+    "fileChangeAuditEnabled": null,
+    "ftpsState": null,
+    "functionAppScaleLimit": 0,
+    "functionsRuntimeScaleMonitoringEnabled": null,
+    "handlerMappings": null,
+    "healthCheckPath": null,
+    "http20Enabled": false,
+    "http20ProxyFlag": null,
+    "httpLoggingEnabled": null,
+    "ipSecurityRestrictions": null,
+    "ipSecurityRestrictionsDefaultAction": null,
+    "javaContainer": null,
+    "javaContainerVersion": null,
+    "javaVersion": null,
+    "keyVaultReferenceIdentity": null,
+    "limits": null,
+    "linuxFxVersion": "NODE|22-lts",
+    "loadBalancing": null,
+    "localMySqlEnabled": null,
+    "logsDirectorySizeLimit": null,
+    "machineKey": null,
+    "managedPipelineMode": null,
+    "managedServiceIdentityId": null,
+    "metadata": null,
+    "minTlsCipherSuite": null,
+    "minTlsVersion": null,
+    "minimumElasticInstanceCount": 0,
+    "netFrameworkVersion": null,
+    "nodeVersion": null,
+    "numberOfWorkers": 1,
+    "phpVersion": null,
+    "powerShellVersion": null,
+    "preWarmedInstanceCount": null,
+    "publicNetworkAccess": null,
+    "publishingPassword": null,
+    "publishingUsername": null,
+    "push": null,
+    "pythonVersion": null,
+    "remoteDebuggingEnabled": null,
+    "remoteDebuggingVersion": null,
+    "requestTracingEnabled": null,
+    "routingRules": null,
+    "runtimeADUser": null,
+    "runtimeADUserPassword": null,
+    "sandboxType": null,
+    "scmIpSecurityRestrictions": null,
+    "scmIpSecurityRestrictionsDefaultAction": null,
+    "scmIpSecurityRestrictionsUseMain": null,
+    "scmMinTlsCipherSuite": null,
+    "scmMinTlsVersion": null,
+    "scmSupportedTlsCipherSuites": null,
+    "scmType": null,
+    "sitePort": null,
+    "sitePrivateLinkHostEnabled": null,
+    "storageType": null,
+    "supportedTlsCipherSuites": null,
+    "tracingOptions": null,
+    "use32BitWorkerProcess": null,
+    "virtualApplications": null,
+    "vnetName": null,
+    "vnetPrivatePortsCount": null,
+    "vnetRouteAllEnabled": null,
+    "webJobsEnabled": false,
+    "webSocketsEnabled": null,
+    "websiteTimeZone": null,
+    "winAuthAdminState": null,
+    "winAuthTenantState": null,
+    "windowsConfiguredStacks": null,
+    "windowsFxVersion": null,
+    "xManagedServiceIdentityId": null
+   },
+   "siteDisabledReason": 0,
+   "siteMode": null,
+   "siteProperties": {
+    "appSettings": null,
+    "metadata": null,
+    "properties": [
+     {
+      "name": "LinuxFxVersion",
+      "value": "NODE|22-lts"
+     },
+     {
+      "name": "WindowsFxVersion",
+      "value": null
+     }
+    ]
+   },
+   "siteScopedCertificatesEnabled": false,
+   "sku": "Basic",
+   "slotName": null,
+   "slotSwapStatus": null,
+   "sshEnabled": null,
+   "sslCertificates": null,
+   "state": "Running",
+   "storageAccountRequired": false,
+   "storageRecoveryDefaultState": "Running",
+   "suspendedTill": null,
+   "tags": null,
+   "targetBuildVersion": null,
+   "targetSwapSlot": null,
+   "trafficManagerHostNames": null,
+   "usageState": "Normal",
+   "useContainerLocalhostBindings": null,
+   "useQueryStringAffinity": false,
+   "virtualNetworkSubnetId": null,
+   "webServerLoggingEnabled": false,
+   "webSpace": "rg-t108-webshop-SwedenCentralwebspace-Linux",
+   "workloadProfileName": null
+  },
+  "resourceGroup": "rg-t108-webshop",
+  "sku": null,
+  "tags": null,
+  "type": "Microsoft.Web/sites"
+ },
+ {
+  "etag": "W/\"<id>\"",
+  "extendedLocation": null,
+  "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/publicIPAddresses/t108-gw-ip",
+  "identity": null,
+  "kind": null,
+  "location": "swedencentral",
+  "managedBy": null,
+  "name": "t108-gw-ip",
+  "plan": null,
+  "properties": {
+   "ddosSettings": {
+    "protectionMode": "Enabled"
+   },
+   "dnsSettings": {
+    "domainNameLabel": "t108-portal-acimgj",
+    "fqdn": "t108-portal-acimgj.swedencentral.cloudapp.azure.com"
+   },
+   "idleTimeoutInMinutes": 4,
+   "ipAddress": "<masked>",
+   "ipConfiguration": {
+    "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/applicationGateways/t108-gw/frontendIPConfigurations/public",
+    "resourceGroup": "rg-t108-webshop"
+   },
+   "ipTags": [],
+   "provisioningState": "Succeeded",
+   "publicIPAddressVersion": "IPv4",
+   "publicIPAllocationMethod": "Static",
+   "resourceGuid": "<id>"
+  },
+  "resourceGroup": "rg-t108-webshop",
+  "sku": {
+   "capacity": null,
+   "family": null,
+   "model": null,
+   "name": "Standard",
+   "size": null,
+   "tier": "Regional"
+  },
+  "tags": null,
+  "type": "Microsoft.Network/publicIPAddresses"
+ },
+ {
+  "etag": "W/\"<id>\"",
+  "extendedLocation": null,
+  "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/ApplicationGatewayWebApplicationFirewallPolicies/t108-gw-waf",
+  "identity": null,
+  "kind": null,
+  "location": "swedencentral",
+  "managedBy": null,
+  "name": "t108-gw-waf",
+  "plan": null,
+  "properties": {
+   "applicationGateways": [
+    {
+     "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/applicationGateways/t108-gw",
+     "resourceGroup": "rg-t108-webshop"
+    }
+   ],
+   "customRules": [],
+   "managedRules": {
+    "exclusions": [],
+    "managedRuleSets": [
+     {
+      "computedDisabledRules": [
+       {
+        "ruleGroupName": "MS-ThreatIntel-CVEs",
+        "rules": [
+         99001019,
+         99001020,
+         99001021
+        ]
+       },
+       {
+        "ruleGroupName": "MS-ThreatIntel-Response-CVEs",
+        "rules": [
+         99006001
+        ]
+       }
+      ],
+      "ruleGroupOverrides": [],
+      "ruleSetType": "Microsoft_DefaultRuleSet",
+      "ruleSetVersion": "2.1"
+     }
+    ]
+   },
+   "policySettings": {
+    "fileUploadEnforcement": true,
+    "fileUploadLimitInMb": 100,
+    "maxRequestBodySizeInKb": 128,
+    "mode": "Prevention",
+    "requestBodyCheck": true,
+    "requestBodyEnforcement": true,
+    "requestBodyInspectLimitInKB": 128,
+    "state": "Enabled"
+   },
+   "provisioningState": "Succeeded",
+   "tier": "Standard"
+  },
+  "resourceGroup": "rg-t108-webshop",
+  "sku": null,
+  "tags": null,
+  "type": "Microsoft.Network/ApplicationGatewayWebApplicationFirewallPolicies"
+ },
+ {
+  "etag": "W/\"<id>\"",
+  "extendedLocation": null,
+  "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/virtualNetworks/t108-vnet",
+  "identity": null,
+  "kind": null,
+  "location": "swedencentral",
+  "managedBy": null,
+  "name": "t108-vnet",
+  "plan": null,
+  "properties": {
+   "addressSpace": {
+    "addressPrefixes": [
+     "10.108.0.0/16"
+    ]
+   },
+   "enableDdosProtection": false,
+   "privateEndpointVNetPolicies": "Disabled",
+   "provisioningState": "Succeeded",
+   "resourceGuid": "<id>",
+   "subnets": [
+    {
+     "etag": "W/\"<id>\"",
+     "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/virtualNetworks/t108-vnet/subnets/gateway",
+     "name": "gateway",
+     "properties": {
+      "addressPrefix": "10.108.0.0/24",
+      "applicationGatewayIPConfigurations": [
+       {
+        "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/applicationGateways/t108-gw/gatewayIPConfigurations/ip",
+        "resourceGroup": "rg-t108-webshop"
+       }
+      ],
+      "delegations": [],
+      "ipConfigurations": [
+       {
+        "id": "/subscriptions/<id>/resourceGroups/ARMRG-<id>/PROVIDERS/MICROSOFT.COMPUTE/VIRTUALMACHINESCALESETS/APPGW/VIRTUALMACHINES/0/NETWORKINTERFACES/CUSTNIC/ipConfigurations/IPCONFIG",
+        "resourceGroup": "ARMRG-<id>"
+       },
+       {
+        "id": "/subscriptions/<id>/resourceGroups/ARMRG-<id>/PROVIDERS/MICROSOFT.COMPUTE/VIRTUALMACHINESCALESETS/APPGW/VIRTUALMACHINES/1/NETWORKINTERFACES/CUSTNIC/ipConfigurations/IPCONFIG",
+        "resourceGroup": "ARMRG-<id>"
+       }
+      ],
+      "privateEndpointNetworkPolicies": "Disabled",
+      "privateLinkServiceNetworkPolicies": "Enabled",
+      "provisioningState": "Succeeded",
+      "resourceGuid": "<id>"
+     },
+     "resourceGroup": "rg-t108-webshop",
+     "type": "Microsoft.Network/virtualNetworks/subnets"
+    }
+   ],
+   "virtualNetworkPeerings": []
+  },
+  "resourceGroup": "rg-t108-webshop",
+  "sku": null,
+  "tags": null,
+  "type": "Microsoft.Network/virtualNetworks"
+ },
+ {
+  "extendedLocation": null,
+  "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Web/sites/t108-portal-acimgj",
+  "identity": null,
+  "kind": "app,linux",
+  "location": "Sweden Central",
+  "managedBy": null,
+  "name": "t108-portal-acimgj",
+  "plan": null,
+  "properties": {
+   "adminEnabled": true,
+   "afdEnabled": false,
+   "aiIntegration": null,
+   "autoGeneratedDomainNameLabelScope": null,
+   "availabilityState": "Normal",
+   "blockPathTraversal": false,
+   "buildVersion": null,
+   "cers": null,
+   "clientAffinityEnabled": true,
+   "clientAffinityProxyEnabled": false,
+   "clientCertEnabled": false,
+   "clientCertExclusionEndPoints": null,
+   "clientCertExclusionPaths": null,
+   "clientCertMode": "Required",
+   "cloningInfo": null,
+   "computeMode": null,
+   "containerAllocationSubnet": null,
+   "containerSize": 0,
+   "contentAvailabilityState": "Normal",
+   "csrs": [],
+   "customDomainVerificationId": "<masked>",
+   "dailyMemoryTimeQuota": 0,
+   "daprConfig": null,
+   "defaultHostName": "t108-portal-acimgj.azurewebsites.net",
+   "deploymentId": "t108-portal-acimgj",
+   "dnsConfiguration": {},
+   "domainVerificationIdentifiers": null,
+   "eligibleLogCategories": "AppServiceAppLogs,AppServiceConsoleLogs,AppServiceHTTPLogs,AppServicePlatformLogs,ScanLogs,AppServiceAuthenticationLogs,AppServiceAuditLogs,AppServiceIPSecAuditLogs",
+   "enabled": true,
+   "enabledHostNames": [
+    "t108-portal-acimgj.azurewebsites.net",
+    "t108-portal-acimgj.scm.azurewebsites.net"
+   ],
+   "endToEndEncryptionEnabled": false,
+   "ftpUsername": "t108-portal-acimgj\\$t108-portal-acimgj",
+   "ftpsHostName": "ftps://waws-prod-sec-025.ftp.azurewebsites.windows.net/site/wwwroot",
+   "functionAppConfig": null,
+   "functionExecutionUnitsCache": null,
+   "functionsRuntimeAdminIsolationEnabled": false,
+   "geoDistributions": null,
+   "homeStamp": "waws-prod-sec-025",
+   "hostNamePrivateStates": [],
+   "hostNameSslStates": [
+    {
+     "certificateResourceId": null,
+     "hostType": "Standard",
+     "ipBasedSslResult": null,
+     "ipBasedSslState": "NotConfigured",
+     "name": "t108-portal-acimgj.azurewebsites.net",
+     "sslState": "Disabled",
+     "thumbprint": null,
+     "toUpdate": null,
+     "toUpdateIpBasedSsl": null,
+     "virtualIP": null,
+     "virtualIPv6": null
+    },
+    {
+     "certificateResourceId": null,
+     "hostType": "Repository",
+     "ipBasedSslResult": null,
+     "ipBasedSslState": "NotConfigured",
+     "name": "t108-portal-acimgj.scm.azurewebsites.net",
+     "sslState": "Disabled",
+     "thumbprint": null,
+     "toUpdate": null,
+     "toUpdateIpBasedSsl": null,
+     "virtualIP": null,
+     "virtualIPv6": null
+    }
+   ],
+   "hostNames": [
+    "t108-portal-acimgj.azurewebsites.net"
+   ],
+   "hostNamesDisabled": false,
+   "hostingEnvironment": null,
+   "hostingEnvironmentId": null,
+   "hostingEnvironmentProfile": null,
+   "httpsOnly": true,
+   "hyperV": false,
+   "inFlightFeatures": [
+    "SiteContainers"
+   ],
+   "inProgressOperationId": null,
+   "inboundIpAddress": "<masked>",
+   "inboundIpv6Address": "2603:1020:1004:2::505",
+   "ipMode": "IPv4",
+   "isXenon": false,
+   "jA4Forwarding": false,
+   "keyVaultReferenceIdentity": "SystemAssigned",
+   "kind": "app,linux",
+   "lastModifiedTimeUtc": "2026-12-30T20:48:54.18",
+   "legacyServiceEndpointTrafficEvaluation": null,
+   "maintenanceEnabled": false,
+   "managedEnvironmentId": null,
+   "maxNumberOfWorkers": null,
+   "migrationState": null,
+   "name": "t108-portal-acimgj",
+   "outboundIpAddresses": "<masked>",
+   "outboundIpv6Addresses": "2603:1020:1001:24::1a5,2603:1020:1001:e::1c7,2603:1020:1001:13::269,2603:1020:1001:e::1c8,2603:1020:1001:14::1a3,2603:1020:1001:11::308,2603:1020:1001:13::26b,2603:1020:1001:e::1ca,2603:1020:1001:14::1a5,2603:1020:1001:26::109,2603:1020:1001:d::9a,2603:1020:1001:d::115,2603:1020:1001:14::1a6,2603:1020:1001:14::1a7,2603:1020:1001:24::1a8,2603:1020:1001:e::19d,2603:1020:1001:13::1e7,2603:1020:1001:e::1a6,2603:1020:1001:10::5e0,2603:1020:1001:24::1a3,2603:1020:1001:13::262,2603:1020:1001:24::1a4,2603:1020:1001:13::263,2603:1020:1001:13::264,2603:1020:1004:2::505,2603:10e1:100:2::330c:1f0b,2603:1020:1004:3::119,2603:10e1:100:2::330c:4a07",
+   "outboundVnetRouting": {
+    "allTraffic": false,
+    "applicationTraffic": false,
+    "backupRestoreTraffic": false,
+    "contentShareTraffic": false,
+    "imagePullTraffic": false,
+    "managedIdentityTraffic": false
+   },
+   "owner": null,
+   "platformVersion": "<ip>",
+   "possibleInboundIpAddresses": "<masked>",
+   "possibleInboundIpv6Addresses": "2603:1020:1004:2::505",
+   "possibleOutboundIpAddresses": "<masked>",
+   "possibleOutboundIpv6Addresses": "2603:1020:1001:24::1a5,2603:1020:1001:e::1c7,2603:1020:1001:13::269,2603:1020:1001:e::1c8,2603:1020:1001:14::1a3,2603:1020:1001:11::308,2603:1020:1001:13::26b,2603:1020:1001:e::1ca,2603:1020:1001:14::1a5,2603:1020:1001:26::109,2603:1020:1001:d::9a,2603:1020:1001:d::115,2603:1020:1001:14::1a6,2603:1020:1001:14::1a7,2603:1020:1001:24::1a8,2603:1020:1001:e::19d,2603:1020:1001:13::1e7,2603:1020:1001:e::1a6,2603:1020:1001:10::5e0,2603:1020:1001:24::1a3,2603:1020:1001:13::262,2603:1020:1001:24::1a4,2603:1020:1001:13::263,2603:1020:1001:13::264,2603:1020:1001:13::265,2603:1020:1001:26::1ef,2603:1020:1001:13::266,2603:1020:1001:10::5e1,2603:1020:1001:11::307,2603:1020:1001:10::5e2,2603:1020:1001:e::1c6,2603:1020:1001:13::267,2603:1020:1001:26::1f0,2603:1020:1001:13::268,2603:1020:1001:10::5e3,2603:1020:1001:10::5e4,2603:1020:1001:e::1c9,2603:1020:1001:14::1a4,2603:1020:1001:24::1a6,2603:1020:1001:24::1a7,2603:1020:1001:13::26a,2603:1020:1001:10::5e5,2603:1020:1004:2::505,2603:10e1:100:2::330c:1f0b,2603:1020:1004:3::119,2603:10e1:100:2::330c:4a07",
+   "privateEndpointConnections": [],
+   "privateLinkIdentifiers": null,
+   "publicNetworkAccess": "Enabled",
+   "redundancyMode": "None",
+   "repositorySiteName": "t108-portal-acimgj",
+   "reserved": true,
+   "resourceConfig": null,
+   "resourceGroup": "rg-t108-webshop",
+   "runtimeAvailabilityState": "Normal",
+   "sandboxType": null,
+   "scmSiteAlsoStopped": false,
+   "selfLink": "https://waws-prod-sec-025.api.azurewebsites.windows.net:455/subscriptions/<id>/webspaces/rg-t108-webshop-SwedenCentralwebspace-Linux/sites/t108-portal-acimgj",
+   "serverFarm": null,
+   "serverFarmId": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Web/serverfarms/t108-plan",
+   "siteConfig": {
+    "acrUseManagedIdentityCreds": false,
+    "acrUserManagedIdentityID": null,
+    "alwaysOn": false,
+    "antivirusScanEnabled": null,
+    "apiDefinition": null,
+    "apiManagementConfig": null,
+    "appCommandLine": null,
+    "appSettings": null,
+    "autoHealEnabled": null,
+    "autoHealRules": null,
+    "autoSwapSlotName": null,
+    "azureMonitorLogCategories": null,
+    "azureStorageAccounts": null,
+    "clusteringEnabled": false,
+    "connectionStrings": null,
+    "cors": null,
+    "customAppPoolIdentityAdminState": null,
+    "customAppPoolIdentityTenantState": null,
+    "defaultDocuments": null,
+    "detailedErrorLoggingEnabled": null,
+    "documentRoot": null,
+    "elasticWebAppScaleLimit": null,
+    "experiments": null,
+    "fileChangeAuditEnabled": null,
+    "ftpsState": null,
+    "functionAppScaleLimit": 0,
+    "functionsRuntimeScaleMonitoringEnabled": null,
+    "handlerMappings": null,
+    "healthCheckPath": null,
+    "http20Enabled": false,
+    "http20ProxyFlag": null,
+    "httpLoggingEnabled": null,
+    "ipSecurityRestrictions": null,
+    "ipSecurityRestrictionsDefaultAction": null,
+    "javaContainer": null,
+    "javaContainerVersion": null,
+    "javaVersion": null,
+    "keyVaultReferenceIdentity": null,
+    "limits": null,
+    "linuxFxVersion": "NODE|22-lts",
+    "loadBalancing": null,
+    "localMySqlEnabled": null,
+    "logsDirectorySizeLimit": null,
+    "machineKey": null,
+    "managedPipelineMode": null,
+    "managedServiceIdentityId": null,
+    "metadata": null,
+    "minTlsCipherSuite": null,
+    "minTlsVersion": null,
+    "minimumElasticInstanceCount": 1,
+    "netFrameworkVersion": null,
+    "nodeVersion": null,
+    "numberOfWorkers": 1,
+    "phpVersion": null,
+    "powerShellVersion": null,
+    "preWarmedInstanceCount": null,
+    "publicNetworkAccess": null,
+    "publishingPassword": null,
+    "publishingUsername": null,
+    "push": null,
+    "pythonVersion": null,
+    "remoteDebuggingEnabled": null,
+    "remoteDebuggingVersion": null,
+    "requestTracingEnabled": null,
+    "routingRules": null,
+    "runtimeADUser": null,
+    "runtimeADUserPassword": null,
+    "sandboxType": null,
+    "scmIpSecurityRestrictions": null,
+    "scmIpSecurityRestrictionsDefaultAction": null,
+    "scmIpSecurityRestrictionsUseMain": null,
+    "scmMinTlsCipherSuite": null,
+    "scmMinTlsVersion": null,
+    "scmSupportedTlsCipherSuites": null,
+    "scmType": null,
+    "sitePort": null,
+    "sitePrivateLinkHostEnabled": null,
+    "storageType": null,
+    "supportedTlsCipherSuites": null,
+    "tracingOptions": null,
+    "use32BitWorkerProcess": null,
+    "virtualApplications": null,
+    "vnetName": null,
+    "vnetPrivatePortsCount": null,
+    "vnetRouteAllEnabled": null,
+    "webJobsEnabled": false,
+    "webSocketsEnabled": null,
+    "websiteTimeZone": null,
+    "winAuthAdminState": null,
+    "winAuthTenantState": null,
+    "windowsConfiguredStacks": null,
+    "windowsFxVersion": null,
+    "xManagedServiceIdentityId": null
+   },
+   "siteDisabledReason": 0,
+   "siteMode": null,
+   "siteProperties": {
+    "appSettings": null,
+    "metadata": null,
+    "properties": [
+     {
+      "name": "LinuxFxVersion",
+      "value": "NODE|22-lts"
+     },
+     {
+      "name": "WindowsFxVersion",
+      "value": null
+     }
+    ]
+   },
+   "siteScopedCertificatesEnabled": false,
+   "sku": "Basic",
+   "slotName": null,
+   "slotSwapStatus": null,
+   "sshEnabled": null,
+   "sslCertificates": null,
+   "state": "Running",
+   "storageAccountRequired": false,
+   "storageRecoveryDefaultState": "Running",
+   "suspendedTill": null,
+   "tags": null,
+   "targetBuildVersion": null,
+   "targetSwapSlot": null,
+   "trafficManagerHostNames": null,
+   "usageState": "Normal",
+   "useContainerLocalhostBindings": null,
+   "useQueryStringAffinity": false,
+   "virtualNetworkSubnetId": null,
+   "webServerLoggingEnabled": false,
+   "webSpace": "rg-t108-webshop-SwedenCentralwebspace-Linux",
+   "workloadProfileName": null
+  },
+  "resourceGroup": "rg-t108-webshop",
+  "sku": null,
+  "tags": null,
+  "type": "Microsoft.Web/sites"
+ },
+ {
+  "extendedLocation": null,
+  "id": "/subscriptions/<id>/resourcegroups/rg-t108-webshop/providers/Microsoft.Cdn/profiles/t108-afd/afdendpoints/t108-shop-acimgj",
+  "identity": null,
+  "kind": null,
+  "location": "Global",
+  "managedBy": null,
+  "name": "t108-shop-acimgj",
+  "plan": null,
+  "properties": {
+   "autoGeneratedDomainNameLabelScope": null,
+   "deploymentStatus": "NotStarted",
+   "enabledState": "Enabled",
+   "enforceMtls": "Disabled",
+   "hostName": "<front-door-endpoint>",
+   "provisioningState": "Succeeded"
+  },
+  "resourceGroup": "rg-t108-webshop",
+  "sku": null,
+  "tags": {},
+  "type": "Microsoft.Cdn/profiles/afdendpoints"
+ },
+ {
+  "extendedLocation": null,
+  "id": "/subscriptions/<id>/resourcegroups/rg-t108-webshop/providers/Microsoft.Cdn/profiles/t108-afd/afdendpoints/t108-api-acimgj",
+  "identity": null,
+  "kind": null,
+  "location": "Global",
+  "managedBy": null,
+  "name": "t108-api-acimgj",
+  "plan": null,
+  "properties": {
+   "autoGeneratedDomainNameLabelScope": null,
+   "deploymentStatus": "NotStarted",
+   "enabledState": "Enabled",
+   "enforceMtls": "Disabled",
+   "hostName": "<front-door-endpoint>",
+   "provisioningState": "Succeeded"
+  },
+  "resourceGroup": "rg-t108-webshop",
+  "sku": null,
+  "tags": {},
+  "type": "Microsoft.Cdn/profiles/afdendpoints"
+ },
+ {
+  "etag": "W/\"<id>\"",
+  "extendedLocation": null,
+  "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/applicationGateways/t108-gw",
+  "identity": null,
+  "kind": null,
+  "location": "swedencentral",
+  "managedBy": null,
+  "name": "t108-gw",
+  "plan": null,
+  "properties": {
+   "advancedRoutingConditionSets": [],
+   "advancedRoutingMaps": [],
+   "autoscaleConfiguration": {
+    "maxCapacity": 2,
+    "minCapacity": 0
+   },
+   "backendAddressPools": [
+    {
+     "etag": "W/\"<id>\"",
+     "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/applicationGateways/t108-gw/backendAddressPools/portal",
+     "name": "portal",
+     "properties": {
+      "backendAddresses": [
+       {
+        "fqdn": "t108-portal-acimgj.azurewebsites.net"
+       }
+      ],
+      "provisioningState": "Succeeded",
+      "requestRoutingRules": [
+       {
+        "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/applicationGateways/t108-gw/requestRoutingRules/portal",
+        "resourceGroup": "rg-t108-webshop"
+       }
+      ]
+     },
+     "resourceGroup": "rg-t108-webshop",
+     "type": "Microsoft.Network/applicationGateways/backendAddressPools"
+    }
+   ],
+   "backendHttpSettingsCollection": [
+    {
+     "etag": "W/\"<id>\"",
+     "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/applicationGateways/t108-gw/backendHttpSettingsCollection/https",
+     "name": "https",
+     "properties": {
+      "cookieBasedAffinity": "Disabled",
+      "dedicatedBackendConnection": false,
+      "pickHostNameFromBackendAddress": true,
+      "port": 443,
+      "probe": {
+       "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/applicationGateways/t108-gw/probes/portal",
+       "resourceGroup": "rg-t108-webshop"
+      },
+      "protocol": "Https",
+      "provisioningState": "Succeeded",
+      "requestRoutingRules": [
+       {
+        "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/applicationGateways/t108-gw/requestRoutingRules/portal",
+        "resourceGroup": "rg-t108-webshop"
+       }
+      ],
+      "requestTimeout": 30,
+      "sniName": null,
+      "validateCertChainAndExpiry": true,
+      "validateSNI": true
+     },
+     "resourceGroup": "rg-t108-webshop",
+     "type": "Microsoft.Network/applicationGateways/backendHttpSettingsCollection"
+    }
+   ],
+   "backendSettingsCollection": [],
+   "defaultPredefinedSslPolicy": "AppGwSslPolicy20220101",
+   "entraJWTValidationConfigs": [],
+   "firewallPolicy": {
+    "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/ApplicationGatewayWebApplicationFirewallPolicies/t108-gw-waf",
+    "resourceGroup": "rg-t108-webshop"
+   },
+   "frontendIPConfigurations": [
+    {
+     "etag": "W/\"<id>\"",
+     "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/applicationGateways/t108-gw/frontendIPConfigurations/public",
+     "name": "public",
+     "properties": {
+      "httpListeners": [
+       {
+        "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/applicationGateways/t108-gw/httpListeners/https",
+        "resourceGroup": "rg-t108-webshop"
+       }
+      ],
+      "privateIPAllocationMethod": "Dynamic",
+      "provisioningState": "Succeeded",
+      "publicIPAddress": "<masked>"
+     },
+     "resourceGroup": "rg-t108-webshop",
+     "type": "Microsoft.Network/applicationGateways/frontendIPConfigurations"
+    }
+   ],
+   "frontendPorts": [
+    {
+     "etag": "W/\"<id>\"",
+     "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/applicationGateways/t108-gw/frontendPorts/https",
+     "name": "https",
+     "properties": {
+      "httpListeners": [
+       {
+        "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/applicationGateways/t108-gw/httpListeners/https",
+        "resourceGroup": "rg-t108-webshop"
+       }
+      ],
+      "port": 443,
+      "provisioningState": "Succeeded"
+     },
+     "resourceGroup": "rg-t108-webshop",
+     "type": "Microsoft.Network/applicationGateways/frontendPorts"
+    }
+   ],
+   "gatewayIPConfigurations": [
+    {
+     "etag": "W/\"<id>\"",
+     "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/applicationGateways/t108-gw/gatewayIPConfigurations/ip",
+     "name": "ip",
+     "properties": {
+      "provisioningState": "Succeeded",
+      "subnet": {
+       "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/virtualNetworks/t108-vnet/subnets/gateway",
+       "resourceGroup": "rg-t108-webshop"
+      }
+     },
+     "resourceGroup": "rg-t108-webshop",
+     "type": "Microsoft.Network/applicationGateways/gatewayIPConfigurations"
+    }
+   ],
+   "httpListeners": [
+    {
+     "etag": "W/\"<id>\"",
+     "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/applicationGateways/t108-gw/httpListeners/https",
+     "name": "https",
+     "properties": {
+      "enableHttp3": false,
+      "frontendIPConfiguration": {
+       "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/applicationGateways/t108-gw/frontendIPConfigurations/public",
+       "resourceGroup": "rg-t108-webshop"
+      },
+      "frontendPort": {
+       "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/applicationGateways/t108-gw/frontendPorts/https",
+       "resourceGroup": "rg-t108-webshop"
+      },
+      "hostNames": [],
+      "protocol": "Https",
+      "provisioningState": "Succeeded",
+      "requestRoutingRules": [
+       {
+        "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/applicationGateways/t108-gw/requestRoutingRules/portal",
+        "resourceGroup": "rg-t108-webshop"
+       }
+      ],
+      "requireServerNameIndication": false,
+      "sslCertificate": {
+       "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/applicationGateways/t108-gw/sslCertificates/lab",
+       "resourceGroup": "rg-t108-webshop"
+      }
+     },
+     "resourceGroup": "rg-t108-webshop",
+     "type": "Microsoft.Network/applicationGateways/httpListeners"
+    }
+   ],
+   "listeners": [],
+   "loadDistributionPolicies": [],
+   "operationalState": "Running",
+   "privateEndpointConnections": [],
+   "privateLinkConfigurations": [],
+   "probes": [
+    {
+     "etag": "W/\"<id>\"",
+     "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/applicationGateways/t108-gw/probes/portal",
+     "name": "portal",
+     "properties": {
+      "backendHttpSettings": [
+       {
+        "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/applicationGateways/t108-gw/backendHttpSettingsCollection/https",
+        "resourceGroup": "rg-t108-webshop"
+       }
+      ],
+      "enableProbeProxyProtocolHeader": false,
+      "interval": 30,
+      "match": {
+       "statusCodes": [
+        "200-399"
+       ]
+      },
+      "minServers": 0,
+      "path": "/",
+      "pickHostNameFromBackendHttpSettings": true,
+      "protocol": "Https",
+      "provisioningState": "Succeeded",
+      "timeout": 30,
+      "unhealthyThreshold": 3
+     },
+     "resourceGroup": "rg-t108-webshop",
+     "type": "Microsoft.Network/applicationGateways/probes"
+    }
+   ],
+   "provisioningState": "Succeeded",
+   "redirectConfigurations": [],
+   "requestRoutingRules": [
+    {
+     "etag": "W/\"<id>\"",
+     "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/applicationGateways/t108-gw/requestRoutingRules/portal",
+     "name": "portal",
+     "properties": {
+      "backendAddressPool": {
+       "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/applicationGateways/t108-gw/backendAddressPools/portal",
+       "resourceGroup": "rg-t108-webshop"
+      },
+      "backendHttpSettings": {
+       "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/applicationGateways/t108-gw/backendHttpSettingsCollection/https",
+       "resourceGroup": "rg-t108-webshop"
+      },
+      "httpListener": {
+       "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/applicationGateways/t108-gw/httpListeners/https",
+       "resourceGroup": "rg-t108-webshop"
+      },
+      "priority": 100,
+      "provisioningState": "Succeeded",
+      "rewriteRuleSet": {
+       "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/applicationGateways/t108-gw/rewriteRuleSets/headers",
+       "resourceGroup": "rg-t108-webshop"
+      },
+      "ruleType": "Basic"
+     },
+     "resourceGroup": "rg-t108-webshop",
+     "type": "Microsoft.Network/applicationGateways/requestRoutingRules"
+    }
+   ],
+   "resourceGuid": "<id>",
+   "rewriteRuleSets": [
+    {
+     "etag": "W/\"<id>\"",
+     "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/applicationGateways/t108-gw/rewriteRuleSets/headers",
+     "name": "headers",
+     "properties": {
+      "provisioningState": "Succeeded",
+      "requestRoutingRules": [
+       {
+        "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/applicationGateways/t108-gw/requestRoutingRules/portal",
+        "resourceGroup": "rg-t108-webshop"
+       }
+      ],
+      "rewriteRules": [
+       {
+        "actionSet": {
+         "requestHeaderConfigurations": [],
+         "responseHeaderConfigurations": [
+          {
+           "headerName": "Strict-Transport-Security",
+           "headerValue": "max-age=31536000"
+          },
+          {
+           "headerName": "X-Content-Type-Options",
+           "headerValue": "nosniff"
+          },
+          {
+           "headerName": "Server",
+           "headerValue": ""
+          }
+         ]
+        },
+        "conditions": [],
+        "name": "safer-responses",
+        "ruleSequence": 100
+       }
+      ]
+     },
+     "resourceGroup": "rg-t108-webshop",
+     "type": "Microsoft.Network/applicationGateways/rewriteRuleSets"
+    }
+   ],
+   "routingRules": [],
+   "sku": {
+    "family": "Generation_2",
+    "name": "WAF_v2",
+    "tier": "WAF_v2"
+   },
+   "sslCertificates": [
+    {
+     "etag": "W/\"<id>\"",
+     "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/applicationGateways/t108-gw/sslCertificates/lab",
+     "name": "lab",
+     "properties": {
+      "httpListeners": [
+       {
+        "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Network/applicationGateways/t108-gw/httpListeners/https",
+        "resourceGroup": "rg-t108-webshop"
+       }
+      ],
+      "provisioningState": "Succeeded",
+      "publicCertData": "<masked>"
+     },
+     "resourceGroup": "rg-t108-webshop",
+     "type": "Microsoft.Network/applicationGateways/sslCertificates"
+    }
+   ],
+   "sslPolicy": {
+    "policyName": "AppGwSslPolicy20220101",
+    "policyType": "Predefined"
+   },
+   "sslProfiles": [],
+   "trustedClientCertificates": [],
+   "trustedRootCertificates": [],
+   "urlPathMaps": []
+  },
+  "resourceGroup": "rg-t108-webshop",
+  "sku": null,
+  "tags": null,
+  "type": "Microsoft.Network/applicationGateways"
+ },
+ {
+  "name": "t108-shop-acimgj/config/web",
+  "properties": {
+   "acrUseManagedIdentityCreds": false,
+   "acrUserManagedIdentityId": null,
+   "alwaysOn": false,
+   "apiDefinition": null,
+   "apiManagementConfig": null,
+   "appCommandLine": "node -e \"eval(process.env.SERVER_JS)\"",
+   "appSettings": null,
+   "autoHealEnabled": false,
+   "autoHealRules": null,
+   "autoSwapSlotName": null,
+   "azureStorageAccounts": {},
+   "connectionStrings": null,
+   "cors": null,
+   "defaultDocuments": [
+    "Default.htm",
+    "Default.html",
+    "Default.asp",
+    "index.htm",
+    "index.html",
+    "iisstart.htm",
+    "default.aspx",
+    "index.php",
+    "hostingstart.html"
+   ],
+   "detailedErrorLoggingEnabled": false,
+   "documentRoot": null,
+   "elasticWebAppScaleLimit": 0,
+   "experiments": {
+    "rampUpRules": []
+   },
+   "ftpsState": "Disabled",
+   "functionAppScaleLimit": null,
+   "functionsRuntimeScaleMonitoringEnabled": false,
+   "handlerMappings": null,
+   "healthCheckPath": null,
+   "http20Enabled": false,
+   "http20ProxyFlag": 0,
+   "httpLoggingEnabled": false,
+   "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Web/sites/t108-shop-acimgj/config/web",
+   "ipSecurityRestrictions": [
+    {
+     "action": "Allow",
+     "description": null,
+     "headers": {
+      "x-azure-fdid": "<masked>"
+     },
+     "ipAddress": "AzureFrontDoor.Backend",
+     "name": "only-our-front-door",
+     "priority": 100,
+     "subnetMask": null,
+     "subnetTrafficTag": null,
+     "tag": "ServiceTag",
+     "vnetSubnetResourceId": null,
+     "vnetTrafficTag": null
+    },
+    {
+     "action": "Deny",
+     "description": "Deny all access",
+     "headers": null,
+     "ipAddress": "<masked>",
+     "name": "Deny all",
+     "priority": 2147483647,
+     "subnetMask": null,
+     "subnetTrafficTag": null,
+     "tag": null,
+     "vnetSubnetResourceId": null,
+     "vnetTrafficTag": null
+    }
+   ],
+   "ipSecurityRestrictionsDefaultAction": "Deny",
+   "javaContainer": null,
+   "javaContainerVersion": null,
+   "javaVersion": null,
+   "keyVaultReferenceIdentity": null,
+   "kind": null,
+   "limits": null,
+   "linuxFxVersion": "NODE|22-lts",
+   "loadBalancing": "LeastRequests",
+   "localMySqlEnabled": false,
+   "logsDirectorySizeLimit": 35,
+   "machineKey": null,
+   "managedPipelineMode": "Integrated",
+   "managedServiceIdentityId": null,
+   "metadata": null,
+   "minTlsCipherSuite": null,
+   "minTlsVersion": "1.2",
+   "minimumElasticInstanceCount": 0,
+   "name": "t108-shop-acimgj",
+   "netFrameworkVersion": "v4.0",
+   "nodeVersion": "",
+   "numberOfWorkers": 1,
+   "phpVersion": "",
+   "powerShellVersion": "",
+   "preWarmedInstanceCount": 0,
+   "publicNetworkAccess": "Disabled",
+   "publishingUsername": "$t108-shop-acimgj",
+   "push": null,
+   "pythonVersion": "",
+   "remoteDebuggingEnabled": false,
+   "remoteDebuggingVersion": null,
+   "requestTracingEnabled": false,
+   "requestTracingExpirationTime": null,
+   "resourceGroup": "rg-t108-webshop",
+   "scmIpSecurityRestrictions": [
+    {
+     "action": "Deny",
+     "description": "Deny all access",
+     "headers": null,
+     "ipAddress": "<masked>",
+     "name": "Deny all",
+     "priority": 2147483647,
+     "subnetMask": null,
+     "subnetTrafficTag": null,
+     "tag": null,
+     "vnetSubnetResourceId": null,
+     "vnetTrafficTag": null
+    }
+   ],
+   "scmIpSecurityRestrictionsDefaultAction": "Deny",
+   "scmIpSecurityRestrictionsUseMain": false,
+   "scmMinTlsVersion": "1.2",
+   "scmType": "None",
+   "systemData": null,
+   "tracingOptions": null,
+   "type": "Microsoft.Web/sites/config",
+   "use32BitWorkerProcess": true,
+   "virtualApplications": [
+    {
+     "physicalPath": "site\\wwwroot",
+     "preloadEnabled": false,
+     "virtualDirectories": null,
+     "virtualPath": "/"
+    }
+   ],
+   "vnetName": "",
+   "vnetPrivatePortsCount": 0,
+   "vnetRouteAllEnabled": false,
+   "webSocketsEnabled": false,
+   "websiteTimeZone": null,
+   "windowsFxVersion": null,
+   "xManagedServiceIdentityId": null
+  }
+ },
+ {
+  "name": "t108-portal-acimgj/config/web",
+  "properties": {
+   "acrUseManagedIdentityCreds": false,
+   "acrUserManagedIdentityId": null,
+   "alwaysOn": false,
+   "apiDefinition": null,
+   "apiManagementConfig": null,
+   "appCommandLine": "node -e \"eval(process.env.SERVER_JS)\"",
+   "appSettings": null,
+   "autoHealEnabled": false,
+   "autoHealRules": null,
+   "autoSwapSlotName": null,
+   "azureStorageAccounts": {},
+   "connectionStrings": null,
+   "cors": null,
+   "defaultDocuments": [
+    "Default.htm",
+    "Default.html",
+    "Default.asp",
+    "index.htm",
+    "index.html",
+    "iisstart.htm",
+    "default.aspx",
+    "index.php",
+    "hostingstart.html"
+   ],
+   "detailedErrorLoggingEnabled": false,
+   "documentRoot": null,
+   "elasticWebAppScaleLimit": 0,
+   "experiments": {
+    "rampUpRules": []
+   },
+   "ftpsState": "Disabled",
+   "functionAppScaleLimit": null,
+   "functionsRuntimeScaleMonitoringEnabled": false,
+   "handlerMappings": null,
+   "healthCheckPath": null,
+   "http20Enabled": false,
+   "http20ProxyFlag": 0,
+   "httpLoggingEnabled": true,
+   "id": "/subscriptions/<id>/resourceGroups/rg-t108-webshop/providers/Microsoft.Web/sites/t108-portal-acimgj/config/web",
+   "ipSecurityRestrictions": [
+    {
+     "action": "Allow",
+     "description": null,
+     "headers": null,
+     "ipAddress": "<masked>",
+     "name": "only-the-gateway",
+     "priority": 100,
+     "subnetMask": null,
+     "subnetTrafficTag": null,
+     "tag": "Default",
+     "vnetSubnetResourceId": null,
+     "vnetTrafficTag": null
+    },
+    {
+     "action": "Deny",
+     "description": "Deny all access",
+     "headers": null,
+     "ipAddress": "<masked>",
+     "name": "Deny all",
+     "priority": 2147483647,
+     "subnetMask": null,
+     "subnetTrafficTag": null,
+     "tag": null,
+     "vnetSubnetResourceId": null,
+     "vnetTrafficTag": null
+    }
+   ],
+   "ipSecurityRestrictionsDefaultAction": "Deny",
+   "javaContainer": null,
+   "javaContainerVersion": null,
+   "javaVersion": null,
+   "keyVaultReferenceIdentity": null,
+   "kind": null,
+   "limits": null,
+   "linuxFxVersion": "NODE|22-lts",
+   "loadBalancing": "LeastRequests",
+   "localMySqlEnabled": false,
+   "logsDirectorySizeLimit": 100,
+   "machineKey": null,
+   "managedPipelineMode": "Integrated",
+   "managedServiceIdentityId": null,
+   "metadata": null,
+   "minTlsCipherSuite": null,
+   "minTlsVersion": "1.2",
+   "minimumElasticInstanceCount": 1,
+   "name": "t108-portal-acimgj",
+   "netFrameworkVersion": "v4.0",
+   "nodeVersion": "",
+   "numberOfWorkers": 1,
+   "phpVersion": "",
+   "powerShellVersion": "",
+   "preWarmedInstanceCount": 0,
+   "publicNetworkAccess": "Enabled",
+   "publishingUsername": "$t108-portal-acimgj",
+   "push": null,
+   "pythonVersion": "",
+   "remoteDebuggingEnabled": false,
+   "remoteDebuggingVersion": "VS2022",
+   "requestTracingEnabled": false,
+   "requestTracingExpirationTime": null,
+   "resourceGroup": "rg-t108-webshop",
+   "scmIpSecurityRestrictions": [
+    {
+     "action": "Deny",
+     "description": "Deny all access",
+     "headers": null,
+     "ipAddress": "<masked>",
+     "name": "Deny all",
+     "priority": 2147483647,
+     "subnetMask": null,
+     "subnetTrafficTag": null,
+     "tag": null,
+     "vnetSubnetResourceId": null,
+     "vnetTrafficTag": null
+    }
+   ],
+   "scmIpSecurityRestrictionsDefaultAction": "Deny",
+   "scmIpSecurityRestrictionsUseMain": false,
+   "scmMinTlsVersion": "1.2",
+   "scmType": "None",
+   "systemData": null,
+   "tracingOptions": null,
+   "type": "Microsoft.Web/sites/config",
+   "use32BitWorkerProcess": true,
+   "virtualApplications": [
+    {
+     "physicalPath": "site\\wwwroot",
+     "preloadEnabled": false,
+     "virtualDirectories": null,
+     "virtualPath": "/"
+    }
+   ],
+   "vnetName": "",
+   "vnetPrivatePortsCount": 0,
+   "vnetRouteAllEnabled": false,
+   "webSocketsEnabled": false,
+   "websiteTimeZone": null,
+   "windowsFxVersion": null,
+   "xManagedServiceIdentityId": null
+  }
+ }
+]

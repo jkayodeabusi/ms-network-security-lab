@@ -1,0 +1,4 @@
+Step 4, Detection mode, 2026-12-30T20:46:24Z: SQL injection probe to the gateway
+HTTP 200
+Strict-Transport-Security: max-age=31536000
+X-Content-Type-Options: nosniff

@@ -36,7 +36,7 @@ Episodes marked *Coming soon* get their lab folder when the episode is built.
 | T1·05 | ARCH 1 · Designing a Zero Trust Identity Architecture with Microsoft Entra | A · Identity and access | — | — | Coming soon |
 | T1·06 | [Building a Secure Azure Hub-and-Spoke Network with Virtual Network Manager and Azure Firewall](track1-cloud-ai-data/06-hub-spoke-network/) | B · Network | Azure, billed by the hour | — | Code and guide only; live run failed at the firewall |
 | T1·07 | Connecting Factories to Azure with VPN, ExpressRoute and Entra Private Access | B · Network | — | — | Coming soon |
-| T1·08 | Protecting Public Web Apps on Azure with Front Door WAF and DDoS Protection | B · Network | — | — | Coming soon |
+| T1·08 | [Protecting Public Web Apps on Azure with Front Door WAF and DDoS Protection](track1-cloud-ai-data/08-protecting-web-apps/) | B · Network | None; paid resources by the hour | [interactive](https://jkayodeabusi.github.io/ms-network-security-lab/track1-cloud-ai-data/08-protecting-web-apps/architecture/solution-report.html) | Run live 2026-12-30; torn down |
 | T1·09 | Removing Public Access to Azure PaaS with Private Endpoints and Network Security Perimeter | B · Network | — | — | Coming soon |
 | T1·10 | ARCH 2 · Designing Azure Hybrid and Multicloud Network Security with SSE | B · Network | — | — | Coming soon |
 | T1·11 | Governing Azure Subscriptions at Scale with Management Groups and Azure Policy | C · Platform, workloads and AI apps | — | — | Coming soon |

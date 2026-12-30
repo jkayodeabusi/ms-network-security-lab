@@ -1,0 +1,16 @@
+ok    deploy: gateway starts in Detection
+ok    deploy: lock-down defaults are on
+ok    deploy: self-signed PFX opens with its password
+ok    deploy: parameter file with secrets is deleted
+ok    deploy: private endpoint approved
+ok    token: signature checks out
+ok    verify healthy: 0 FAIL
+ok    break-it stage 1: exactly 1 FAIL (second lock holds)
+ok    break-it stage 2: direct request now gets through
+ok    deploy -OriginOnly: redeploys only the origins file
+ok    server: / gives 200
+ok    curl: 30 parallel sign-ins, all 401 (got 30)
+
+12 passed, 0 failed
+
+az bicep build (main and origins): no errors, no linter warnings
