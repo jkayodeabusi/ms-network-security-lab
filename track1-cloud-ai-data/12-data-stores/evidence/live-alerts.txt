@@ -1,0 +1,4 @@
+WARNING: Subtype value AAD has no mapping, use base class ResourceIdentifier.
+Name                                        Sev    Time
+------------------------------------------  -----  --------------------------------
+Malicious blob uploaded to storage account  High   2026-12-30T20:11:27.690000+00:00

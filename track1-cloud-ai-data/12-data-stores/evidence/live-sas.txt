@@ -1,0 +1,2 @@
+Year-long SAS while Shared Key is on : HTTP 200
+Same SAS with Shared Key off         : HTTP 403

@@ -1,0 +1,2 @@
+HELD      lamp-151125.png  (scan: Malicious)
+PROMOTED  mug-151125.png  (scan: No threats found)

@@ -1,0 +1,27 @@
+{
+  "defaultAction": "Deny",
+  "publicBlob": false,
+  "sas": {
+    "expirationAction": "Block",
+    "requireUserBoundUserDelegationSas": false,
+    "requireUserBoundUserDelegationSasAction": "None",
+    "sasExpirationPeriod": "0.01:00:00"
+  },
+  "sharedKey": false,
+  "tls": "TLS1_2"
+}
+{
+  "bypass": "AzureServices",
+  "defaultAction": "Deny",
+  "purge": true,
+  "rbac": true
+}
+{
+  "entraOnly": true
+}
+{
+  "keyType": "AzureKeyVault"
+}
+{
+  "keyVaultPlan": "Standard"
+}

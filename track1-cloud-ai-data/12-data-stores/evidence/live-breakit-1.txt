@@ -1,0 +1,22 @@
+== scanning off
+Malware scanning on upload: False
+== upload
+uploaded uploads/mug-152118.png
+uploaded uploads/lamp-152118.png
+== tags
+uploads/lamp-151125.png
+    Malware Scanning scan result = Malicious
+    Malware Scanning scan time UTC = 2026-12-30 20:11:27Z
+uploads/lamp-152118.png
+uploads/mug-151125.png
+    Malware Scanning scan result = No threats found
+    Malware Scanning scan time UTC = 2026-12-30 20:11:26Z
+uploads/mug-152118.png
+ai-ingest/mug-151125.png
+    Malware Scanning scan result = No threats found
+    Malware Scanning scan time UTC = 2026-12-30 20:13:38Z
+== gate, strict
+HELD      lamp-151125.png  (scan: Malicious)
+HELD      lamp-152118.png  (scan: none)
+PROMOTED  mug-151125.png  (scan: No threats found)
+HELD      mug-152118.png  (scan: none)

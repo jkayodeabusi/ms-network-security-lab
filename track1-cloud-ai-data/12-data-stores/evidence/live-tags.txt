@@ -1,0 +1,6 @@
+uploads/lamp-151125.png
+    Malware Scanning scan result = Malicious
+    Malware Scanning scan time UTC = 2026-12-30 20:11:27Z
+uploads/mug-151125.png
+    Malware Scanning scan result = No threats found
+    Malware Scanning scan time UTC = 2026-12-30 20:11:26Z

@@ -1,0 +1,27 @@
+Deployed. Next: upload.ps1, promote.ps1, verify.ps1
+Waiting 3 minutes for role assignments to take effect...
+uploaded uploads/mug-155440.png
+uploaded uploads/lamp-155440.png
+Waiting 2 minutes for the scan...
+HELD      lamp-151125.png  (scan: Malicious)
+HELD      lamp-155440.png  (scan: Malicious)
+PROMOTED  mug-151125.png  (scan: No threats found)
+PROMOTED  mug-155440.png  (scan: No threats found)
+PASS  1  Shared Key off
+PASS  1  Public blob access off
+PASS  1  Storage firewall default Deny
+PASS  2  Gate requires a clean scan
+PASS  3  Invoices immutable
+PASS  5  Malware scanning on upload
+PASS  5  Scan cap set
+PASS  6  Vault uses RBAC
+PASS  6  Vault purge protection
+PASS  6  Vault firewall default Deny
+PASS  7  SQL Entra-only
+PASS  8  TDE protector is our key
+PASS  9  Auditing to Azure Monitor
+PASS  10 Defender for SQL on
+PASS  11 Defender for Key Vault on
+0 FAIL
+Year-long SAS while Shared Key is on : HTTP 200
+Same SAS with Shared Key off         : HTTP 403

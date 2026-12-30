@@ -1,0 +1,20 @@
+PASS parse common.ps1
+PASS parse deploy.ps1
+PASS parse leaked-sas.ps1
+PASS parse promote.ps1
+PASS parse run-lab.ps1
+PASS parse set-scanning.ps1
+PASS parse teardown.ps1
+PASS parse test-offline.ps1
+PASS parse upload.ps1
+PASS parse verify.ps1
+PASS gate strict=True result='No threats found' -> True
+PASS gate strict=True result='Malicious' -> False
+PASS gate strict=True result='' -> False
+PASS gate strict=True result='Error' -> False
+PASS gate strict=True result='Not scanned' -> False
+PASS gate strict=False result='No threats found' -> True
+PASS gate strict=False result='Malicious' -> False
+PASS gate strict=False result='' -> True
+PASS gate strict=False result='Error' -> True
+0 FAIL

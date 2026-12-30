@@ -1,0 +1,16 @@
+PASS  1  Shared Key off
+PASS  1  Public blob access off
+PASS  1  Storage firewall default Deny
+PASS  2  Gate requires a clean scan
+PASS  3  Invoices immutable
+PASS  5  Malware scanning on upload
+PASS  5  Scan cap set
+PASS  6  Vault uses RBAC
+PASS  6  Vault purge protection
+PASS  6  Vault firewall default Deny
+PASS  7  SQL Entra-only
+PASS  8  TDE protector is our key
+PASS  9  Auditing to Azure Monitor
+PASS  10 Defender for SQL on
+PASS  11 Defender for Key Vault on
+0 FAIL
