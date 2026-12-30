@@ -1,0 +1,1 @@
+Deleted. Read it back: az group exists --name rg-t107-aldergate  ->  false

@@ -1,0 +1,1 @@
+reset 20:27:32 UTC, resilient, window to 20:32:00: 27 uploads, 0 failed, longest gap between tries 11 s

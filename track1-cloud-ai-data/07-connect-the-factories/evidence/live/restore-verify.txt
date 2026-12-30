@@ -1,0 +1,25 @@
+
+Step Status Check                                                          Detail         
+---- ------ -----                                                          ------         
+   2 PASS   Cloud gateway SKU is zone-redundant                            VpnGw1AZ       
+   2 PASS   Cloud gateway is route-based with BGP                                         
+   2 PASS   Cloud gateway is active-active                                                
+   3 PASS   cn-t107-plant-to-cloud1: BGP on                                               
+   3 PASS   cn-t107-plant-to-cloud1: connected                             Connected      
+   3 PASS   cn-t107-plant-to-cloud0: custom IPsec/IKE policy                              
+   3 PASS   The plant network is a learned route, not a typed one                         
+   3 PASS   The cloud gateway hears the plant over BGP from both instances 2 session(s)   
+   3 PASS   cn-t107-plant-to-cloud1: custom IPsec/IKE policy                              
+   3 PASS   cn-t107-cloud-to-plant: BGP on                                                
+   3 PASS   cn-t107-cloud-to-plant: connected                              Connected      
+   3 PASS   The plant has a tunnel to each of the two cloud instances      2 connection(s)
+   3 PASS   cn-t107-plant-to-cloud0: BGP on                                               
+   3 PASS   cn-t107-plant-to-cloud0: connected                             Connected      
+   3 PASS   cn-t107-cloud-to-plant: custom IPsec/IKE policy                               
+   4 PASS   Storage account keys are off                                                  
+   4 PASS   Storage has no public network access                                          
+   5 PASS   The last 6 uploads worked, to a private 10.70 address          6 of 6         
+
+
+
+18 PASS, 0 FAIL

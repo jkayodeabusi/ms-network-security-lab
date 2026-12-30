@@ -1,0 +1,2 @@
+﻿reset at 20:58:15 UTC, watched to 21:08:31 · single · 61 uploads, 1 failed, longest gap between tries 18 s (ending 20:59:05)
+20:58:47 FAIL 000 
