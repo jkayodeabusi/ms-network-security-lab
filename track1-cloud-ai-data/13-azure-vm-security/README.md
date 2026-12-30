@@ -49,7 +49,9 @@ the first backup. The exported settings and job records from our run are in `evi
 - Break-it: with multi-user authorization on, both attacks were refused. With it off, both were allowed: protection
   stopped and the data went to soft delete with about 14 days left. Restore brought verify back to 0 FAIL.
 - Quota: the subscription had none for the B-series size first chosen, so the lab uses `Standard_D2als_v6`.
-- Azure Backup also made a resource group, `AzureBackupRG_swedencentral_1`, for its snapshots. Check it at teardown.
+- Azure Backup keeps its snapshots in `AzureBackupRG_<region>_1`. The first teardown left them there; `teardown.ps1`
+  now removes them. **Torn down 2026-12-30** (`evidence/live/09-teardown-readback.txt`). Soft-deleted backup data and
+  the vault stay, free, for 14 days. The encryption-at-host registration stays on (free).
 
 ## Not run
 Just-in-time access (paid plan off), the Bastion sign-in, portal screenshots, the portal path in the guide.

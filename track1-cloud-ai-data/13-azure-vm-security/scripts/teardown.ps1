@@ -21,6 +21,14 @@ if ($has) {
 foreach ($g in $cfg.WorkRg, $cfg.GuardRg) {
     if ((Invoke-Az @('group', 'exists', '-n', $g)) -eq 'true' -and $PSCmdlet.ShouldProcess($g, 'delete resource group')) { Invoke-Az @('group', 'delete', '-n', $g, '--yes') | Out-Null }
 }
+# Azure Backup keeps the server's snapshots in its own group, which the steps above do not remove.
+foreach ($g in @(Get-AzJson @('group', 'list') | ForEach-Object { $_.name } | Where-Object { $_ -like "AzureBackupRG_$($cfg.Location)_*" })) {
+    foreach ($c in @(Get-AzJson @('resource', 'list', '-g', $g) | Where-Object { $_.name -like 'AzureBackup_vm-t113-files_*' })) {
+        if ($PSCmdlet.ShouldProcess($c.name, 'delete the backup snapshot collection')) { Invoke-Az @('resource', 'delete', '--ids', $c.id) | Out-Null }
+    }
+    $left = Get-AzJson @('resource', 'list', '-g', $g)
+    if (-not @($left | Where-Object { $_ }).Count -and $PSCmdlet.ShouldProcess($g, 'delete the empty backup group')) { Invoke-Az @('group', 'delete', '-n', $g, '--yes') | Out-Null }
+}
 foreach ($app in @(Get-AzJson @('ad', 'app', 'list', '--display-name', $cfg.AttackerName))) {
     if ($app -and $PSCmdlet.ShouldProcess($cfg.AttackerName, 'delete the test service principal')) { Invoke-Az @('ad', 'app', 'delete', '--id', $app.appId) | Out-Null }
 }

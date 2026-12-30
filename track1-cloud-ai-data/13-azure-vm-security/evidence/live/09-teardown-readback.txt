@@ -1,0 +1,7 @@
+Teardown, 2026-12-30: teardown.ps1, then its added snapshot step.
+
+Read back:
+resource groups rg-t113-*: 0
+AzureBackupRG_*: 0
+test app t113-backup-admin: 0
+Defender for Servers: Free
