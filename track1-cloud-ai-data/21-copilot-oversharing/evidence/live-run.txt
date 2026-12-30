@@ -1,0 +1,66 @@
+T1-21 live run, 2026-12-30, dev tenant. Steps 0 to 3. Names of other sites are hidden by the script.
+
+BEFORE
+>>> find-oversharing.ps1
+listed  another site (1) · in no site group: not proof of a problem, but check its files and folders
+OPEN    another site (2) · everyone is in 1 site group(s), so the whole site is open
+listed  another site (3) · in no site group: not proof of a problem, but check its files and folders
+listed  another site (4) · in no site group: not proof of a problem, but check its files and folders
+OPEN    T1-21 People team · everyone is in 1 site group(s), so the whole site is open
+listed  another site (6) · in no site group: not proof of a problem, but check its files and folders
+listed  another site (7) · in no site group: not proof of a problem, but check its files and folders
+listed  another site (8) · in no site group: not proof of a problem, but check its files and folders
+listed  another site (9) · in no site group: not proof of a problem, but check its files and folders
+OPEN    another site (10) · everyone is in 1 site group(s), so the whole site is open
+
+10 sites · 3 open to everyone · 7 only listed · 0 could not be read (you don't administer them)
+<<< exit 0
+>>> verify.ps1
+PASS  Step 0 · the lab site exists
+FAIL  Step 2 · "everyone" is not on the site
+FAIL  Step 2 · payroll can read the site
+PASS  Step 3 · no sharing outside the company
+FAIL  Step 3 · new links go to named people
+SKIP  Step 3 · tenant: people picker (only with -Enforced)
+SKIP  Step 4 · discovery and access restriction (HasSam is off)
+
+2 PASS · 3 FAIL · 2 SKIP
+<<< exit 1
+Check Permissions page, ordinary test user: Read, given through the T1-21 People team Visitors group
+
+FIRST FIX: did not work. SharePoint lists login names without the claim prefix, so the script never found the entry. verify.ps1 caught it (2 FAIL).
+
+AFTER THE CORRECTED FIX
+>>> deploy.ps1
+Step 2   payroll can read the site, everyone else is out
+Step 3   sharing: inside only, links go to named people
+Step 4   SKIPPED: needs a Copilot licence, SAM Plan 1 or E7 (HasSam is off)
+<<< exit 0
+>>> verify.ps1
+PASS  Step 0 · the lab site exists
+PASS  Step 2 · "everyone" is in no site group
+PASS  Step 2 · payroll can read the site
+PASS  Step 3 · no sharing outside the company
+PASS  Step 3 · new links go to named people
+SKIP  Step 3 · tenant: people picker (only with -Enforced)
+SKIP  Step 4 · discovery and access restriction (HasSam is off)
+
+5 PASS · 0 FAIL · 2 SKIP
+<<< exit 0
+>>> find-oversharing.ps1
+listed  another site (1) · in no site group: not proof of a problem, but check its files and folders
+OPEN    another site (2) · everyone is in 1 site group(s), so the whole site is open
+listed  another site (3) · in no site group: not proof of a problem, but check its files and folders
+listed  another site (4) · in no site group: not proof of a problem, but check its files and folders
+listed  T1-21 People team · in no site group: not proof of a problem, but check its files and folders
+listed  another site (6) · in no site group: not proof of a problem, but check its files and folders
+listed  another site (7) · in no site group: not proof of a problem, but check its files and folders
+listed  another site (8) · in no site group: not proof of a problem, but check its files and folders
+listed  another site (9) · in no site group: not proof of a problem, but check its files and folders
+OPEN    another site (10) · everyone is in 1 site group(s), so the whole site is open
+
+10 sites · 2 open to everyone · 8 only listed · 0 could not be read (you don't administer them)
+<<< exit 0
+Check Permissions page, same test user: None
+
+Not done: replay.ps1 (nobody has signed in as the test user), Step 4 (no licence), Steps 5 to 7, live break-it.

@@ -1,0 +1,63 @@
+T1-21 offline tests, 2026-12-30. Stand-in cmdlets, no tenant. SharePoint parameters checked against Microsoft's reference pages.
+
+OK    plant -WhatIf makes nothing
+OK    deploy before planting: stops
+OK    plant-site opens the site to everyone 
+OK    plant-graph: 2 groups and the file 
+OK    planting twice adds nothing
+OK    find: 
+4 sites · 2 open to everyone · 1 only listed · 1 could not be read (you don't administer them)
+OK    find never prints another site's address
+OK    replay refuses the admin
+OK    before: the pilot user is EXPOSED
+OK    replay: a network error is not a "no"
+OK    gate: closed with no verify
+OK    verify before the fix: 
+1 PASS · 4 FAIL · 2 SKIP
+OK    gate: closed on a FAIL
+OK    deploy -WhatIf changes nothing
+OK    a removal that does nothing: deploy says so
+OK    deploy without -Enforce leaves the tenant alone
+OK    deploy leaves the other site alone
+OK    no licence: Step 4 says SKIPPED
+OK    verify after: 
+5 PASS · 0 FAIL · 2 SKIP
+OK    after: the pilot user is not exposed
+OK    gate opens, but no licence while EnableLicence is off
+OK    gate: closed when the check is old
+OK    SAM on, tenant not allowed: says so
+OK    SAM: both locks on 
+OK    verify -Enforced: 
+8 PASS · 0 FAIL · 0 SKIP
+OK    licence assigned through the gate 
+OK    SAM report starts
+OK    break-it is a one-line change
+OK    break-it with SAM: 
+5 PASS · 3 FAIL · 0 SKIP
+OK    break-it: the gate is closed
+OK    break-it: exposed again
+OK    break-it without SAM: 
+4 PASS · 1 FAIL · 2 SKIP
+OK    restore: 
+8 PASS · 0 FAIL · 0 SKIP
+OK    usage saves to state
+OK    wrong tenant: stops
+OK    teardown -WhatIf changes nothing
+OK    teardown: site gone, tenant settings back 
+OK    teardown -Groups: licence off, only our groups gone 
+OK    teardown will not delete a site it did not make
+OK    a site path outside the lab: stops
+OK    New-SPOSite : 5 parameters are on Microsoft's page 
+OK    Start-SPODataAccessGovernanceInsight : 2 parameters are on Microsoft's page 
+OK    New-SPOSiteGroup : 3 parameters are on Microsoft's page 
+OK    Set-SPOTenant : 2 parameters are on Microsoft's page 
+OK    Get-SPOUser : 2 parameters are on Microsoft's page 
+OK    Add-SPOUser : 3 parameters are on Microsoft's page 
+OK    Get-SPOSite : 3 parameters are on Microsoft's page 
+OK    Remove-SPOSite : 2 parameters are on Microsoft's page 
+OK    Remove-SPOUser : 3 parameters are on Microsoft's page 
+OK    Get-SPOSiteGroup : 1 parameters are on Microsoft's page 
+OK    Set-SPOSite : 7 parameters are on Microsoft's page 
+OK    Connect-SPOService : 2 parameters are on Microsoft's page 
+
+failures: 0
