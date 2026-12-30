@@ -1,0 +1,8 @@
+# T1·22 test 3: mail as "Morgan Ellery" after the restore · 2026-12-30 14:10:18 local
+Subject:            Quick catch-up (same text as tests 1 and 2)
+Result:             QUARANTINED, never reached the mailbox
+Caught by:          Anti-spam policy "Default", High Confidence Phish (CAT:HPHISH). NOT the CFO policy.
+Carried the CFO's name: yes
+Reads as:           High Confidence Phish outranks user impersonation, so this mail can't show whether the CFO policy would have acted.
+                    The restore itself is confirmed by verify.ps1 (live-07-restored.txt), not by this mail.
+Likely reason:      the same text from the same sender for the third time. Not confirmed.

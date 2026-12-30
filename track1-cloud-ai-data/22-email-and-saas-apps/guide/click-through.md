@@ -3,7 +3,7 @@
 Same end state as the scripts, step for step. When you're done, run `scripts/verify.ps1`.
 
 > **Run in a dev or trial tenant.** Portal paths come from Microsoft Learn, checked on 2026-12-30. **Step 1 has its
-> screenshots. The other steps are still pending,** and each one names the shots it needs. Paths marked *(check live)* weren't confirmed on a page.
+> screenshots and Step 2 has some. The rest are still pending,** and each one names the shots it needs. Paths marked *(check live)* weren't confirmed on a page.
 
 **Before you start:** run `scripts/deploy.ps1` once. It makes four fictional people and two groups: *T1-22 Finance desk* and *T1-22 Office
 staff*. By hand: create them in the Microsoft 365 admin center, give each person an E5 licence, and make both groups mail-enabled
@@ -48,9 +48,15 @@ settings live under **Cloud apps**.
 5. Tick **Enable domains to protect** and **Include domains I own**. Keep mailbox intelligence on, and turn on **Enable intelligence for
    impersonation protection**.
 6. Actions: **Quarantine the message** for users and for domains, **Junk Email** for mailbox intelligence. Turn on the safety tips.
-7. Submit. After the test mail, open **View impersonations** on the Anti-phishing page.
+7. Submit. After the test mail ([break-it.md](../break-it.md), test 1), open **Quarantine** and select the mail. *Policy name* is our policy,
+   and *Detection technologies* says **Impersonation user**.
 
-Shots: `t1-22-step-02-users-to-protect.png`, `t1-22-step-02-actions.png`, `t1-22-step-02-quarantine.png`, `t1-22-step-02-insight.png`
+   ![Quarantined mail: caught by T1-22 Protect the CFO, detection technology Impersonation user](img/t1-22-step-02-quarantine.png)
+8. Open **View impersonations** on the Anti-phishing page, then the **Users** tab.
+
+   ![Impersonation insight: Morgan Ellery impersonated in the display name](img/t1-22-step-02-insight.png)
+
+Shots still to take: `t1-22-step-02-users-to-protect.png`, `t1-22-step-02-actions.png`
 
 ## Step 3 · Links and files
 
@@ -68,10 +74,19 @@ Shots: `t1-22-step-03-safe-links.png`, `t1-22-step-03-safe-attachments.png`, `t1
 *Portal only*
 
 1. In a finance test mailbox, select the test mail that landed (break-it, test 2) and **Report > Report phishing**.
+   Outlook then moves it to **Deleted Items**. That's normal.
 2. In Defender, open the alert **Email reported by user as malware or phish**, then its investigation.
 3. Open **Pending approval**. Read what it wants to do, then **Approve** or **Reject**. If it finds no threat, there's nothing to approve.
 
-Shots: `t1-22-step-04-report.png`, `t1-22-step-04-investigation.png`, `t1-22-step-04-pending.png`
+![Both reported emails in Submissions, User reported](img/t1-22-step-04-report.png)
+
+![The alert raised by the report](img/t1-22-step-04-alert.png)
+
+![The automatic investigation waiting for a decision](img/t1-22-step-04-investigation.png)
+
+![The proposed soft delete with Approve and Reject](img/t1-22-step-04-pending.png)
+
+![Action center history: approved by a person, completed](img/t1-22-step-04-approved.png)
 
 ## Step 5 · Send a practice phish
 
@@ -79,11 +94,25 @@ Shots: `t1-22-step-04-report.png`, `t1-22-step-04-investigation.png`, `t1-22-ste
 
 1. **Email & collaboration > Attack simulation training > Simulations > Launch a simulation**.
 2. Technique: **Credential Harvest**. Name: *T1-22 Practice invoice phish*.
-3. Payload: filter by theme **Invoice** and pick one.
+3. Payload: filter by **Language: English** and theme **Invoice**, and pick *Outstanding Invoice*. Sign-in page: *Microsoft login page*. Many
+   payloads have English names but other languages.
 4. Target users: the two finance test people only. No training, and **Do not deliver notifications**. Three days.
 5. Afterwards, open the report: who clicked, and who reported it.
+6. To remove it early: **three dots > Cancel Simulation > Confirm**, then delete it. A running simulation can't be deleted.
 
-Shots: `t1-22-step-05-payload.png`, `t1-22-step-05-targets.png`, `t1-22-step-05-report.png`
+![The practice phish listed as in progress in Attack simulation training](img/t1-22-step-05-running.png)
+
+![Preview of the Outstanding Invoice payload](img/t1-22-step-05-payload.png)
+
+![The two finance test people listed as targets](img/t1-22-step-05-targets.png)
+
+![Report showing the message received by 2 of 2 people](img/t1-22-step-05-delivered.png)
+
+![Report showing one of two people compromised](img/t1-22-step-05-clicked.png)
+
+The report updates every 10 to 15 minutes at first, so a click or a report doesn't show at once.
+
+![Report showing one person compromised and one who reported](img/t1-22-step-05-report.png)
 
 ## Step 6 · Close the side doors (whole tenant)
 
@@ -107,13 +136,18 @@ Shots: `t1-22-step-06-sharing.png`, `t1-22-step-06-invites.png`, `t1-22-step-06-
 
 *Portal only. Sample data: `make-sample-log.ps1`*
 
-1. **Cloud apps > Cloud discovery > Actions > Create Cloud Discovery snapshot report**.
-2. Name it *T1-22 snapshot*. Source: **Custom log format**. Match the columns: `Timestamp` (`yyyy-MM-dd HH:mm:ss`), `SourceIP`, `User`,
-   `DestinationIP`, `URL`, `TotalBytes`, `UploadBytes`, `Action`.
-3. Upload `state/sample-traffic.csv`. You get an email when it's ready.
+1. **Cloud apps > Cloud discovery > Create a new report**. Once a report exists, use **Actions > Create Cloud Discovery snapshot report**.
+2. Name it *T1-22 snapshot*. Source: **Custom log format** (last in the list). Parser *T1-22 sample*, type **CSV**, delimiter **Comma**. Match
+   the columns: `Timestamp` (`yyyy-MM-dd HH:mm:ss`), `SourceIP`, `DestinationIP`, `URL` (`https://www.contoso.com`), `User` (**Email**),
+   `UploadBytes`, `TotalBytes`, `Action` (deny term `Blocked`). **Save**.
+3. Upload `state/sample-traffic.csv`. The report shows as **Processing**, and analysis can take up to 24 hours.
 4. Open the report, then **Discovered apps**, and filter **Category** by **Generative AI**. Sort by risk score and by upload.
 
-Shots: `t1-22-step-07-custom-format.png`, `t1-22-step-07-dashboard.png`, `t1-22-step-07-generative-ai.png`
+![Custom log format with the sample columns matched](img/t1-22-step-07-custom-format.png)
+
+![The snapshot report listed as processing](img/t1-22-step-07-processing.png)
+
+Shots still to take: `t1-22-step-07-dashboard.png`, `t1-22-step-07-generative-ai.png`
 
 ## Step 8 · Decide, app by app
 

@@ -1,0 +1,4 @@
+# T1·22 practice phish, delivery · 2026-12-30, about 14:32
+Defender report, "Delivery Status": Successfully received message 2 / 2. The Users tab lists only T1-22 Accounts Payable and T1-22 Payroll.
+Payload shown: Outstanding Invoice. Training: not assigned.
+User activity so far: clicked 0 / 2, supplied credentials 0 / 2, read 0 / 2, reported 0 / 2. Nobody has opened it yet.

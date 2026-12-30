@@ -23,8 +23,9 @@
     # THE BREAK-IT LINE (break-it.md): change $true to $false.
     ProtectCfo = $true
 
-    # ── Step 5 · The practice phish. Empty = the first ready Microsoft payload with the invoice theme.
-    PayloadName      = ''
+    # ── Step 5 · The practice phish, from Microsoft's own payload list. This one asks the reader to sign in to see an invoice.
+    PayloadName      = 'Outstanding Invoice'
+    LoginPageLike    = 'Microsoft*'                 # the fake sign-in page, in English
     SimulationDays   = 3
 
     # ── Step 6 · Whole-tenant settings. Only changed with deploy.ps1 -Enforce. The old values are saved and put back by teardown.ps1.

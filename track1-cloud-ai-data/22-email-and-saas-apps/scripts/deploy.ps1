@@ -54,12 +54,12 @@ if (-not $LaunchSimulation) { Write-Host '  skipped. Run deploy.ps1 -LaunchSimul
 elseif (@(Get-LabSimulations).Count) { Write-Host '  the simulation is already there' }
 else {
     $f = [uri]::EscapeDataString("source eq 'global'"); $root = 'v1.0/security/attackSimulation'
-    $ready = @(Get-GraphAll -Path "$root/payloads?`$filter=$f" | Where-Object { $_.status -eq 'ready' -and $_.technique -eq 'credentialHarvesting' })
-    $payload = if ($cfg.PayloadName) { $ready | Where-Object { $_.displayName -eq $cfg.PayloadName } | Select-Object -First 1 } else { $ready | Where-Object { $_.theme -eq 'invoice' } | Sort-Object displayName | Select-Object -First 1 }
-    $login   = @(Get-GraphAll -Path "$root/loginPages?`$filter=$f"   | Where-Object { $_.status -eq 'ready' } | Sort-Object displayName) | Select-Object -First 1
+    $ready = @(Get-GraphAll -Path "$root/payloads?`$filter=$f" | Where-Object { $_.status -eq 'ready' -and $_.technique -eq 'credentialHarvesting' -and $_.language -like 'en*' })
+    $payload = $ready | Where-Object { $_.displayName -eq $cfg.PayloadName } | Select-Object -First 1
+    $login   = @(Get-GraphAll -Path "$root/loginPages?`$filter=$f"   | Where-Object { $_.status -eq 'ready' -and $_.language -like 'en*' -and $_.displayName -like $cfg.LoginPageLike } | Sort-Object displayName) | Select-Object -First 1
     $landing = @(Get-GraphAll -Path "$root/landingPages?`$filter=$f" | Where-Object { $_.status -eq 'ready' } | Sort-Object displayName) | Select-Object -First 1
-    if (-not $payload -or -not $login -or -not $landing) { throw 'No ready payload, login page or landing page found. Pick a PayloadName in config, or use the portal (guide Step 5).' }
-    Write-Host "  payload: $($payload.displayName)"
+    if (-not $payload -or -not $login -or -not $landing) { throw "Not found, so nothing was sent. Payload: $($payload.displayName). Sign-in page: $($login.displayName). Landing page: $($landing.displayName). Check PayloadName and LoginPageLike in config." }
+    Write-Host "  payload: $($payload.displayName) ($($payload.language)), sign-in page: $($login.displayName) ($($login.language))"
     $base = "https://graph.microsoft.com/$root"
     Invoke-Graph -Method POST -Path "$root/simulations" -What $script:SimName -Body @{
         displayName = $script:SimName; attackTechnique = 'credentialHarvesting'; status = 'scheduled'; durationInDays = $cfg.SimulationDays
@@ -69,6 +69,11 @@ else {
         trainingSetting = @{ settingType = 'noTraining' }
         endUserNotificationSetting = @{ notificationPreference = 'microsoft'; settingType = 'noNotification' }
     } | Out-Null
+    if (-not $WhatIfPreference) {
+        # Microsoft builds it in the background. Seen live: a minute or more before it's listed. Wait, so a second run can't send it twice.
+        for ($i = 0; -not @(Get-LabSimulations).Count -and $i -lt 12; $i++) { Write-Host '  waiting for it to be listed...'; Start-Sleep -Seconds 15 }
+        if (-not @(Get-LabSimulations).Count) { Write-Warning 'Accepted, but not listed after 3 minutes. Look in the portal before you send it again.' }
+    }
 }
 
 # ── Step 6 · Guests and sharing (whole tenant) ───────────────────────────────

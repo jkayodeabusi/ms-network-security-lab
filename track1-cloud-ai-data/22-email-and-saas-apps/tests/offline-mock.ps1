@@ -52,8 +52,8 @@ function global:Invoke-MgGraphRequest {
         '^POST users$' { $u = [pscustomobject]@{ id = $b.userPrincipalName; userPrincipalName = $b.userPrincipalName; displayName = $b.displayName; assignedLicenses = @() }; $global:T.Users[$b.userPrincipalName] = $u; return $u }
         '^POST users/(.+)/assignLicense' { $global:T.Users[$Matches[1]].assignedLicenses = @([pscustomobject]@{ skuId = 'sku1' }); return }
         '^DELETE users/(.+)' { $global:T.Users.Remove($Matches[1]); return }
-        '^GET security/attackSimulation/payloads' { return & $page @([pscustomobject]@{ id = 'p0'; displayName = 'A parcel'; status = 'ready'; technique = 'credentialHarvesting'; theme = 'itemReceived' }, [pscustomobject]@{ id = 'p1'; displayName = 'An invoice'; status = 'ready'; technique = 'credentialHarvesting'; theme = 'invoice' }) }
-        '^GET security/attackSimulation/(login|landing)Pages' { return & $page ([pscustomobject]@{ id = $Matches[1]; displayName = 'x'; status = 'ready' }) }
+        '^GET security/attackSimulation/payloads' { return & $page @([pscustomobject]@{ id = 'p0'; displayName = 'Outstanding Invoice'; status = 'ready'; technique = 'credentialHarvesting'; theme = 'invoice'; language = 'sv' }, [pscustomobject]@{ id = 'p1'; displayName = 'Outstanding Invoice'; status = 'ready'; technique = 'credentialHarvesting'; theme = 'invoice'; language = 'en' }) }
+        '^GET security/attackSimulation/(login|landing)Pages' { $n = $Matches[1]; return & $page @([pscustomobject]@{ id = "$n-pt"; displayName = 'GitHub login page'; status = 'ready'; language = 'pt-br' }, [pscustomobject]@{ id = $n; displayName = 'Microsoft page'; status = 'ready'; language = 'en-us' }) }
         '^GET security/attackSimulation/simulations' { return & $page $global:T.Sims }
         '^POST security/attackSimulation/simulations' { $global:T.LastSim = $b; $global:T.Sims = @([pscustomobject]@{ id = 's1'; displayName = $b.displayName; status = $b.status }); return }
         '^DELETE security/attackSimulation' { $global:T.Sims = @(); return }
@@ -84,7 +84,7 @@ try {
     $w = $global:T.Writes; $v = Get-Verify; Write-Host "      after:   $v"
     Assert 'after deploy: 0 FAIL' ($v -match ' 0 FAIL')
     Assert 'verify writes nothing' ($global:T.Writes -eq $w)
-    Assert 'the simulation goes to the two finance mailboxes only, with the invoice payload' (@($global:T.LastSim.includedAccountTarget.accountTargetEmails).Count -eq 2 -and $global:T.LastSim.'payload@odata.bind' -like '*/payloads/p1')
+    Assert 'the simulation goes to the two finance mailboxes only, with the English invoice payload and sign-in page' (@($global:T.LastSim.includedAccountTarget.accountTargetEmails).Count -eq 2 -and $global:T.LastSim.'payload@odata.bind' -like '*/payloads/p1' -and $global:T.LastSim.'loginPage@odata.bind' -like '*/loginPages/login')
     Assert 'Conditional Access is report-only and scoped to one group' ($global:T.Ca[0].state -eq 'enabledForReportingButNotEnforced' -and @($global:T.Ca[0].conditions.users.includeGroups).Count -eq 1)
     $groups = $global:T.Group.Count; $users = $global:T.Users.Count; Run 'deploy.ps1' @{ Enforce = $true; LaunchSimulation = $true }
     Assert 'a second deploy makes no duplicates' ($global:T.Group.Count -eq $groups -and $global:T.Users.Count -eq $users -and $global:T.AntiPhishPolicy.Count -eq 1 -and $global:T.Ca.Count -eq 1)
@@ -101,7 +101,9 @@ try {
     Assert 'a preset for everyone is caught, because it would cancel the CFO policy' (@($script:lines -match 'FAIL .*finance desk \(a preset').Count -eq 1)
     foreach ($h in 'Eop', 'Atp') { $global:T[$h][0].SentToMemberOf = @('t122.officestaff@lab.example') }
 
-    Run 'teardown.ps1'
+    $global:T.Sims[0].status = 'running'; Run 'teardown.ps1'
+    Assert 'teardown leaves a running simulation, and still removes the rest' ($global:T.Sims.Count -eq 1 -and $global:T.Users.Count -eq 0 -and $global:T.AntiPhishPolicy.Count -eq 0)
+    $global:T.Sims[0].status = 'canceled'; Run 'teardown.ps1'
     Assert 'teardown removes every lab object' ($global:T.Users.Count -eq 0 -and $global:T.Group.Count -eq 0 -and $global:T.AntiPhishPolicy.Count + $global:T.AntiPhishRule.Count + $global:T.SafeLinksPolicy.Count + $global:T.SafeLinksRule.Count + $global:T.SafeAttachmentPolicy.Count + $global:T.SafeAttachmentRule.Count + $global:T.Ca.Count + $global:T.Sims.Count -eq 0)
     Assert 'teardown puts the tenant-wide settings back' ($global:T.Sharing -eq 'externalUserAndGuestSharing' -and $global:T.Invites -eq 'everyone' -and -not $global:T.SafeFiles)
     Assert 'teardown turns the lab preset off' ($global:T.Eop[0].State -eq 'Disabled' -and $global:T.Atp[0].State -eq 'Disabled')

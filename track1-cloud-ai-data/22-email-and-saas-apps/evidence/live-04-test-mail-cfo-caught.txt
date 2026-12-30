@@ -1,0 +1,8 @@
+# T1·22 test mail as "Morgan Ellery", CFO protection on · 2026-12-30 12:53:01 local
+Subject:               Quick catch-up (no money wording, no link, no attachment)
+Result:                QUARANTINED, never reached the mailbox (delivery action: Blocked)
+Caught by:             Anti-phishing policy "T1-22 Protect the CFO" (header CAT:UIMP)
+Detection technology:  Impersonation user
+Carried the CFO's name: yes
+Impersonation insight: 2 entries, "User in display name", impersonated user Morgan Ellery. One names our policy.
+                       The other names no policy. It is probably the 12:41 mail, which High Confidence Phish won. Not confirmed.

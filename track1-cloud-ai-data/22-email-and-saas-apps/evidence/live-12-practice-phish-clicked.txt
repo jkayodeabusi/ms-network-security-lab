@@ -1,0 +1,9 @@
+# T1·22 practice phish, user actions · 2026-12-30, read at about 14:58 and again at about 15:04
+Accounts Payable: read, clicked the link and supplied credentials (made-up password requested in the instructions). Compromised: Yes.
+Payroll:          read and deleted. Reported: No.
+Report totals:    compromised 1 / 2, reported 0 / 2, read 2 / 2, deleted 1 / 2. First click 23m 47s after launch, first credential 24m 57s.
+Open question:    the user says Payroll reported it. The report and Submissions > User reported (0 items) don't show it yet.
+Checked:          the built-in Report button is on, with a confirmation prompt and a success message.
+Microsoft's docs: reports update every 10 minutes in the first hour, then every 15 minutes up to two days.
+Third check, about 15:09: unchanged. The user saw Outlook's success message after reporting, so this is being treated as a delay, not proven.
+Fourth check, about 15:23: unchanged (reported 0 / 2).

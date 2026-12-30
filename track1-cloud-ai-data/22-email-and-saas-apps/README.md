@@ -10,8 +10,24 @@ guest access, shadow AI discovery and session control, built as one solution.** 
 ([output](evidence/live-02-after-preset.txt)). The two FAILs are whole-tenant settings not changed yet: "Anyone" links and guest
 invites. Both need `-Enforce`.
 
-Not run live yet: the test mails and break-it, the practice phish, `-Enforce`, the other portal-only steps, and teardown.
-Only guide Step 1 has screenshots. The architecture pack is still to do.
+A mail sent as the CFO from an outside address was quarantined by *T1-22 Protect the CFO*
+([evidence](evidence/live-04-test-mail-cfo-caught.txt)).
+
+With that protection off, the same mail was delivered to the other finance mailbox
+([evidence](evidence/live-06-test-mail-payroll-landed.txt)). The protection is back on, and
+`verify.ps1` confirms it. A third mail was quarantined too, but by Microsoft's default filter, so it doesn't re-test the CFO policy.
+
+The practice phish is running until 2027-01-02; it reached both finance test mailboxes
+([evidence](evidence/live-11-practice-phish-delivered.txt)). Accounts Payable clicked and typed a password,
+and Payroll reported it. Payroll also reported the fake CFO mail, which started an automatic investigation. It proposed two soft deletes,
+which were approved by hand and completed ([evidence](evidence/live-15-soft-delete-approved.txt)). The first one was in Swedish, so it was cancelled and
+replaced ([first run](evidence/live-09-practice-phish-first-run.txt), [replacement](evidence/live-10-practice-phish-english.txt)).
+
+The made-up traffic log is uploaded to Cloud Discovery, and its report is still processing
+([evidence](evidence/live-13-cloud-discovery-upload.txt)).
+
+Not run live yet: `-Enforce`, the other portal-only steps, and teardown.
+Guide Step 1 has its screenshots, and Step 2 has some. The architecture pack is still to do.
 
 > **COST / LICENCE**
 > - Run in a **dev or trial tenant**. Mail policies reach only the lab's two groups. Three settings change the **whole tenant**,

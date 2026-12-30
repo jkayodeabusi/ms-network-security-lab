@@ -3,7 +3,12 @@
 **The story:** a real mail from the CFO's private address got stuck in quarantine once. The CFO was annoyed. So somebody switched the
 protection off, "just for today".
 
-**Not run live yet.** Offline, the scripts give exactly 1 FAIL, then 0 FAIL after the restore.
+**Run live on 2026-12-30:** protected, the mail was quarantined ([evidence](evidence/live-04-test-mail-cfo-caught.txt)). Broken, it was
+delivered ([evidence](evidence/live-06-test-mail-payroll-landed.txt)), and `verify.ps1` showed the CFO line red
+([evidence](evidence/live-05-breakit-off.txt)). Restored, the line is green again ([evidence](evidence/live-07-restored.txt)). Test 3, the mail
+after the restore, was quarantined by the default filter as *High Confidence Phish*, not by the CFO policy
+([evidence](evidence/live-08-test-mail-after-restore.txt)). So `verify.ps1` is what proves the restore. For a clean test 3, use a second
+outside mailbox and different harmless text.
 
 ## Before you start
 
@@ -28,7 +33,7 @@ emailed before. A mail that lands can spoil the next test on that mailbox.
 |---|---|---|
 | 1. Protected | `t122.payables` | Quarantine |
 | 2. Broken | `t122.payroll` | It lands |
-| 3. Restored | `t122.payables` | Quarantine |
+| 3. Restored | `t122.payables` | Quarantine. Check which policy did it |
 
 ## The one-line diff
 

@@ -1,0 +1,7 @@
+# T1·22 break-it, test 2: mail as "Morgan Ellery", CFO protection OFF · 2026-12-30 14:04:47 local
+Subject:            Quick catch-up (same text as test 1)
+Trace:              Delivered
+Folders, 14:07:     Inbox 2 items, Junk Email 0, Deleted Items 0. The other inbox item was not opened or identified.
+Quarantine:         nothing for this mailbox
+Reads as:           with the CFO off the watch list, no other layer stopped the mail
+Timing:             the policy change finished about 2 minutes earlier. Microsoft says to allow up to 30.

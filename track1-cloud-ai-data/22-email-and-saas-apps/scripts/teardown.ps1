@@ -25,7 +25,11 @@ if (Test-Path $script:Snapshot) {
 } else { Write-Host '  nothing to put back: -Enforce was never used' }
 
 Write-Step 5 'Practice phish'
-foreach ($s in Get-LabSimulations) { Invoke-Graph -Method DELETE -Path "v1.0/security/attackSimulation/simulations/$($s.id)" -What $script:SimName | Out-Null }
+foreach ($s in Get-LabSimulations) {
+    # Microsoft refuses to delete a running simulation, and Graph can't cancel one. Seen live 2026-12-30.
+    if ($s.status -eq 'running') { Write-Portal 'the simulation is still running. Cancel it: Attack simulation training > Simulations > three dots > Cancel Simulation. Then run teardown.ps1 again.' }
+    else { Invoke-Graph -Method DELETE -Path "v1.0/security/attackSimulation/simulations/$($s.id)" -What $script:SimName | Out-Null }
+}
 
 $mail = Invoke-MailPart -Do Remove
 

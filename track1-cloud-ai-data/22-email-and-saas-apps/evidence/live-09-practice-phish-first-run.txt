@@ -1,0 +1,7 @@
+# T1·22 practice phish, first live run through Microsoft Graph · 2026-12-30
+Graph accepted the request. It was listed as "running" within about 2 minutes, not at once.
+Launched 19:15:47 UTC. Planned end 2027-01-02 19:15:47 UTC. Targets: the two finance test mailboxes. No training, no notifications.
+Problem:  the script took the first invoice payload by name: "BEGARAN ON REFUND", in Swedish. Its sign-in page was also picked by name only.
+Fix:      config.psd1 now names an English payload ("Outstanding Invoice") and a Microsoft sign-in page in English. Both exist, read back live.
+          deploy.ps1 now waits until the simulation is listed, so a second run can't send it twice.
+Not done: the fixed version has only run offline.

@@ -4,10 +4,10 @@
 
 .DESCRIPTION
     The trace can lag by several minutes. -WaitMinutes keeps looking, and stops as soon as a mail shows up in either mailbox.
-    -Subject looks only at mails with that text in the subject.
+    -Subject looks only at mails with that text in the subject. -Mailbox looks at one mailbox, such as payroll.
 #>
 [CmdletBinding()]
-param([ValidateRange(1, 48)] [int] $Hours = 4, [ValidateRange(0, 30)] [int] $WaitMinutes = 0, [string] $Subject = '')
+param([ValidateRange(1, 48)] [int] $Hours = 4, [ValidateRange(0, 30)] [int] $WaitMinutes = 0, [string] $Subject = '', [string] $Mailbox = '')
 
 . (Join-Path $PSScriptRoot 'common.ps1')
 $cfg = Import-LabConfig
@@ -15,7 +15,7 @@ Connect-LabMail -Config $cfg
 $from = (Get-Date).ToUniversalTime().AddHours(-$Hours); $until = (Get-Date).AddMinutes($WaitMinutes)
 do {
     $seen = 0; $out = @()
-    foreach ($p in $cfg.Finance) {
+    foreach ($p in $cfg.Finance | Where-Object { $_.Alias -like "*$Mailbox*" }) {
         $to = (Get-Date).ToUniversalTime()
         $q = @(Get-QuarantineMessage -RecipientAddress (Get-Upn $p) -StartReceivedDate $from -EndReceivedDate $to | Where-Object { $_.Subject -like "*$Subject*" })
         $t = @(Get-MessageTraceV2 -RecipientAddress (Get-Upn $p) -StartDate $from -EndDate $to | Where-Object { $_.Subject -like "*$Subject*" })

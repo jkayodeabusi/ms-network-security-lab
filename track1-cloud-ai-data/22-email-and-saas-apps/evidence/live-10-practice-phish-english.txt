@@ -1,0 +1,8 @@
+# T1·22 practice phish, replaced · 2026-12-30
+Delete while running: refused by Graph (400 InvalidDeleteSimulationStatus). Graph updates drafts only, so it was cancelled in the portal.
+After the cancel:     deleted by script, and no longer listed.
+New launch:           19:28:08 UTC, planned end 2027-01-02 19:28:08 UTC. Payload "Outstanding Invoice" (en), sign-in page "Microsoft login page" (en-us).
+Targets:              the two finance test mailboxes, set in the request. No training, no notifications.
+Read back:            verify Step 5 PASS (running). Whole lab: 13 PASS, 2 FAIL (the -Enforce settings), 1 WARN, 5 MANUAL.
+Not confirmed yet:    delivery. Minutes after launch the portal said "Validating Users" and "Validation and delivery is in progress".
+Teardown:             now leaves a running simulation, says how to cancel it, and removes the rest. Tested offline only.

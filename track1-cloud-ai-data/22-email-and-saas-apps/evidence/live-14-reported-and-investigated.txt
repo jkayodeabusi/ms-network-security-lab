@@ -1,0 +1,11 @@
+# T1·22 Step 4 and Step 5, user reports from Payroll · 2026-12-30
+Submissions > User reported, 2 items, both from Payroll, reason Phish:
+  15:26  "Quick catch-up" (the fake CFO mail that landed during the break-it)   result: Being analyzed
+  15:28  the practice phish                                                     result: Phish simulation
+Simulation report: compromised 1 / 2, reported 1 / 2.
+Alert:             "Email reported by user as malware or phish", Low, New, investigation state Pending action.
+Investigation:     started by itself, 11 seconds long, status Pending Action.
+Proposed (15:27):  soft delete 1) the "Quick catch-up" cluster, 3 emails, verdict Malicious, and 2) the one mail in Payroll's mailbox.
+Decision:          none yet. Nothing approved or rejected.
+Note:              reporting as phishing also deletes the message, so it shows up in Deleted Items. That's documented behavior.
+Not explained:     the first practice-phish report, made before 14:58, never showed. The one listed is timed 15:28.

@@ -1,0 +1,4 @@
+# T1·22 Step 7, Cloud Discovery snapshot · 2026-12-30
+Uploaded: state/sample-traffic.csv, 1500 made-up rows, 20 apps, 18 made-up users, documentation IP addresses.
+Report "T1-22 snapshot", custom log format "T1-22 sample" (CSV, comma, yyyy-MM-dd HH:mm:ss, username format Email).
+Status:   Processing, with 1 log. The portal says analysis can take up to 24 hours. Whether every row parsed isn't known yet.

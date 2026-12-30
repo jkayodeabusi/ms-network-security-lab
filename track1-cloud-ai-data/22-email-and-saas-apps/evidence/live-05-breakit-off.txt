@@ -1,0 +1,30 @@
+# T1·22 break-it: CFO protection turned OFF · applied and read back 2026-12-30, finished 14:03:08 local
+>>> deploy.ps1 -EmailOnly
+# Step 2 · Anti-phishing: CFO protection OFF
+  done: update T1-22 Protect the CFO
+<<< exit 0
+>>> verify.ps1
+Step 1  PASS   Standard preset is on, both halves  (2 of 2 rules)
+Step 1  PASS   It covers the office staff
+Step 1  PASS   It does not cover the finance desk (a preset beats a custom policy)
+Step 2  PASS   Anti-phishing policy is applied to the finance desk
+Step 2  FAIL   Someone pretending to be the CFO goes to quarantine  (protection is off)
+Step 2  PASS   Look-alikes of our own domains go to quarantine
+Step 2  PASS   Mailbox intelligence takes action
+Step 2  PASS   Phishing threshold is 3 or higher  (3)
+Step 3  PASS   Safe Links: email, Teams and Office, with no click-through
+Step 3  PASS   Safe Attachments: on, action Block
+Step 3  PASS   Safe Attachments also covers SharePoint, OneDrive and Teams (whole tenant)
+Step 4  MANUAL Reported mail opened an investigation, and a person decided  (guide Step 4 (portal only))
+Step 5  MANUAL Practice phish  (not sent: deploy.ps1 -LaunchSimulation)
+Step 6  FAIL   No "Anyone" links in SharePoint and OneDrive (whole tenant)  (externalUserAndGuestSharing)
+Step 6  FAIL   Only admins and guest inviters can invite guests (whole tenant)  (everyone)
+Step 6  MANUAL Teams: personal accounts cannot start a chat  (guide Step 6)
+Step 7  MANUAL Discovery report shows the generative AI apps  (guide Step 7 (portal only))
+Step 8  MANUAL Apps are tagged sanctioned or unsanctioned  (guide Step 8 (portal only))
+Step 9  PASS   Conditional Access sends browser sessions to Defender for Cloud Apps  (enabledForReportingButNotEnforced)
+Step 9  WARN   Session control is live  (report-only: no session is controlled yet)
+Step 9  MANUAL Session policy exists in Defender  (guide Step 9 (portal only))
+11 PASS · 3 FAIL · 1 WARN · 6 MANUAL
+<<< exit 1
+== FINISHED ==
