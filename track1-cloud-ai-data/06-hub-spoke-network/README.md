@@ -2,7 +2,7 @@
 
 **Track 1 · Block B · Network.** The video: the same title, on SecureTechWithJKA.
 
-**Status: the live run did not succeed (2026-12-30).** Azure Firewall Basic failed to create with Azure's `InternalServerError`, in Sweden Central and in East US 2, and we haven't found the cause. So nothing here is proven on Azure: `verify.ps1` and the break-it have not run live. The Bicep compiles and the scripts pass against canned answers (`evidence/offline-checks.txt`). What happened is in [`evidence/live-run.txt`](evidence/live-run.txt). The lab was torn down. Screenshots and the architecture pack are still to do.
+**Status: the live run did not succeed (2026-12-30).** Azure Firewall Basic failed to create with Azure's `InternalServerError`, in Sweden Central and in East US 2, and we haven't found the cause. So nothing here is proven on Azure: `verify.ps1` and the break-it have not run live. The Bicep compiles and the scripts pass against canned answers (`evidence/offline-checks.txt`). What happened is in [`evidence/live-run.txt`](evidence/live-run.txt). The lab was torn down, except one firewall policy that Azure still refuses to delete (it has no firewall and nothing else is left). Screenshots and the architecture pack are still to do.
 
 - [Click-through guide](guide/click-through.md)
 - [Break it](break-it.md)

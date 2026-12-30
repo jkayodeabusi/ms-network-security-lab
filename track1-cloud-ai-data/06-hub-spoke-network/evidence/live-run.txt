@@ -18,4 +18,5 @@ storage account, Virtual Network Manager with its configurations (never committe
 Never created: test VMs, DNS Private Resolver, private DNS zone, flow log.
 
 Not yet tried: a bare Basic firewall in a new resource group, to tell a template fault from a subscription or service one.
-Torn down the same day.
+Teardown the same day: the resource group delete was blocked by FirewallPolicyHasAzureFirewallReferences, although no
+firewall existed. Everything else was removed, including the flow log in NetworkWatcherRG. The policy remains.
