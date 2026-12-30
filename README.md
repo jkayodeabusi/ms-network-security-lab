@@ -103,6 +103,10 @@ episode is built.
 | T2·20 | [CAPSTONE · Designing a Code-to-Cloud Reference Architecture for Agentic DevOps on Microsoft](track2-devops-devsecops/20-capstone-code-to-cloud/) | D · Agentic DevOps | Nothing: a design, with a model you can run in Node.js | [interactive](https://jkayodeabusi.github.io/ms-network-security-lab/track2-devops-devsecops/20-capstone-code-to-cloud/architecture/solution-report.html) | Design complete |
 
 
+## Learning resources
+
+Study material beside the labs: an SC-500 admin consent lab for your own tenant, and a walkthrough of the Defender ecosystem (deck and video script). See [learning-resources](learning-resources/).
+
 ## Your tenant values stay on your machine
 
 Each lab reads `scripts/config.psd1` (placeholders, committed) and then `scripts/config.local.psd1` (your values,
