@@ -1,0 +1,16 @@
+# 2026-12-30 15:50 UTC, IDs removed
+14 PASS · 0 FAIL · 3 WARN · 4 MANUAL
+SIM Mode = TestWithoutNotifications
+SIM TestModeStatus = NotCompleted
+SIM ItemsMatchedDuringTestMode = 0
+SIM SimulationRuleMatchBlob =
+SIM LastSimulationCompletionDate =
+SIM LastSimulationPolicyVersion =
+SIM IncludeSimulationPolicyGrading = False
+SIM RuleMatchBlob =
+SIM Enabled = True
+SIM DistributionStatus = Success
+SIM DistributionResults =
+SIM LastStatusUpdateTime = 12/30/2026 14:51:33
+SIM WhenChangedUTC = 12/30/2026 14:50:57
+SharePoint admin center, sensitivity label on the trial site: None
