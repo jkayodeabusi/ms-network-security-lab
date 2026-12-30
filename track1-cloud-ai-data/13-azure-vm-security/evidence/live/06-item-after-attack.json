@@ -1,0 +1,45 @@
+{
+  "id": "/subscriptions/<id>/resourceGroups/rg-t113-work/providers/Microsoft.RecoveryServices/vaults/rsv-t113-ufu32xaimty7c/backupFabrics/Azure/protectionContainers/IaasVMContainer;iaasvmcontainerv2;rg-t113-work;vm-t113-files/protectedItems/VM;iaasvmcontainerv2;rg-t113-work;vm-t113-files",
+  "name": "VM;iaasvmcontainerv2;rg-t113-work;vm-t113-files",
+  "properties": {
+    "backupManagementType": "AzureIaasVM",
+    "containerName": "iaasvmcontainerv2;rg-t113-work;vm-t113-files",
+    "containerSubscriptionId": "<id>",
+    "deferredDeleteTimeInUTC": "2026-12-30T21:07:14.0096387Z",
+    "deferredDeleteTimeRemaining": "13.23:58:43.2116963",
+    "friendlyName": "vm-t113-files",
+    "healthDetails": [
+      {
+        "code": 400239,
+        "message": "Backup pre-check status of this virtual machine is OK.",
+        "recommendations": [],
+        "title": "IaasVmHealthGreenDefault"
+      }
+    ],
+    "healthStatus": "Passed",
+    "isArchiveEnabled": false,
+    "isScheduledForDeferredDelete": true,
+    "lastBackupStatus": "Completed",
+    "lastBackupTime": "2026-12-30T20:10:38.9319058Z",
+    "lastRecoveryPoint": "2026-12-30T20:12:00.1813113Z",
+    "policyId": "",
+    "policyName": "",
+    "policyType": "V2",
+    "protectedItemDataId": "7702386816469969773",
+    "protectedItemType": "Microsoft.Compute/virtualMachines",
+    "protectionState": "ProtectionStopped",
+    "protectionStatus": "Healthy",
+    "softDeleteRetentionPeriod": 14,
+    "sourceLocation": "swedencentral",
+    "sourceResourceId": "/subscriptions/<id>/resourceGroups/rg-t113-work/providers/Microsoft.Compute/virtualMachines/vm-t113-files",
+    "sourceSideScanInfo": {
+      "sourceSideScanStatus": "NotConfigured",
+      "sourceSideScanSummary": "Unknown"
+    },
+    "vaultId": "https://management.azure.com/subscriptions/<id>/resourceGroups/rg-t113-work/providers/Microsoft.RecoveryServices/vaults/rsv-t113-ufu32xaimty7c",
+    "virtualMachineId": "/subscriptions/<id>/resourceGroups/rg-t113-work/providers/Microsoft.Compute/virtualMachines/vm-t113-files",
+    "workloadType": "VM"
+  },
+  "resourceGroup": "rg-t113-work",
+  "type": "Microsoft.RecoveryServices/vaults/backupFabrics/protectionContainers/protectedItems"
+}

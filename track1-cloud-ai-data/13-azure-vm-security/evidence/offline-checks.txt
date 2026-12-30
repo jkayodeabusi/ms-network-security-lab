@@ -1,0 +1,12 @@
+OK    deploy -WhatIf changes nothing
+OK    deploy -WhatIf removes the parameter file
+OK    deploy protects the VM with the Enhanced policy
+OK    deploy turns MUA on
+OK    deploy leaves the paid Defender plan alone by default
+OK    verify passes a healthy lab
+OK    verify fails when MUA is off
+OK    break-it -WhatIf changes nothing
+OK    teardown -WhatIf changes nothing
+OK    teardown order: MUA, immutability, data, vault, groups
+
+WRONG count: 0

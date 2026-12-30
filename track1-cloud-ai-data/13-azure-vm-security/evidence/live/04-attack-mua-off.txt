@@ -1,0 +1,2 @@
+ALLOWED  turn immutability off
+ALLOWED  stop backup and delete the data

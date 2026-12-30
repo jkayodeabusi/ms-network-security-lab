@@ -1,0 +1,15 @@
+PASS  Step 1  the server has no public IP address
+PASS  Step 1  no inbound rule is open to the internet
+PASS  Step 2  Bastion SKU is Developer
+PASS  Step 3  trusted launch with secure boot and vTPM
+PASS  Step 3  encryption at host is on
+PASS  Step 3  integrity monitoring extension installed
+INFO  Step 3  baseline audit result: NonCompliant
+PASS  Step 4  immutability is Unlocked (production: Locked)
+PASS  Step 4  soft delete is Enabled
+PASS  Step 4  backup item state: Protected
+PASS  Step 4  recovery points: 1
+PASS  Step 5  multi-user authorization is on
+SKIP  Step 6  just-in-time access (EnableJit is off: paid)
+
+FAIL count: 0
