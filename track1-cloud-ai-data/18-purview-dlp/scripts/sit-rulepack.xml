@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-16"?>
+<!-- Step 1. A made-up code, such as BKF-4821-QX. deploy.ps1 uploads this as UTF-16, which is what Microsoft asks for. -->
+<RulePackage xmlns="http://schemas.microsoft.com/office/2011/mce">
+  <RulePack id="63f07c04-cfe0-4d1f-adca-f236d8695d0d">
+    <Version major="1" minor="0" build="0" revision="0"/>
+    <Publisher id="9ef1e4ca-792c-4c1a-89a7-1c865eedcacb"/>
+    <Details defaultLangCode="en-us">
+      <LocalizedDetails langcode="en-us">
+        <PublisherName>T1-18 lab</PublisherName>
+        <Name>T1-18 Formulation rule package</Name>
+        <Description>Finds the lab's made-up formulation codes.</Description>
+      </LocalizedDetails>
+    </Details>
+  </RulePack>
+  <Rules>
+    <Entity id="9de4e9aa-bf89-432d-9120-e6a6722b4d4e" patternsProximity="300" recommendedConfidence="85">
+      <Pattern confidenceLevel="85">
+        <IdMatch idRef="Regex_t118_formulation"/>
+      </Pattern>
+    </Entity>
+    <Regex id="Regex_t118_formulation">\bBKF-\d{4}-[A-Z]{2}\b</Regex>
+    <LocalizedStrings>
+      <Resource idRef="9de4e9aa-bf89-432d-9120-e6a6722b4d4e">
+        <Name default="true" langcode="en-us">T1-18 Formulation code</Name>
+        <Description default="true" langcode="en-us">A Brackenfold Pharma formulation code (fictional).</Description>
+      </Resource>
+    </LocalizedStrings>
+  </Rules>
+</RulePackage>

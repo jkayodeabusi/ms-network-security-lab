@@ -1,0 +1,60 @@
+# T1·18 live run, 2026-12-30: organisation customisation, then the mail template again
+before IsDehydrated=True
+Enable-OrganizationCustomization: returned without an error
+after IsDehydrated=False
+
+== deploy.ps1 (simulation)
+Step 1 · Sensitive information type
+Step 2 · Exchange, SharePoint, OneDrive and Teams
+  policy  T1-18 Mail, files and chat  (TestWithNotifications)
+Step 3 · Rule order and override
+T1-18 Recipe book to outsiders was NOT updated: its policy is still Pending. Run deploy.ps1 again later.
+T1-18 One code to outsiders was NOT updated: its policy is still Pending. Run deploy.ps1 again later.
+Step 4 · Devices
+Step 4: not built. A parameter cannot be found that matches parameter name 'EndpointDlpLocation'.
+Step 5 · Portal only: guide Step 5
+Step 6 · Partner mail
+Step 6: not built. A server side error has occurred because of which the operation could not be completed. Please try again after some time. If the problem still persists, please reach out to MS support.
+Step 7 · Copilot prompts
+  policy  T1-18 Copilot prompts  (TestWithNotifications)
+T1-18 Formulation in a prompt was NOT updated: its policy is still Pending. Run deploy.ps1 again later.
+
+Done. SIMULATION: nothing is blocked. Read the results, then run deploy.ps1 -Enforce. Allow up to 24 h.
+Step 4 is not finished: not built. A parameter cannot be found that matches parameter name 'EndpointDlpLocation'.
+Step 6 is not finished: not built. A server side error has occurred because of which the operation could not be completed. Please try again after some time. If the problem still persists, please reach out to MS support.
+Not updated yet: T1-18 Recipe book to outsiders, T1-18 One code to outsiders, T1-18 Formulation in a prompt
+exit 1
+
+== the template on its own, and the encryption test
+ERR name only :: A server side error has occurred because of which the operation could not be completed. Please try again after some time. If the problem still persists, please reach out to MS support.
+ERR name + expiry :: A server side error has occurred because of which the operation could not be completed. Please try again after some time. If the problem still persists, please reach out to MS support.
+ERR name + texts :: A server side error has occurred because of which the operation could not be completed. Please try again after some time. If the problem still persists, please reach out to MS support.
+OME Configuration | name= | expiry=
+irm: {"AzureRMSLicensingEnabled":true,"SimplifiedClientAccessEnabled":true,"TransportDecryptionSetting":"Optional"}
+Acquiring RMS Templates ...
+    - PASS: RMS Templates acquired.  Templates available: Highly Confidential  - All Employees, Highly Confidential \ All Employees, Confidential \ All Employees, Confidential - All Employees, Encrypt, Do Not Forward.
+Verifying encryption ...
+    - PASS: Encryption verified successfully.
+Verifying decryption for recipient: <account> ...
+    - PASS: Decryption verified successfully.
+Verifying IRM is enabled ...
+    - PASS: IRM verified successfully.
+
+OVERALL RESULT: PASS
+
+
+
+
+
+== Re-check, 2026-12-30 16:38 to 16:39 UTC (read only, apart from one retry of the mail template) ==
+T1-18 Mail, files and chat TestWithNotifications Pending       0 2026-12-30 3:41:50 PM 2026-12-30 4:31:33 PM
+T1-18 Copilot prompts      TestWithNotifications Pending       0 2026-12-30 3:42:49 PM 2026-12-30 4:31:25 PM
+T1-18 Devices              TestWithNotifications Pending       0 2026-12-30 4:18:29 PM 2026-12-30 4:25:36 PM
+
+Columns: policy, mode, distribution status, results returned, last changed (UTC), last status update (as returned).
+The policies were not redeployed, because all three are still Pending.
+
+New-OMEConfiguration, tried again after the licence was assigned:
+UTC 2026-12-30 16:38:43Z  RMS licensing on: True
+REFUSED: A server side error has occurred because of which the operation could not be completed. Please try again after some time. If the problem still persists, please reach out to MS support.
+verify.ps1: 10 PASS, 2 FAIL (both Step 6), 3 WARN, 3 MANUAL. Same as the run before.

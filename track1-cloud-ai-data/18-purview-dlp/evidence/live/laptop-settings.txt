@@ -1,0 +1,60 @@
+# T1·18 live run, 2026-12-30: laptop settings after adding the Compliance Administrator role
+First sign-in, a minute or two after the role was added:
+New-DlpCompliancePolicy :: EndpointDlpAdaptiveScopes, EndpointDlpAdaptiveScopesException
+New-DlpComplianceRule :: 
+SiteGroups: ''
+T1-18 Mail, files and chat dist=Pending
+T1-18 Copilot prompts dist=Pending
+
+Reconnected a few minutes later:
+template: refused :: A server side error has occurred because of which the operation could not be completed. Please try again after some time. If the problem still persists, please reach out to MS support.
+Disconnected successfully !
+14:39 reconnected
+New-DlpCompliancePolicy :: EndpointDlpAdaptiveScopes, EndpointDlpAdaptiveScopesException
+New-DlpComplianceRule :: 
+
+== After the Purview Suite trial arrived and one licence was assigned (role had been in place for over an hour):
+New-DlpCompliancePolicy :: EndpointDlpAdaptiveScopes, EndpointDlpAdaptiveScopesException, EndpointDlpExtendedLocations, EndpointDlpLocation, EndpointDlpLocationException
+New-DlpComplianceRule :: EndpointDlpBrowserRestrictions, EndpointDlpRestrictions, NotifyEndpointUser
+SiteGroups: ''
+T1-18 Mail, files and chat dist=Pending
+T1-18 Copilot prompts dist=Pending
+
+Step 1 · Sensitive information type
+Step 2 · Exchange, SharePoint, OneDrive and Teams
+  policy  T1-18 Mail, files and chat  (TestWithNotifications)
+Step 3 · Rule order and override
+T1-18 Recipe book to outsiders was NOT updated: its policy is still Pending. Run deploy.ps1 again later.
+T1-18 One code to outsiders was NOT updated: its policy is still Pending. Run deploy.ps1 again later.
+Step 4 · Devices
+  policy  T1-18 Devices  (TestWithNotifications)
+  rule    T1-18 Formulation leaves the laptop
+Step 4: paste and upload are NOT covered. Can't find the website group 'Generative AI Websites'. See guide Step 4, then run deploy.ps1 again.
+Step 5 · Portal only: guide Step 5
+Step 6 · Partner mail
+Step 6: not built. A server side error has occurred because of which the operation could not be completed. Please try again after some time. If the problem still persists, please reach out to MS support.
+Step 7 · Copilot prompts
+  policy  T1-18 Copilot prompts  (TestWithNotifications)
+T1-18 Formulation in a prompt was NOT updated: its policy is still Pending. Run deploy.ps1 again later.
+
+Done. SIMULATION: nothing is blocked. Read the results, then run deploy.ps1 -Enforce. Allow up to 24 h.
+Step 4 is not finished: paste and upload are NOT covered. Can't find the website group 'Generative AI Websites'. See guide Step 4, then run deploy.ps1 again.
+Step 6 is not finished: not built. A server side error has occurred because of which the operation could not be completed. Please try again after some time. If the problem still persists, please reach out to MS support.
+Not updated yet: T1-18 Recipe book to outsiders, T1-18 One code to outsiders, T1-18 Formulation in a prompt
+exit 1
+
+== Portal shows the ready-made group 'Generative AI Websites' (1 item, edit and delete greyed out). PowerShell at the same time:
+SiteGroups count: 1
+"[]"
+--- other fields that mention the group
+script finds id: False
+T1-18 Mail, files and chat | mode=TestWithNotifications | dist=Pending
+T1-18 Copilot prompts | mode=TestWithNotifications | dist=Pending
+T1-18 Devices | mode=TestWithNotifications | dist=Pending
+
+== Running deploy.ps1 -Only Devices after that. The rule update never came back (stopped after 3 and 9 minutes); the portal's change stayed:
+11:18:03 Step 4 · Devices
+11:18:06 Performing the operation "Set mode TestWithNotifications" on target "T1-18 Devices".
+11:18:13 Parameters 'minconfidence' & 'maxconfidence' specified have been deprecated and replaced by 'confidencelevel'. If 'confidencelevel' is provided, 'minconfidence' & 'maxconfidence' parameters will be ignored. The valid values for 'confidencelevel' are High, Medium and Low. Please refer to 'https://go.microsoft.com/fwlink/?linkid=2144646' to learn more.
+11:18:13   policy  T1-18 Devices  (TestWithNotifications)
+11:18:23 Performing the operation "Update rule" on target "T1-18 Formulation leaves the laptop".

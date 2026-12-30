@@ -1,0 +1,51 @@
+What if: Performing the operation "Upload rule package" on target "T1-18 Formulation code".
+What if: Performing the operation "Create DLP policy, mode TestWithNotifications" on target "T1-18 Mail, files and chat".
+What if: Performing the operation "Create rule" on target "T1-18 Recipe book to outsiders".
+What if: Performing the operation "Create rule" on target "T1-18 One code to outsiders".
+What if: Performing the operation "Create DLP policy, mode TestWithNotifications" on target "T1-18 Devices".
+What if: Performing the operation "Create rule" on target "T1-18 Formulation leaves the laptop".
+What if: Performing the operation "Create template" on target "T1-18 Partner mail".
+What if: Performing the operation "Create mail rule" on target "T1-18 Encrypt partner mail".
+What if: Performing the operation "Create DLP policy, mode TestWithNotifications" on target "T1-18 Copilot prompts".
+What if: Performing the operation "Create rule" on target "T1-18 Formulation in a prompt".
+OK    deploy -WhatIf changes nothing
+OK    verify on an empty tenant fails: 
+0 PASS ú 15 FAIL ú 0 WARN ú 3 MANUAL
+OK    deploy makes 3 policies, 4 rules
+OK    default is simulation everywhere
+OK    verify after deploy: 
+12 PASS ú 0 FAIL ú 4 WARN ú 3 MANUAL
+OK    verify -Enforced sees the simulation: 
+12 PASS ú 4 FAIL ú 0 WARN ú 3 MANUAL
+OK    second run adds nothing
+OK    verify -Enforced when on: 
+16 PASS ú 0 FAIL ú 0 WARN ú 3 MANUAL
+OK    break-it is a one-line change
+OK    break-it: exactly 1 FAIL: 
+15 PASS ú 1 FAIL ú 0 WARN ú 3 MANUAL
+OK    restore: 
+16 PASS ú 0 FAIL ú 0 WARN ú 3 MANUAL
+OK    verify catches a missing paste setting
+OK    verify can also read settings sent back as JSON
+OK    the pattern finds 1 code in one-code.txt, 6 in recipe-book.txt
+What if: Performing the operation "Remove" on target "everything named 'T1-18 ...' that deploy.ps1 made".
+OK    teardown -WhatIf changes nothing
+OK    teardown removes ours, and only ours
+OK    no website group: the rest is built, and deploy says so
+OK    no website group: verify fails paste and upload only
+OK    group added in the portal: deploy reuses its ID and keeps it
+OK    mail template refused: deploy says so, Copilot still built
+OK    policies Pending: warns, carries on, exits 1
+OK    any other update error still stops it
+OK    wrong tenant: stops
+OK    New-DlpSensitiveInformationTypeRulePackage : 2 parameters are on Microsoft's page 
+OK    Set-TransportRule : 6 parameters are on Microsoft's page 
+OK    Set-DlpComplianceRule : 13 parameters are on Microsoft's page 
+OK    Set-DlpCompliancePolicy : 2 parameters are on Microsoft's page 
+OK    New-OMEConfiguration : 5 parameters are on Microsoft's page 
+OK    New-DlpComplianceRule : 14 parameters are on Microsoft's page 
+OK    New-TransportRule : 6 parameters are on Microsoft's page 
+OK    New-DlpCompliancePolicy : 9 parameters are on Microsoft's page 
+OK    Set-OMEConfiguration : 2 parameters are on Microsoft's page 
+
+failures: 0

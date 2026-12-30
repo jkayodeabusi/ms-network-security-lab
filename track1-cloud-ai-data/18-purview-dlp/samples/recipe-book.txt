@@ -1,0 +1,7 @@
+TEST DATA. Everything here is made up.
+BKF-4821-QX  coating A  11 min
+BKF-4822-QX  coating B  14 min
+BKF-4830-RT  coating A   9 min
+BKF-4835-RT  coating C  12 min
+BKF-4901-LM  coating B  10 min
+BKF-4917-LM  coating C  13 min

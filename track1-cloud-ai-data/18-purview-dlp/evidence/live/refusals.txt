@@ -1,0 +1,32 @@
+# T1·18 live run, 2026-12-30: what the service refused
+GenerateAlert = SiteAdmin:
+ERROR: |Microsoft.Exchange.Management.UnifiedPolicy.DlpRuleAlertCreationFailedException|DLP Rule Alert policy creation failed with error "The value 'SiteAdmin' specified for NotifyUser parameter should be vaild SMTP address".
+
+New-OMEConfiguration (IsDehydrated = True):
+ERROR: A server side error has occurred because of which the operation could not be completed. Please try again after some time. If the problem still persists, please reach out to MS support.
+
+Device settings (Global Administrator, Office 365 E5 + EMS E5):
+ERR  devices policy :: A parameter cannot be found that matches parameter name 'EndpointDlpLocation'.
+ERR  devices rule :: A parameter cannot be found that matches parameter name 'EndpointDlpRestrictions'.
+New-DlpCompliancePolicy :: EndpointDlpAdaptiveScopes, EndpointDlpAdaptiveScopesException
+New-DlpComplianceRule :: 
+Set-PolicyConfig :: EndpointDlpGlobalSettings, EndpointDlpGlobalSettingsPsws, SiteGroups, SiteGroupsPsws
+
+Updating a rule minutes after it was created:
+ERR T1-18 One code to outsiders :: A server side error has occurred because of which the operation could not be completed. Please try again after some time
+ERR T1-18 Formulation in a prompt :: A server side error has occurred because of which the operation could not be completed. Please try again after some time
+ERR T1-18 Recipe book to outsiders :: A server side error has occurred because of which the operation could not be completed. Please try again after some time
+T1-18 Mail, files and chat dist=Pending created=12/30/2026 14:07:55
+T1-18 Copilot prompts dist=Pending created=12/30/2026 14:11:11
+now 12/30/2026 14:13:42
+
+Retrying the update:
+14:14:17 dist=Pending update refused
+14:15:13 dist=Pending update refused
+14:16:09 dist=Pending update refused
+14:17:07 dist=Pending update refused
+14:18:05 dist=Pending update refused
+14:19:01 dist=Pending update refused
+14:19:59 dist=Pending update refused
+14:20:55 dist=Pending update refused
+14:21:53 dist=Pending update refused
