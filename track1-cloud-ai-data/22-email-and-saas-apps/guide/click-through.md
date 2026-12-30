@@ -1,0 +1,147 @@
+# T1·22 · Click-through guide (draft)
+
+Same end state as the scripts, step for step. When you're done, run `scripts/verify.ps1`.
+
+> **Run in a dev or trial tenant.** Portal paths come from Microsoft Learn, checked on 2026-12-30. **Step 1 has its
+> screenshots. The other steps are still pending,** and each one names the shots it needs. Paths marked *(check live)* weren't confirmed on a page.
+
+**Before you start:** run `scripts/deploy.ps1` once. It makes four fictional people and two groups: *T1-22 Finance desk* and *T1-22 Office
+staff*. By hand: create them in the Microsoft 365 admin center, give each person an E5 licence, and make both groups mail-enabled
+security groups.
+
+Most steps start in the **Microsoft Defender portal** (security.microsoft.com). Mail settings live under **Email & collaboration**. App
+settings live under **Cloud apps**.
+
+## Step 1 · Standard preset for the office staff
+
+*Portal first: Microsoft creates these policies only when you turn the preset on here. Code: `deploy.ps1`, Step 1 (checks it)*
+
+1. **Email & collaboration > Policies & rules > Threat policies > Preset Security Policies**. Close the *Learn about* panel if it opens.
+
+   ![Preset security policies page with Standard and Strict protection both off](img/t1-22-step-01-preset-page.png)
+2. Under **Standard protection**, select **Manage protection settings**.
+3. On **Apply Exchange Online Protection**, choose **Specific recipients**. In **Groups**, pick *T1-22 Office staff*. **Next**.
+
+   ![Exchange Online Protection applied to the T1-22 Office staff group only](img/t1-22-step-01-recipients.png)
+4. On **Apply Email & collaboration security protection**, choose **Previously selected recipients**. **Next**.
+
+   ![Previously selected recipients chosen for Safe Links and Safe Attachments](img/t1-22-step-01-same-recipients.png)
+5. Leave the **Impersonation protection** pages empty. The CFO goes in the finance desk's own policy, in Step 2.
+6. On **Policy mode**, keep **Turn on the policy when finished**. On **Review**, check that both halves name only the office staff group.
+   Don't add the finance desk: a preset beats a custom policy, so Step 2 would never run for them.
+
+   ![Review page: both halves apply to one group](img/t1-22-step-01-review.png)
+7. **Confirm**, wait for *Standard protection updated*, then **Done**.
+
+   ![Standard protection is on, Strict protection is off](img/t1-22-step-01-on.png)
+
+*Captured 2026-12-30. Portal labels move; if yours differ, look for the same setting names.*
+
+## Step 2 · Put the CFO on the watch list
+
+*Code: `deploy.ps1`, `Set-ProtectCfo`*
+
+1. **Threat policies > Anti-phishing > Create**. Name: *T1-22 Protect the CFO*.
+2. **Users, groups, and domains > Groups:** *T1-22 Finance desk*. These are the people who **receive** the mail.
+3. Phishing threshold: **3 - More aggressive**.
+4. Tick **Enable users to protect**, open **Manage sender(s)**, and add *Morgan Ellery*. This is the person being **copied**.
+5. Tick **Enable domains to protect** and **Include domains I own**. Keep mailbox intelligence on, and turn on **Enable intelligence for
+   impersonation protection**.
+6. Actions: **Quarantine the message** for users and for domains, **Junk Email** for mailbox intelligence. Turn on the safety tips.
+7. Submit. After the test mail, open **View impersonations** on the Anti-phishing page.
+
+Shots: `t1-22-step-02-users-to-protect.png`, `t1-22-step-02-actions.png`, `t1-22-step-02-quarantine.png`, `t1-22-step-02-insight.png`
+
+## Step 3 · Links and files
+
+*Code: `deploy.ps1`, Step 3*
+
+1. **Threat policies > Safe Links > Create**. Name: *T1-22 Safe Links*. Group: the finance desk. Turn it on for email, Teams and Office.
+   Clear **Let users click through to the original URL**. The portal ticks it for you.
+2. **Threat policies > Safe Attachments > Create**. Name: *T1-22 Safe Attachments*. Same group. Response: **Block**.
+3. *Whole tenant:* on the Safe Attachments page, **Global settings** > turn on Defender for Office 365 for SharePoint, OneDrive and Teams.
+
+Shots: `t1-22-step-03-safe-links.png`, `t1-22-step-03-safe-attachments.png`, `t1-22-step-03-global-settings.png`
+
+## Step 4 · Report it, and let a person decide
+
+*Portal only*
+
+1. In a finance test mailbox, select the test mail that landed (break-it, test 2) and **Report > Report phishing**.
+2. In Defender, open the alert **Email reported by user as malware or phish**, then its investigation.
+3. Open **Pending approval**. Read what it wants to do, then **Approve** or **Reject**. If it finds no threat, there's nothing to approve.
+
+Shots: `t1-22-step-04-report.png`, `t1-22-step-04-investigation.png`, `t1-22-step-04-pending.png`
+
+## Step 5 · Send a practice phish
+
+*Code: `deploy.ps1 -LaunchSimulation`*
+
+1. **Email & collaboration > Attack simulation training > Simulations > Launch a simulation**.
+2. Technique: **Credential Harvest**. Name: *T1-22 Practice invoice phish*.
+3. Payload: filter by theme **Invoice** and pick one.
+4. Target users: the two finance test people only. No training, and **Do not deliver notifications**. Three days.
+5. Afterwards, open the report: who clicked, and who reported it.
+
+Shots: `t1-22-step-05-payload.png`, `t1-22-step-05-targets.png`, `t1-22-step-05-report.png`
+
+## Step 6 · Close the side doors (whole tenant)
+
+*Code: `deploy.ps1 -Enforce`. Write down the old values first.*
+
+1. SharePoint admin center > **Policies > Sharing**. Move SharePoint and OneDrive from **Anyone** to **New and existing guests**.
+2. Entra admin center > **External Identities > External collaboration settings** *(check live)*. Guest invites: only admins and people in
+   the guest inviter role.
+3. On the same menu, open **Cross-tenant access settings** and read the defaults *(check live)*. B2B collaboration is open both ways. Change
+   it per partner, not here.
+4. Teams admin center > **Users > External access** *(check live)*. Stop personal accounts from starting a chat. The matching command, if you
+   have the MicrosoftTeams module:
+
+```powershell
+Set-CsTenantFederationConfiguration -AllowTeamsConsumer $true -AllowTeamsConsumerInbound $false
+```
+
+Shots: `t1-22-step-06-sharing.png`, `t1-22-step-06-invites.png`, `t1-22-step-06-cross-tenant.png`, `t1-22-step-06-teams.png`
+
+## Step 7 · Find the apps people really use
+
+*Portal only. Sample data: `make-sample-log.ps1`*
+
+1. **Cloud apps > Cloud discovery > Actions > Create Cloud Discovery snapshot report**.
+2. Name it *T1-22 snapshot*. Source: **Custom log format**. Match the columns: `Timestamp` (`yyyy-MM-dd HH:mm:ss`), `SourceIP`, `User`,
+   `DestinationIP`, `URL`, `TotalBytes`, `UploadBytes`, `Action`.
+3. Upload `state/sample-traffic.csv`. You get an email when it's ready.
+4. Open the report, then **Discovered apps**, and filter **Category** by **Generative AI**. Sort by risk score and by upload.
+
+Shots: `t1-22-step-07-custom-format.png`, `t1-22-step-07-dashboard.png`, `t1-22-step-07-generative-ai.png`
+
+## Step 8 · Decide, app by app
+
+*Portal only*
+
+1. Open an app and read its risk details. The score is Microsoft's. The decision is yours.
+2. Three dots at the end of the row > **Sanctioned** or **Unsanctioned**.
+3. **The tag alone blocks nothing.** If devices are in Defender for Endpoint with network protection in block mode, the block follows within
+   about three hours. Without that, use **Actions > Generate block script** for your firewall.
+
+Tags apply to the whole tenant. Write down what you tagged, so you can clear it.
+
+Shots: `t1-22-step-08-risk.png`, `t1-22-step-08-tag.png`
+
+## Step 9 · Control the session
+
+*Code: `deploy.ps1`, Step 9 (the Conditional Access half). The Defender half is portal only.*
+
+1. Entra admin center > **Conditional Access > New policy**. Users: *T1-22 Office staff*. App: Office 365 SharePoint Online. Client apps:
+   Browser. **Session > Use Conditional Access App Control > Use custom policy**. State: **Report-only**.
+2. Defender portal > **Cloud Apps > Policies > Policy management > Conditional Access > Create policy > Session policy**. Name: *T1-22
+   Watch downloads*. Session control type: **Monitor only**.
+3. While Step 9.1 is report-only, no session comes through. That's expected.
+
+Shots: `t1-22-step-09-conditional-access.png`, `t1-22-step-09-session-policy.png`
+
+## Check, then clean up
+
+1. `scripts/verify.ps1`. Shot: `t1-22-verify.png`
+2. `scripts/teardown.ps1`.
+3. By hand: delete the snapshot report, clear the app tags, delete the session policy, and put Teams external access back.

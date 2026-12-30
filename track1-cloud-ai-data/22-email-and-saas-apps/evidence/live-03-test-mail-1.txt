@@ -1,0 +1,8 @@
+# T1·22 first test mail, CFO protection on · 2026-12-30 12:28:28 local
+Subject:               Invoice 4471
+Result:                QUARANTINED, never reached the mailbox
+Quarantine reason:     High Confidence Phish
+Caught by:             Anti-spam policy "Default" (header CAT:HPHISH, SCL:8, SFTY:9.25 first contact tip)
+Impersonation insight: 0 domains, 0 users
+Display name:          NOT the CFO's name, by mistake
+Reads as:              the wording was enough for Microsoft's own filter. It does NOT test the CFO policy, so the test is repeated.

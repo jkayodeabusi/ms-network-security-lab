@@ -1,0 +1,18 @@
+# 22-email-and-saas-apps offline checks · 2026-12-30T17:46Z · Node v24.16.0
+## YAML / JSON parse (PyYAML 6.0.4)
+yaml/json failures: 0
+## PowerShell parse (Windows PowerShell 5.1.26100.10248 parser)
+OK   check-mail.ps1
+OK   common.ps1
+OK   deploy.ps1
+OK   mail-part.ps1
+OK   make-sample-log.ps1
+OK   teardown.ps1
+OK   verify.ps1
+OK   offline-mock.ps1
+OK   config.local.psd1 (Import-PowerShellDataFile)
+OK   config.psd1 (Import-PowerShellDataFile)
+OK   requirements.psd1 (Import-PowerShellDataFile)
+ps1 failures: 0
+## actionlint
+no workflows in this lab
