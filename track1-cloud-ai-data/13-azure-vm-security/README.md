@@ -23,6 +23,9 @@ The lab builds one of those servers the right way, then hands an attacker the ba
 Taught in the video, not built here: Azure Arc (no on-premises or AWS server in this lab) and Windows LAPS
 (needs a tenant-wide setting and an Entra-joined server).
 
+## Architecture pack
+`architecture/`: solution report (Markdown and interactive HTML), diagram, decision record, threat notes.
+
 ## Run it
 Put your subscription ID in `scripts/config.local.psd1`, sign in with `az login`, then:
 
