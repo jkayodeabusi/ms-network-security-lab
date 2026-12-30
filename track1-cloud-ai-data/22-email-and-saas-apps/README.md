@@ -6,32 +6,33 @@ guest access, shadow AI discovery and session control, built as one solution.** 
 - [Click-through guide](guide/click-through.md)
 - [Break it](break-it.md)
 
-**Status: deployed live on 2026-12-30, with the Standard preset and the whole-tenant settings on.** `verify.ps1` gives
-15 PASS, 0 FAIL, 1 WARN, 5 MANUAL ([output](evidence/live-16-whole-tenant-settings.txt)). The WARN is Conditional Access, which stays
+**Status: run live on 2026-12-30 and torn down the same day.** With everything on, `verify.ps1` gave
+15 PASS, 0 FAIL, 1 WARN, 5 MANUAL ([output](evidence/live-16-whole-tenant-settings.txt)). The WARN is Conditional Access, which stayed
 report-only.
 
 A mail sent as the CFO from an outside address was quarantined by *T1-22 Protect the CFO*
 ([evidence](evidence/live-04-test-mail-cfo-caught.txt)).
 
 With that protection off, the same mail was delivered to the other finance mailbox
-([evidence](evidence/live-06-test-mail-payroll-landed.txt)). The protection is back on, and
-`verify.ps1` confirms it. A third mail was quarantined too, but by Microsoft's default filter, so it doesn't re-test the CFO policy.
+([evidence](evidence/live-06-test-mail-payroll-landed.txt)). The protection was turned back on, and
+`verify.ps1` confirmed it. A third mail was quarantined too, but by Microsoft's default filter, so it doesn't re-test the CFO policy.
 
-The practice phish is running until 2027-01-02; it reached both finance test mailboxes
+The practice phish reached both finance test mailboxes
 ([evidence](evidence/live-11-practice-phish-delivered.txt)). Accounts Payable clicked and typed a password,
 and Payroll reported it. Payroll also reported the fake CFO mail, which started an automatic investigation. It proposed two soft deletes,
-which were approved by hand and completed ([evidence](evidence/live-15-soft-delete-approved.txt)). The first one was in Swedish, so it was cancelled and
+which were approved by hand and completed ([evidence](evidence/live-15-soft-delete-approved.txt)). The first practice phish was in Swedish, so it was cancelled and
 replaced ([first run](evidence/live-09-practice-phish-first-run.txt), [replacement](evidence/live-10-practice-phish-english.txt)).
 
 The made-up traffic log gave a report with 20 apps, 11 of them generative AI ([evidence](evidence/live-18-cloud-discovery-ready.txt)).
-Teams no longer accepts new chats from personal accounts ([evidence](evidence/live-17-teams-external-access.txt)).
+Teams stopped accepting new chats from personal accounts ([evidence](evidence/live-17-teams-external-access.txt)).
 
 Not done live:
 
 - **Tagging an app** (Step 8). Tags apply to the whole tenant, so the guide shows the menu only.
 - **The session policy** (Step 9). Defender refuses to create one while Conditional Access is report-only
   ([evidence](evidence/live-19-session-policy-refused.txt)).
-- **Teardown.** So far it has only had a dry run (`-WhatIf`).
+
+**Torn down on 2026-12-30**, and the old tenant settings are back ([evidence](evidence/live-20-teardown.txt)).
 
 The guide has its screenshots. The architecture pack is still to do.
 
@@ -96,7 +97,7 @@ Copy-Item .\scripts\config.local.example.psd1 .\scripts\config.local.psd1
 .\scripts\deploy.ps1 -Enforce
 # 7. After the test mails (break-it.md), see where they went
 .\scripts\check-mail.ps1
-# 8. Clean up. Not run live yet, only with -WhatIf
+# 8. Clean up. First cancel the practice phish in the portal. If the read-back still lists items, run it again
 .\scripts\teardown.ps1
 ```
 

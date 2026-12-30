@@ -1,0 +1,11 @@
+# T1·22 Teardown · 2026-12-30 · teardown.ps1, plus three portal steps
+Portal:  practice phish cancelled, snapshot report deleted, Teams box ticked again (checked after a reload).
+Script:  exit 0. Its own read-back still listed the three mail policies, because deletes take a moment to show.
+Read back a few minutes later:
+  test users 0, mailboxes 0, groups 0, simulations 0, snapshot reports 0
+  anti-phishing, Safe Links and Safe Attachments policies and rules named T1-22: 0
+  lab Conditional Access policy: gone. Another lab's policy was left alone.
+  sharing = externalUserAndGuestSharing, guest invites = everyone (the values from before the lab)
+  Safe Attachments for SharePoint, OneDrive and Teams: still on, as before the lab
+Left behind: the Standard preset is off, but its rules still name the deleted office staff group. Deleted users stay in
+Entra's recycle bin for 30 days. The saved log format "T1-22 sample" was not checked.
