@@ -1,0 +1,2 @@
+# 2026-12-30 live run, IDs removed
+Ready: 2 licensed users, 3 groups, 1 trial site. The contractor can open the site.

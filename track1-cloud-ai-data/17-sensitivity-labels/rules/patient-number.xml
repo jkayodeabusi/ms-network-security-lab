@@ -1,0 +1,38 @@
+<RulePackage xmlns="http://schemas.microsoft.com/office/2011/mce">
+  <RulePack id="9667fe4b-4787-483f-8fb1-7e2a57007080">
+    <Version major="1" minor="0" build="0" revision="0" />
+    <Publisher id="f0575ff7-4bd3-4d4c-bffc-d81cc12a0c3f" />
+    <Details defaultLangCode="en-us">
+      <LocalizedDetails langcode="en-us">
+        <PublisherName>T1-17 lab</PublisherName>
+        <Name>T1-17 Patient number rules</Name>
+        <Description>Finds text shaped like a Brackenfold patient number.</Description>
+      </LocalizedDetails>
+    </Details>
+  </RulePack>
+  <Rules>
+    <Entity id="208a78a1-5e51-4578-81f7-32def63940d0" patternsProximity="300" recommendedConfidence="75">
+      <Pattern confidenceLevel="75">
+        <IdMatch idRef="Regex_t117_patient_number" />
+      </Pattern>
+      <Pattern confidenceLevel="85">
+        <IdMatch idRef="Regex_t117_patient_number" />
+        <Match idRef="Keyword_t117_patient" />
+      </Pattern>
+    </Entity>
+    <Regex id="Regex_t117_patient_number">\bBF-\d{6}-[ACDEH]\b</Regex>
+    <Keyword id="Keyword_t117_patient">
+      <Group matchStyle="word">
+        <Term>patient</Term>
+        <Term>participant</Term>
+        <Term>participant number</Term>
+      </Group>
+    </Keyword>
+    <LocalizedStrings>
+      <Resource idRef="208a78a1-5e51-4578-81f7-32def63940d0">
+        <Name default="true" langcode="en-us">T1-17 Patient number</Name>
+        <Description default="true" langcode="en-us">Right shape for a patient number. Does not know if the patient is real.</Description>
+      </Resource>
+    </LocalizedStrings>
+  </Rules>
+</RulePackage>

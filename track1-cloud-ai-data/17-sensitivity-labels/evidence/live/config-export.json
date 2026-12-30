@@ -1,0 +1,139 @@
+{
+    "labels":  [
+                   {
+                       "DisplayName":  "T1-17 Internal",
+                       "Priority":  12,
+                       "ContentType":  "File, Email",
+                       "Settings":  [
+                                        "[isparent, False]",
+                                        "[contenttype, File, Email]",
+                                        "[tooltip, Everyday work. Not for the public.]",
+                                        "[displayname, T1-17 Internal]"
+                                    ],
+                       "LabelActions":  [
+                                            "{\"Type\":\"applycontentmarking\",\"SubType\":\"footer\",\"Settings\":[{\"Key\":\"alignment\",\"Value\":\"Left\"},{\"Key\":\"disabled\",\"Value\":\"false\"},{\"Key\":\"fontcolor\",\"Value\":\"#000000\"},{\"Key\":\"fontsize\",\"Value\":\"10\"},{\"Key\":\"margin\",\"Value\":\"5\"},{\"Key\":\"placement\",\"Value\":\"Footer\"},{\"Key\":\"text\",\"Value\":\"Internal\"}]}"
+                                        ]
+                   },
+                   {
+                       "DisplayName":  "T1-17 Trial Restricted",
+                       "Priority":  13,
+                       "ContentType":  "File, Email",
+                       "Settings":  [
+                                        "[isparent, False]",
+                                        "[contenttype, File, Email]",
+                                        "[tooltip, Trial results and patient data. The clinical team can work on it. Contractors can read it.]",
+                                        "[displayname, T1-17 Trial Restricted]"
+                                    ],
+                       "LabelActions":  [
+                                            "{\"Type\":\"applycontentmarking\",\"SubType\":\"header\",\"Settings\":[{\"Key\":\"alignment\",\"Value\":\"Left\"},{\"Key\":\"disabled\",\"Value\":\"false\"},{\"Key\":\"fontcolor\",\"Value\":\"#000000\"},{\"Key\":\"fontsize\",\"Value\":\"10\"},{\"Key\":\"margin\",\"Value\":\"5\"},{\"Key\":\"placement\",\"Value\":\"Header\"},{\"Key\":\"text\",\"Value\":\"TRIAL RESTRICTED\"}]}",
+                                            "{\"Type\":\"applywatermarking\",\"SubType\":null,\"Settings\":[{\"Key\":\"disabled\",\"Value\":\"false\"},{\"Key\":\"fontcolor\",\"Value\":\"#000000\"},{\"Key\":\"fontsize\",\"Value\":\"10\"},{\"Key\":\"layout\",\"Value\":\"Diagonal\"},{\"Key\":\"text\",\"Value\":\"TRIAL RESTRICTED\"}]}",
+                                            "{\"Type\":\"encrypt\",\"SubType\":null,\"Settings\":[{\"Key\":\"disabled\",\"Value\":\"false\"},{\"Key\":\"protectiontype\",\"Value\":\"template\"},{\"Key\":\"templateid\",\"Value\":\"<id>\"},{\"Key\":\"templatearchived\",\"Value\":\"False\"},{\"Key\":\"linkedtemplateid\",\"Value\":\"<id>\"},{\"Key\":\"contentexpiredondateindaysornever\",\"Value\":\"Never\"},{\"Key\":\"offlineaccessdays\",\"Value\":\"0\"},{\"Key\":\"rightsdefinitions\",\"Value\":\"[{\\\"Identity\\\":\\\"<upn>\\\",\\\"Rights\\\":\\\"VIEW,VIEWRIGHTSDATA,DOCEDIT,EDIT,PRINT,EXTRACT,REPLY,REPLYALL,FORWARD,OBJMODEL\\\"},{\\\"Identity\\\":\\\"<upn>\\\",\\\"Rights\\\":\\\"VIEW,VIEWRIGHTSDATA\\\"}]\"},{\"Key\":\"disableautomaticownerrights\",\"Value\":\"False\"}]}"
+                                        ]
+                   },
+                   {
+                       "DisplayName":  "T1-17 Trial Site",
+                       "Priority":  14,
+                       "ContentType":  "Site, UnifiedGroup",
+                       "Settings":  [
+                                        "[isparent, False]",
+                                        "[contenttype, Site, UnifiedGroup]",
+                                        "[tooltip, For trial sites and teams. Private, no guests.]",
+                                        "[displayname, T1-17 Trial Site]"
+                                    ],
+                       "LabelActions":  [
+                                            "{\"Type\":\"protectgroup\",\"SubType\":null,\"Settings\":[{\"Key\":\"allowaccesstoguestusers\",\"Value\":\"false\"},{\"Key\":\"allowemailfromguestusers\",\"Value\":\"false\"},{\"Key\":\"disabled\",\"Value\":\"false\"},{\"Key\":\"privacy\",\"Value\":\"private\"}]}",
+                                            "{\"Type\":\"protectsite\",\"SubType\":null,\"Settings\":[{\"Key\":\"allowfullaccess\",\"Value\":\"false\"},{\"Key\":\"allowlimitedaccess\",\"Value\":\"false\"},{\"Key\":\"blockaccess\",\"Value\":\"false\"},{\"Key\":\"disabled\",\"Value\":\"false\"}]}"
+                                        ]
+                   }
+               ],
+    "labelPolicy":  [
+                        {
+                            "Name":  "T1-17 Label policy",
+                            "Mode":  "Enforce",
+                            "Labels":  [
+                                           "T1-17 Trial Restricted",
+                                           "T1-17 Trial Site",
+                                           "T1-17 Internal"
+                                       ],
+                            "Settings":  [
+                                             "[requiredowngradejustification, true]"
+                                         ],
+                            "DistributionStatus":  "Pending"
+                        }
+                    ],
+    "autoLabelPolicy":  [
+                            {
+                                "Name":  "T1-17 Trial auto-label",
+                                "Mode":  "TestWithoutNotifications",
+                                "Enabled":  true,
+                                "ApplySensitivityLabel":  "T1-17 Trial Restricted",
+                                "DistributionStatus":  "Pending"
+                            }
+                        ],
+    "autoLabelRule":  [
+                          {
+                              "Name":  "T1-17 Trial auto-label rule",
+                              "Workload":  "Exchange, SharePoint, OneDriveForBusiness, EndpointDevices, PowerBI, Applications, Azure, AWS",
+                              "ContentContainsSensitiveInformation":  [
+                                                                          {
+                                                                              "groups":  [
+                                                                                             {
+                                                                                                 "operator":  "Or",
+                                                                                                 "name":  "Default",
+                                                                                                 "sensitivetypes":  [
+                                                                                                                        {
+                                                                                                                            "maxconfidence":  "100",
+                                                                                                                            "confidencelevel":  "Medium",
+                                                                                                                            "id":  "<id>",
+                                                                                                                            "minconfidence":  "75",
+                                                                                                                            "rulePackId":  "<id>",
+                                                                                                                            "classifiertype":  "ExactMatch",
+                                                                                                                            "name":  "T1-17 Exact patient",
+                                                                                                                            "mincount":  "1",
+                                                                                                                            "maxcount":  "-1"
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                            "maxconfidence":  "100",
+                                                                                                                            "confidencelevel":  "Medium",
+                                                                                                                            "id":  "<id>",
+                                                                                                                            "minconfidence":  "75",
+                                                                                                                            "rulePackId":  "<id>",
+                                                                                                                            "classifiertype":  "Content",
+                                                                                                                            "name":  "T1-17 Consent form",
+                                                                                                                            "mincount":  "1",
+                                                                                                                            "maxcount":  "-1"
+                                                                                                                        }
+                                                                                                                    ]
+                                                                                             }
+                                                                                         ],
+                                                                              "operator":  "And"
+                                                                          }
+                                                                      ]
+                          }
+                      ],
+    "infoTypes":  [
+                      {
+                          "Name":  "T1-17 Patient number",
+                          "Type":  "Entity",
+                          "Publisher":  "T1-17 lab",
+                          "RecommendedConfidence":  75
+                      },
+                      {
+                          "Name":  "T1-17 Exact patient",
+                          "Type":  "ExactMatch",
+                          "Publisher":  "T1-17 lab",
+                          "RecommendedConfidence":  75
+                      },
+                      {
+                          "Name":  "T1-17 Consent form",
+                          "Type":  "Fingerprint",
+                          "Publisher":  "<redacted>",
+                          "RecommendedConfidence":  null
+                      }
+                  ],
+    "edmSchema":  [
+                      {
+                          "Name":  "t117patients"
+                      }
+                  ]
+}

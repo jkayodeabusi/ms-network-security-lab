@@ -1,0 +1,38 @@
+# 2026-12-30 about 15:25 UTC, IDs removed
+Step 1  PASS   The patient number type exists
+Step 1  WARN   Text test: a real patient  (could not run: rule with ID '<id>' can't be found!)
+Step 1  WARN   Text test: an example number  (could not run: rule with ID '<id>' can't be found!)
+Step 1  PASS   Pattern, a plain sentence: ignored
+Step 2  PASS   The EDM schema exists
+Step 2  PASS   The exact patient type exists
+Step 2  PASS   Exact match, a plain sentence: ignored
+Step 3  PASS   The consent form fingerprint exists
+Step 4  PASS   The trial label exists
+Step 4  PASS   It marks the page
+Step 4  PASS   It locks the file, and Copilot cannot summarise it for a contractor  (contractors: VIEW, VIEWRIGHTSDATA)
+Step 4  PASS   The site label exists, for sites and groups  (id <id>)
+Step 5  PASS   The label policy publishes all three labels  (3 labels)
+Step 5  MANUAL The trial site carries the site label  (SharePoint admin center > Active sites, or the site header)
+Step 6  PASS   The auto-labelling policy exists  (mode TestWithoutNotifications)
+Step 6  PASS   It covers the trial site and nothing else  (1 location(s))
+Step 6  WARN   It labels files for real  (simulation: it labels nothing yet)
+Step 6  PASS   It has its rule
+Step 7  MANUAL Trainable classifier, Data explorer and Content explorer  (guide Step 7 (portal only))
+Step 8  MANUAL Old file shares: the scanner  (guide Step 8, scripts/scanner)
+Step 9  MANUAL OCR and Defender for Cloud Apps  (guide Step 9 (portal only))
+14 PASS · 0 FAIL · 3 WARN · 4 MANUAL
+=== SIMULATION
+SIM Mode = TestWithoutNotifications
+SIM TestModeStatus = NotCompleted
+SIM ItemsMatchedDuringTestMode = 0
+SIM SimulationRuleMatchBlob =
+SIM LastSimulationCompletionDate =
+SIM LastSimulationPolicyVersion =
+SIM IncludeSimulationPolicyGrading = False
+SIM RuleMatchBlob =
+SIM Enabled = True
+SIM DistributionStatus = Pending
+SIM DistributionResults =
+SIM LastStatusUpdateTime = 12/30/2026 14:51:33
+SIM WhenChangedUTC = 12/30/2026 14:50:57
+LABELS ON SITE: T1-17 Trial Site

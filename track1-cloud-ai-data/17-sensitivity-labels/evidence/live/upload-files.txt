@@ -1,0 +1,7 @@
+# 2026-12-30 live run, IDs removed
+  uploaded: BRK-204 Phase III results.docx
+  uploaded: Canteen menu.docx
+  uploaded: Consent form - completed.docx
+  uploaded: Training slides - example numbers.docx
+  uploaded: 60 files to classifier-formulation
+  uploaded: 160 files to classifier-other

@@ -1,0 +1,8 @@
+<EdmSchema xmlns="http://schemas.microsoft.com/office/2018/edm">
+  <DataStore name="T117Patients" description="T1-17 patient list, made-up data" version="1">
+    <Field name="PatientID" searchable="true" caseInsensitive="true" />
+    <Field name="FamilyName" caseInsensitive="true" />
+    <Field name="DateOfBirth" />
+    <Field name="SiteCode" />
+  </DataStore>
+</EdmSchema>

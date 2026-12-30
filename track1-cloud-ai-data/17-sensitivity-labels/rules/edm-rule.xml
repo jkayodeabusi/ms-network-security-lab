@@ -1,0 +1,35 @@
+<RulePackage xmlns="http://schemas.microsoft.com/office/2018/edm">
+  <RulePack id="9f7b7bb7-781c-4820-b51d-62ed373bbc90">
+    <Version major="1" minor="0" build="0" revision="0" />
+    <Publisher id="f0575ff7-4bd3-4d4c-bffc-d81cc12a0c3f" />
+    <Details defaultLangCode="en-us">
+      <LocalizedDetails langcode="en-us">
+        <PublisherName>T1-17 lab</PublisherName>
+        <Name>T1-17 Exact patient rules</Name>
+        <Description>Finds patients who are on our list, and nobody else.</Description>
+      </LocalizedDetails>
+    </Details>
+  </RulePack>
+  <Rules>
+    <!-- classification = the custom type in patient-number.xml. It decides which text gets looked up in the list. -->
+    <ExactMatch id="bfcb370e-6ec1-46ab-a95f-5b79fab40555" patternsProximity="300" dataStore="T117Patients" recommendedConfidence="75">
+      <Pattern confidenceLevel="75">
+        <idMatch matches="PatientID" classification="208a78a1-5e51-4578-81f7-32def63940d0" />
+      </Pattern>
+      <Pattern confidenceLevel="85">
+        <idMatch matches="PatientID" classification="208a78a1-5e51-4578-81f7-32def63940d0" />
+        <Any minMatches="1" maxMatches="3">
+          <match matches="FamilyName" />
+          <match matches="DateOfBirth" />
+          <match matches="SiteCode" />
+        </Any>
+      </Pattern>
+    </ExactMatch>
+    <LocalizedStrings>
+      <Resource idRef="bfcb370e-6ec1-46ab-a95f-5b79fab40555">
+        <Name default="true" langcode="en-us">T1-17 Exact patient</Name>
+        <Description default="true" langcode="en-us">A patient number that is on the uploaded list.</Description>
+      </Resource>
+    </LocalizedStrings>
+  </Rules>
+</RulePackage>

@@ -45,7 +45,7 @@ Episodes marked *Coming soon* get their lab folder when the episode is built.
 | T1·14 | Securing AKS, Container Apps and Azure Functions with Defender for Containers | C · Platform, workloads and AI apps | — | — | Coming soon |
 | T1·15 | Securing an Azure AI App with AI Gateway, Prompt Shields and Defender for AI | C · Platform, workloads and AI apps | — | — | Coming soon |
 | T1·16 | ARCH 3 · Designing Azure Workload Security Baselines with MCSB and Threat Modelling | C · Platform, workloads and AI apps | — | — | Coming soon |
-| T1·17 | Classifying Sensitive Data with Microsoft Purview Sensitivity Labels | D · Data security and Microsoft 365 | — | — | Coming soon |
+| T1·17 | [Classifying Sensitive Data with Microsoft Purview Sensitivity Labels](track1-cloud-ai-data/17-sensitivity-labels/) | D · Data security and Microsoft 365 | Microsoft 365 E5 (trial is fine), dev or trial tenant | — | **Partly run live 2026-12-30**: 14 PASS, 0 FAIL; exact data match and simulation results not done |
 | T1·18 | Preventing Data Leaks with Microsoft Purview DLP Across Microsoft 365 and Endpoints | D · Data security and Microsoft 365 | — | — | Coming soon |
 | T1·19 | Detecting Data Theft by Departing Employees with Purview Insider Risk Management | D · Data security and Microsoft 365 | — | — | Coming soon |
 | T1·20 | Managing Data Retention and Deletion with Microsoft Purview Data Lifecycle Management | D · Data security and Microsoft 365 | — | — | Coming soon |
