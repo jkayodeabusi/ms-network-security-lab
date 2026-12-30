@@ -1,0 +1,21 @@
+# 06-hub-spoke-network offline checks · 2026-12-30T19:37Z · Node v24.16.0
+## YAML / JSON parse (PyYAML 6.0.4)
+yaml/json failures: 0
+## PowerShell parse (Windows PowerShell 5.1.26100.10248 parser)
+OK   common.ps1
+OK   deploy.ps1
+OK   teardown.ps1
+OK   verify.ps1
+OK   config.psd1 (Import-PowerShellDataFile)
+ps1 failures: 0
+## actionlint
+no workflows in this lab
+## bicep build
+OK   bicep/main.bicep
+
+## pretend Azure (scripts run against canned answers, 2026-12-30)
+deploy: both commits reported deployed
+verify healthy: 16 PASS, 0 FAIL, 1 SKIP
+verify broken: 12 PASS, 4 FAIL, 1 SKIP (IP flow verify 22/3389 and two real connections)
+teardown: warns when the resource group still exists
+This tests the scripts' logic only. Nothing was deployed.

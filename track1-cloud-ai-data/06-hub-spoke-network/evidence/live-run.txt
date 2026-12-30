@@ -1,0 +1,21 @@
+# T1·06 live run, 2026-12-30. Not successful. Subscription and object IDs left out.
+
+Sweden Central
+  1. ZonalAzureFirewallCannotReferenceNoZonePublicIp   firewall pinned to zone 1, public IPs not. Fixed in firewall.bicep.
+  2. InternalServerError                               creating Azure Firewall Basic
+  3. FirewallPolicyUpdateFailed                        "1 faulted referenced firewalls" (left by run 2)
+  4. InternalServerError                               after deleting the firewall and trying again
+  5. InternalServerError                               same, with no NAT Gateway on AzureFirewallSubnet
+
+East US 2
+  1-2. ResourceNotFound                                right after deleting the resource group in the other region
+  3. InternalServerError                               creating Azure Firewall Basic, zone 1
+  4-6. FirewallPolicyUpdateFailed                      the policy still referenced the failed firewall,
+                                                       so the attempt without a zone never ran
+
+Worked in both regions: hub and spoke VNets, NSGs, route tables, NAT Gateway, public IPs, firewall policy,
+storage account, Virtual Network Manager with its configurations (never committed).
+Never created: test VMs, DNS Private Resolver, private DNS zone, flow log.
+
+Not yet tried: a bare Basic firewall in a new resource group, to tell a template fault from a subscription or service one.
+Torn down the same day.
