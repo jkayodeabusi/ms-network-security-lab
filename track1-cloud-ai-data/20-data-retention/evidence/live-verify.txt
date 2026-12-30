@@ -1,0 +1,86 @@
+# T1-20 live, dev tenant, 2026-12-30. The three seven-year policies are on, the old one-year policy is off, auto-labelling is in simulation.
+
+>>> find-policies.ps1
+
+Name                                 On Type             Action        Days Flag
+----                                 -- ----             ------        ---- ----
+T1-20 Old Teams cleanup           False retention policy Delete        365  DELETES ONLY
+T1-20 Client chats 7 years         True retention policy KeepAndDelete 2557
+T1-20 Copilot chats 7 years        True retention policy KeepAndDelete 2557
+T1-20 Auto-label marketing drafts  True label policy
+T1-20 Auto-label client records    True label policy
+T1-20 Publish labels               True label policy
+T1-20 Client email 7 years         True retention policy KeepAndDelete 2557
+<<< exit 0
+
+>>> verify.ps1
+  note  can't read the members of 'T1-20 Client advisers' yet: Failed to get adaptive scope members response. ExceptionType: HttpRequestException
+  note  can't read the members of 'T1-20 Client advisers' yet: Failed to get adaptive scope members response. ExceptionType: HttpRequestException
+  note  can't read the members of 'T1-20 Client advisers' yet: Failed to get adaptive scope members response. ExceptionType: HttpRequestException
+  note  can't read the members of 'T1-20 Client advisers' yet: Failed to get adaptive scope members response. ExceptionType: HttpRequestException
+
+Step Status Check                                                            Detail
+---- ------ -----                                                            ------
+   1 WARN   The pilot adviser is in the scope                                no members to read yet; a scope can take up to 5 days
+   1 PASS   Adaptive scope exists
+   2 PASS   Policy exists: Client email 7 years
+   2 PASS   Policy exists: Client chats 7 years
+   3 PASS   Marketing label only deletes, after one year
+   3 PASS   Labels are published to the pilot site only
+   3 PASS   Client label keeps for seven years, then deletes
+   3 PASS   Client label asks a person before deleting
+   4 PASS   Exists, with a label to apply: Auto-label client records
+   4 MANUAL Simulation reviewed: Auto-label client records                   Label policies > open it > View simulation
+   4 PASS   Exists, with a label to apply: Auto-label marketing drafts
+   4 MANUAL Simulation reviewed: Auto-label marketing drafts                 Label policies > open it > View simulation
+   5 MANUAL Copilot memory                                                   retention policies don't reach it: see the guide
+   5 PASS   Copilot prompts and responses have their own policy, seven years
+   6 WARN   Email is kept for at least seven years                           'T1-20 Client email 7 years' is on, but the scope's members can't be confirmed yet
+   6 PASS   A marketing draft on the pilot site is deleted after one year    deleted after 365 days: the label's delete beats every policy
+   6 WARN   Teams chat is kept for at least seven years                      'T1-20 Client chats 7 years' is on, but the scope's members can't be confirmed yet
+   6 WARN   Teams chat has a forgotten delete policy                         'T1-20 Old Teams cleanup', 365 days. It loses to the keep. Retire it
+   7 MANUAL Recover a deleted file from the pilot site                       guide step 7
+   8 MANUAL Microsoft 365 Backup                                             off (pay-as-you-go)
+11 PASS, 0 FAIL, 4 WARN, 5 MANUAL
+<<< exit 0
+
+>>> precedence.ps1
+
+== Teams chat
+  note  can't read the members of 'T1-20 Client advisers' yet: Failed to get adaptive scope members response. ExceptionType: HttpRequestException
+
+Name                       Action        Days Scoped    On Covers the pilot
+----                       ------        ---- ------    -- ----------------
+T1-20 Client chats 7 years KeepAndDelete 2557   True  True Unknown
+T1-20 Old Teams cleanup    Delete         365   True False Yes
+   Kept for:      2557 days, by T1-20 Client chats 7 years
+   Deleted after: 2557 days, by T1-20 Old Teams cleanup
+   Why:           keeping beats deleting: 'T1-20 Client chats 7 years' holds it past 'T1-20 Old Teams cleanup'
+   Note: a scope is still filling, so this is what happens once the pilot is in it.
+
+== Email
+  note  can't read the members of 'T1-20 Client advisers' yet: Failed to get adaptive scope members response. ExceptionType: HttpRequestException
+
+Name                       Action        Days Scoped   On Covers the pilot
+----                       ------        ---- ------   -- ----------------
+T1-20 Client email 7 years KeepAndDelete 2557   True True Unknown
+   Kept for:      2557 days, by T1-20 Client email 7 years
+   Deleted after: 2557 days, by T1-20 Client email 7 years
+   Why:           scoped policies beat org-wide ones, then the shortest delete wins
+   Note: a scope is still filling, so this is what happens once the pilot is in it.
+
+== Copilot
+  note  can't read the members of 'T1-20 Client advisers' yet: Failed to get adaptive scope members response. ExceptionType: HttpRequestException
+
+Name                        Action        Days Scoped   On Covers the pilot
+----                        ------        ---- ------   -- ----------------
+T1-20 Copilot chats 7 years KeepAndDelete 2557   True True Unknown
+   Kept for:      2557 days, by T1-20 Copilot chats 7 years
+   Deleted after: 2557 days, by T1-20 Copilot chats 7 years
+   Why:           scoped policies beat org-wide ones, then the shortest delete wins
+   Note: a scope is still filling, so this is what happens once the pilot is in it.
+
+== Site
+   No retention policy covers it. Nothing is kept on purpose, and nothing is deleted on a schedule.
+<<< exit 0
+== FINISHED ==

@@ -1,0 +1,6 @@
+CLIENT TRANSFER FORM (made up)
+
+Client: Sample Client
+Bank account, IBAN: GB82 WEST 1234 5698 7654 32
+
+This IBAN is the well-known documentation example. It is not a real account.
