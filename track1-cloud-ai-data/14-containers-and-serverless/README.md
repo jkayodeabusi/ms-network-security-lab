@@ -2,7 +2,7 @@
 
 Track 1 · Cloud, AI and Data Security. The video: the same title on SecureTechWithJKA.
 
-**Status: run live on 2026-12-30** (test subscription). Output in `evidence/live/`, portal screenshots in [guide/click-through.md](guide/click-through.md).
+**Status: run live on 2026-12-30 and torn down the same day** (test subscription). Output in `evidence/live/`, portal screenshots in [guide/click-through.md](guide/click-through.md).
 
 | Test | Result |
 |---|---|

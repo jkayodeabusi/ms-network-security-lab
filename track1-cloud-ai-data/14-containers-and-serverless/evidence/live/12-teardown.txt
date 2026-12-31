@@ -1,0 +1,8 @@
+Teardown, 2026-12-30 (scripts/teardown.ps1), then read back:
+  rg-t114-quillfern, MC_ and ME_ resource groups      gone
+  resources with t114 in the name                     none
+  policy assignments t114-*                           none
+  role assignments scoped to lab resources            none
+  Defender for Containers tier                        Free (as before the lab)
+  Entra group and app registration                    deleted (the app sits in Entra's deleted items for 30 days)
+Image vulnerability findings for the registry were checked once more before deleting: none had appeared.
