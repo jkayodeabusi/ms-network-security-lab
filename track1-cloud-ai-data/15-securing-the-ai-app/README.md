@@ -56,6 +56,8 @@ You need the Azure CLI with Bicep, Owner on a test subscription (role assignment
 
 Prefer clicking? [guide/click-through.md](guide/click-through.md).
 
+Architecture: [interactive report](https://jkayodeabusi.github.io/ms-network-security-lab/track1-cloud-ai-data/15-securing-the-ai-app/architecture/solution-report.html), [decision](architecture/adr-001-authorise-in-the-tool.md), [diagram](architecture/diagram.md), [threat notes](architecture/threat-notes.md).
+
 ## Lab shortcuts
 
 - Customer sign-in is an API Management subscription key, one per customer. A real app would use a customer identity provider and check the token at the gateway.
@@ -68,4 +70,4 @@ Prefer clicking? [guide/click-through.md](guide/click-through.md).
 - Copilot Studio agents and their real-time protection aren't built: the protection is in preview and needs Agent 365.
 - The Data and AI security dashboard (guide step 8) is portal only and needs Defender CSPM. It was not run.
 - Groundedness detection is left out.
-- No architecture pack or video yet.
+- No video yet.
