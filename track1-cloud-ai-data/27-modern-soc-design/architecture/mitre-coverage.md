@@ -10,6 +10,19 @@ Read from the Bicep on 31 December 2026. **The Sentinel MITRE ATT&CK page was no
 
 **Result:** two of Sentinel's 14 Enterprise tactics claimed, no techniques.
 
+## One attack against these rules
+
+A paper walk-through. This attack was never run.
+
+| Step | Seen by a rule? | Why |
+|---|---|---|
+| A stolen clinician account signs in from abroad | Yes, T1·26 | Tagged Impact, not the tactic it belongs to |
+| The intruder moves to a ward computer | No | Neither Sentinel rule looks for it |
+| Patient files are copied out | No, unless the firewall rates the event 7 or higher | The T1·25 tag says Exfiltration; the query tests severity only |
+| Files are renamed in bulk | Yes, T1·26 | Matches the Impact tag |
+
+Product detections such as Defender XDR's own weren't assessed here.
+
 ## Before claiming a square
 
 1. Split the T1·26 rule and add the technique to each half.

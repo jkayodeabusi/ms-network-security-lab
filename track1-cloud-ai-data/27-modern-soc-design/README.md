@@ -9,6 +9,8 @@ T1·27, an architecture checkpoint. **This is a design. There is no lab here: no
 
 Fernleigh is a made-up hospital group with its own servers, Microsoft 365, Azure, a patient app in AWS and medical devices. Its security team of three is asked: if someone got in tonight, would we see it?
 
+The design follows one attack: a stolen clinician account signs in from abroad, moves to a ward computer, copies patient files out and renames files. [The coverage page](architecture/mitre-coverage.md#one-attack-against-these-rules) shows which steps the rules built so far would see.
+
 ## Three designs
 
 | | Design | Verdict |
