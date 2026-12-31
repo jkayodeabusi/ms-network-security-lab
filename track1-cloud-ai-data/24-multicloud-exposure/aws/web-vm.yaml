@@ -1,0 +1,83 @@
+# T1-24 - the AWS end of the path: a small web server that is open to the internet and
+# keeps an Azure storage connection string in a plain file. DELIBERATELY VULNERABLE.
+# Only port 80 is open. No SSH, no key pair, no instance role.
+AWSTemplateFormatVersion: '2010-09-09'
+Description: T1-24 lab - internet-facing VM holding a key to another cloud (test accounts only)
+Parameters:
+  StorageConnectionString:
+    Type: String
+    NoEcho: true
+    Description: Connection string for the lab storage account (made-up data only)
+  LatestAmi:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+  InstanceType:
+    Type: String
+    Default: t3.micro
+  WebCidr:
+    Type: String
+    Default: 0.0.0.0/0
+Resources:
+  Vpc:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.124.0.0/24
+      Tags: [{Key: Name, Value: t124-vpc}, {Key: lab, Value: t1-24}]
+  Gateway:
+    Type: AWS::EC2::InternetGateway
+  Attach:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties: {VpcId: {Ref: Vpc}, InternetGatewayId: {Ref: Gateway}}
+  Subnet:
+    Type: AWS::EC2::Subnet
+    Properties: {VpcId: {Ref: Vpc}, CidrBlock: 10.124.0.0/28, MapPublicIpOnLaunch: true}
+  Routes:
+    Type: AWS::EC2::RouteTable
+    Properties: {VpcId: {Ref: Vpc}}
+  DefaultRoute:
+    Type: AWS::EC2::Route
+    DependsOn: Attach
+    Properties: {RouteTableId: {Ref: Routes}, DestinationCidrBlock: 0.0.0.0/0, GatewayId: {Ref: Gateway}}
+  SubnetRoutes:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties: {SubnetId: {Ref: Subnet}, RouteTableId: {Ref: Routes}}
+  WebGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: t124 web (port 80 only)
+      VpcId: {Ref: Vpc}
+      SecurityGroupIngress:
+        - {IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: {Ref: WebCidr}}
+  Web:
+    Type: AWS::EC2::Instance
+    DependsOn: [DefaultRoute, SubnetRoutes]
+    Properties:
+      ImageId: {Ref: LatestAmi}
+      InstanceType: {Ref: InstanceType}
+      SubnetId: {Ref: Subnet}
+      SecurityGroupIds: [{Ref: WebGroup}]
+      MetadataOptions: {HttpTokens: required, HttpPutResponseHopLimit: 1}
+      Tags: [{Key: Name, Value: t124-web}, {Key: lab, Value: t1-24}]
+      UserData:
+        Fn::Base64:
+          Fn::Sub: |
+            #!/bin/bash
+            # the flaw: a storage account key in a plain file
+            mkdir -p /opt/copperwick /srv/www
+            cat > /opt/copperwick/app.env <<'ENV'
+            AZURE_STORAGE_CONNECTION_STRING=${StorageConnectionString}
+            ENV
+            echo 'Copperwick Media - newsletter signup' > /srv/www/index.html
+            cat > /etc/systemd/system/t124-web.service <<'UNIT'
+            [Service]
+            ExecStart=/usr/bin/python3 -m http.server 80 --directory /srv/www
+            Restart=always
+            [Install]
+            WantedBy=multi-user.target
+            UNIT
+            systemctl enable --now t124-web
+Outputs:
+  InstanceId:
+    Value: {Ref: Web}
+  SecurityGroupId:
+    Value: {Ref: WebGroup}

@@ -1,0 +1,18 @@
+# 24-multicloud-exposure offline checks · 2026-12-31T01:01Z · Node v24.16.0
+## YAML / JSON parse (PyYAML 6.0.4)
+OK   aws/web-vm.yaml
+yaml/json failures: 0
+## PowerShell parse (Windows PowerShell 5.1.26100.10248 parser)
+OK   attack.ps1
+OK   break-it.ps1
+OK   common.ps1
+OK   deploy.ps1
+OK   teardown.ps1
+OK   verify.ps1
+OK   config.local.example.psd1 (Import-PowerShellDataFile)
+OK   config.psd1 (Import-PowerShellDataFile)
+ps1 failures: 0
+## actionlint
+no workflows in this lab
+## bicep build
+OK   bicep/main.bicep

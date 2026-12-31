@@ -1,0 +1,10 @@
+PASS  Step 1  Defender CSPM on the subscription is Standard
+PASS  Step 1  agentless machine scanning is on for Azure
+PASS  Step 2  no anonymous blob access
+PASS  Step 2  account keys work (the flaw)
+FAIL  Step 3  the web AWS account is connected
+FAIL  Step 3  the other AWS account is connected
+PASS  Step 4  the web server is open to the internet on port 80 (the flaw)
+PASS  Step 6  the AI endpoint accepts a key from the internet (the flaw)
+WAIT  Step 5  no attack path to the lab storage account yet (0 path(s) in the subscription). Allow up to 24 h.
+2 FAIL
