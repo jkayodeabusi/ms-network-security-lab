@@ -1,0 +1,13 @@
+﻿PASS  Step 1  A signed-in customer reaches the model through the gateway  (HTTP 200)
+PASS  Step 1  No sign-in, no model  (HTTP 401)
+PASS  Step 2  The gateway refuses a prompt attack  (HTTP 403)
+PASS  Step 3  Local authentication is off on the model
+PASS  Step 3  A key cannot reach the model around the gateway  (the account refused to give out a key)
+PASS  Step 4  The deployment uses the lab guardrail  (uses t115-guardrail)
+PASS  Step 4  Guardrail blocks: Jailbreak
+PASS  Step 4  Guardrail blocks: Indirect Attack
+PASS  Step 6  A customer can read their own bill  (HTTP 200)
+PASS  Step 6  A customer cannot read another bill  (HTTP 403)
+PASS  Step 5  A customer who spends the token budget is refused  (after 9 call(s))
+PASS  Step 7  Defender for AI Services is on  (tier Standard)
+0 FAIL

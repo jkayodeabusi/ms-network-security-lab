@@ -1,0 +1,17 @@
+<policies>
+  <inbound>
+    <base />
+    <!-- The "before" gateway: it passes calls through. No screening, no token budget. -->
+    <set-backend-service backend-id="model" />
+    <authentication-managed-identity resource="https://cognitiveservices.azure.com" />
+  </inbound>
+  <backend>
+    <base />
+  </backend>
+  <outbound>
+    <base />
+  </outbound>
+  <on-error>
+    <base />
+  </on-error>
+</policies>

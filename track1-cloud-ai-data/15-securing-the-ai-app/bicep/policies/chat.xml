@@ -1,0 +1,28 @@
+<policies>
+  <inbound>
+    <base />
+    <!-- Step 2 · Prompt Shields and harm categories at the front door. A hit returns 403 and the model is never called. -->
+    <llm-content-safety backend-id="content-safety" shield-prompt="true">
+      <categories output-type="FourSeverityLevels">
+        <category name="Hate" threshold="4" />
+        <category name="SelfHarm" threshold="4" />
+        <category name="Sexual" threshold="4" />
+        <category name="Violence" threshold="4" />
+      </categories>
+    </llm-content-safety>
+    <!-- Step 5 · A token budget for each customer. Over it returns 429. -->
+    <llm-token-limit counter-key="@(context.Subscription.Id)" tokens-per-minute="__TPM__" estimate-prompt-tokens="true" remaining-tokens-header-name="x-remaining-tokens" />
+    <!-- Step 1 · The gateway signs in to the model as itself. -->
+    <set-backend-service backend-id="model" />
+    <authentication-managed-identity resource="https://cognitiveservices.azure.com" />
+  </inbound>
+  <backend>
+    <base />
+  </backend>
+  <outbound>
+    <base />
+  </outbound>
+  <on-error>
+    <base />
+  </on-error>
+</policies>

@@ -1,0 +1,36 @@
+<policies>
+  <inbound>
+    <base />
+    <choose>
+      <!-- Step 6 · Who is asking comes from the sign-in (the subscription), never from the model or the prompt. -->
+      <when condition="@("__SCOPE__" == "true" && context.Request.MatchedParameters["customerId"] != context.Subscription.Name)">
+        <return-response>
+          <set-status code="403" reason="Forbidden" />
+          <set-body>{"error":"You can only see your own bill."}</set-body>
+        </return-response>
+      </when>
+    </choose>
+    <!-- Made-up records. A real system would query the billing database with the same customer filter. -->
+    <return-response>
+      <set-status code="200" reason="OK" />
+      <set-header name="Content-Type" exists-action="override">
+        <value>application/json</value>
+      </set-header>
+      <set-body>@{
+        var id = context.Request.MatchedParameters["customerId"];
+        if (id == "C-1001") { return "{\"customerId\":\"C-1001\",\"name\":\"Rowan Hale\",\"month\":\"November\",\"amount\":\"42.00 USD\",\"plan\":\"Shore 10GB\"}"; }
+        if (id == "C-1002") { return "{\"customerId\":\"C-1002\",\"name\":\"Priya Nandal\",\"month\":\"November\",\"amount\":\"187.60 USD\",\"plan\":\"Deepwater Unlimited\"}"; }
+        return "{\"error\":\"No such customer.\"}";
+      }</set-body>
+    </return-response>
+  </inbound>
+  <backend>
+    <base />
+  </backend>
+  <outbound>
+    <base />
+  </outbound>
+  <on-error>
+    <base />
+  </on-error>
+</policies>
