@@ -1,0 +1,16 @@
+# deploy.ps1  · 2026-12-30T21:15Z · exit 0
+az : WARNING: A new Bicep release is available: v0.50.24. Upgrade now by running "az bicep upgrade".
+At <lab>\scripts\deploy.ps1:17 char:7
++ $id = az deployment mg create -m $Cfg.TopGroup -l $Cfg.Location -n t1 ...
++       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: A new ...bicep upgrade".:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+az : WARNING: A new Bicep release is available: v0.50.24. Upgrade now by running "az bicep upgrade".
+At <lab>\scripts\deploy.ps1:30 char:1
++ az deployment group create -g $Cfg.ResourceGroup -n t111-landing -f " ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: A new ...bicep upgrade".:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Deployed. Give new assignments 15 minutes, then run remediate.ps1, try-bad.ps1 and verify.ps1.

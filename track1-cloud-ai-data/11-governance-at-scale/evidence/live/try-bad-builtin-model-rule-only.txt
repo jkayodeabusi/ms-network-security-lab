@@ -1,0 +1,5 @@
+# try-bad.ps1  · 2026-12-30T20:52Z · exit 0
+DENIED   public storage account
+DENIED   storage in eastus
+ALLOWED  unapproved model gpt-5.4-mini
+ALLOWED  approved model gpt-4.1-mini (expected)

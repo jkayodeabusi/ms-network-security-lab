@@ -1,0 +1,31 @@
+T1-11 offline checks 2026-12-30T19:38Z
+== bicep build bicep/before.bicep
+exit 0
+== bicep build bicep/guardrails.bicep
+exit 0
+== bicep build bicep/landing.bicep
+ERROR: <lab>\bicep\landing.bicep(62,81) : Error BCP178: This expression is being used in the for-expression, which requires a value that can be calculated at the start of the deployment. You are referencing a variable which cannot be calculated at the start ("grants" -> "tagFix"). Properties of tagFix which can be calculated at the start include "apiVersion", "id", "name", "type". [https://aka.ms/bicep/core-diagnostics#BCP178]
+exit 1
+== PowerShell parse
+common.ps1: 0 errors
+deploy.ps1: 0 errors
+plant-before.ps1: 0 errors
+remediate.ps1: 0 errors
+teardown.ps1: 0 errors
+try-bad.ps1: 0 errors
+verify.ps1: 0 errors
+config.psd1: 0 errors
+== bicep/before.bicep
+exit 0
+== bicep/guardrails.bicep
+exit 0
+== bicep/landing.bicep
+exit 0
+What if: Performing the operation "Create Directory" on target "Destination: <lab>\state".
+What if: Performing the operation "create the ungoverned resources" on target "rg-t111-landing".
+What if: Performing the operation "Create Directory" on target "Destination: <lab>\state".
+What if: Performing the operation "create management groups, move subscription, assign policy" on target "subscription and rg-t111-landing".
+What if: Performing the operation "Create Directory" on target "Destination: <lab>\state".
+What if: Performing the operation "run remediation tasks" on target "rg-t111-landing".
+What if: Performing the operation "Create Directory" on target "Destination: <lab>\state".
+What if: Performing the operation "delete" on target "rg-t111-landing and the t111 management groups".

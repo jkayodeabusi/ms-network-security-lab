@@ -1,0 +1,613 @@
+# T1-11 configuration export before teardown · 2026-12-31T00:43Z
+## management groups
+{
+  "children": [
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": null,
+              "displayName": "<subscription-name>",
+              "id": "/subscriptions/<subscription-id>",
+              "name": "<subscription-id>",
+              "type": "/subscriptions"
+            }
+          ],
+          "displayName": "Corp",
+          "id": "/providers/Microsoft.Management/managementGroups/t111-corp",
+          "name": "t111-corp",
+          "type": "Microsoft.Management/managementGroups"
+        }
+      ],
+      "displayName": "Landing zones",
+      "id": "/providers/Microsoft.Management/managementGroups/t111-landingzones",
+      "name": "t111-landingzones",
+      "type": "Microsoft.Management/managementGroups"
+    }
+  ],
+  "details": {
+    "managementGroupAncestors": null,
+    "managementGroupAncestorsChain": null,
+    "parent": {
+      "displayName": "Tenant Root Group",
+      "id": "/providers/Microsoft.Management/managementGroups/<tenant-id>",
+      "name": "<tenant-id>"
+    },
+    "path": null,
+    "updatedBy": "<id>",
+    "updatedTime": "2026-12-30T20:11:06.657558+00:00",
+    "version": 0
+  },
+  "displayName": "Ravensworth Freight",
+  "id": "/providers/Microsoft.Management/managementGroups/t111-ravensworth",
+  "name": "t111-ravensworth",
+  "tenantId": "<tenant-id>",
+  "type": "Microsoft.Management/managementGroups"
+}
+## custom definitions
+[
+  {
+    "displayName": "T1-11 Resource groups need an owner tag",
+    "id": "/providers/Microsoft.Management/managementGroups/t111-ravensworth/providers/Microsoft.Authorization/policyDefinitions/t111-rg-needs-owner",
+    "metadata": {
+      "createdBy": "<id>",
+      "createdOn": "2026-12-30T20:14:39.6554333Z",
+      "updatedBy": "<id>",
+      "updatedOn": "2026-12-30T23:52:46.0419364Z"
+    },
+    "mode": "All",
+    "name": "t111-rg-needs-owner",
+    "parameters": {
+      "effect": {
+        "allowedValues": [
+          "Audit",
+          "Deny"
+        ],
+        "defaultValue": "Audit",
+        "type": "String"
+      }
+    },
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "equals": "Microsoft.Resources/subscriptions/resourceGroups",
+            "field": "type"
+          },
+          {
+            "exists": "false",
+            "field": "tags['owner']"
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    },
+    "policyType": "Custom",
+    "systemData": {
+      "createdAt": "2026-12-30T20:14:39.6207981Z",
+      "createdBy": "<user>",
+      "createdByType": "User",
+      "lastModifiedAt": "2026-12-30T23:52:46.0040149Z",
+      "lastModifiedBy": "<user>",
+      "lastModifiedByType": "User"
+    },
+    "type": "Microsoft.Authorization/policyDefinitions",
+    "version": "1.0.0",
+    "versions": [
+      "1.0.0"
+    ]
+  },
+  {
+    "displayName": "T1-11 Only approved AI model names",
+    "id": "/providers/Microsoft.Management/managementGroups/t111-ravensworth/providers/Microsoft.Authorization/policyDefinitions/t111-model-names",
+    "metadata": {
+      "createdBy": "<id>",
+      "createdOn": "2026-12-30T21:12:18.0027535Z",
+      "updatedBy": "<id>",
+      "updatedOn": "2026-12-30T23:52:45.988614Z"
+    },
+    "mode": "All",
+    "name": "t111-model-names",
+    "parameters": {
+      "effect": {
+        "allowedValues": [
+          "Audit",
+          "Deny"
+        ],
+        "defaultValue": "Audit",
+        "type": "String"
+      },
+      "names": {
+        "defaultValue": [],
+        "type": "Array"
+      }
+    },
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "equals": "Microsoft.CognitiveServices/accounts/deployments",
+            "field": "type"
+          },
+          {
+            "field": "Microsoft.CognitiveServices/accounts/deployments/model.name",
+            "notIn": "[parameters('names')]"
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    },
+    "policyType": "Custom",
+    "systemData": {
+      "createdAt": "2026-12-30T21:12:17.9545385Z",
+      "createdBy": "<user>",
+      "createdByType": "User",
+      "lastModifiedAt": "2026-12-30T23:52:45.9664695Z",
+      "lastModifiedBy": "<user>",
+      "lastModifiedByType": "User"
+    },
+    "type": "Microsoft.Authorization/policyDefinitions",
+    "version": "1.0.0",
+    "versions": [
+      "1.0.0"
+    ]
+  }
+]
+## initiative
+{
+  "displayName": "T1-11 Guardrails",
+  "id": "/providers/Microsoft.Management/managementGroups/t111-ravensworth/providers/Microsoft.Authorization/policySetDefinitions/t111-guardrails",
+  "metadata": {
+    "createdBy": "<id>",
+    "createdOn": "2026-12-30T20:14:40.5329541Z",
+    "updatedBy": "<id>",
+    "updatedOn": "2026-12-30T23:52:47.024823Z"
+  },
+  "name": "t111-guardrails",
+  "parameters": {
+    "effect": {
+      "allowedValues": [
+        "Audit",
+        "Deny"
+      ],
+      "defaultValue": "Audit",
+      "type": "String"
+    },
+    "locations": {
+      "type": "Array"
+    },
+    "models": {
+      "type": "Array"
+    },
+    "names": {
+      "defaultValue": [],
+      "type": "Array"
+    }
+  },
+  "policyDefinitions": [
+    {
+      "definitionVersion": "3.*.*",
+      "parameters": {
+        "effect": {
+          "value": "[parameters('effect')]"
+        }
+      },
+      "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/<id>",
+      "policyDefinitionReferenceId": "storageNoPublic"
+    },
+    {
+      "definitionVersion": "1.*.*",
+      "parameters": {
+        "effect": {
+          "value": "[parameters('effect')]"
+        },
+        "listOfAllowedLocations": {
+          "value": "[parameters('locations')]"
+        }
+      },
+      "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/<id>",
+      "policyDefinitionReferenceId": "allowedLocations"
+    },
+    {
+      "definitionVersion": "1.*.*",
+      "parameters": {
+        "allowedAssetIds": {
+          "value": "[parameters('models')]"
+        },
+        "allowedPublishers": {
+          "value": []
+        },
+        "effect": {
+          "value": "[parameters('effect')]"
+        }
+      },
+      "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/<id>",
+      "policyDefinitionReferenceId": "approvedModels"
+    },
+    {
+      "definitionVersion": "1.*.*",
+      "parameters": {
+        "effect": {
+          "value": "[parameters('effect')]"
+        },
+        "names": {
+          "value": "[parameters('names')]"
+        }
+      },
+      "policyDefinitionId": "/providers/Microsoft.Management/managementGroups/t111-ravensworth/providers/Microsoft.Authorization/policyDefinitions/t111-model-names",
+      "policyDefinitionReferenceId": "approvedModelNames"
+    },
+    {
+      "definitionVersion": "2.*.*",
+      "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/<id>",
+      "policyDefinitionReferenceId": "sqlAuditing"
+    },
+    {
+      "definitionVersion": "1.*.*",
+      "policyDefinitionId": "/providers/Microsoft.Management/managementGroups/t111-ravensworth/providers/Microsoft.Authorization/policyDefinitions/t111-rg-needs-owner",
+      "policyDefinitionReferenceId": "ownerTag"
+    }
+  ],
+  "policyType": "Custom",
+  "systemData": {
+    "createdAt": "2026-12-30T20:14:40.4028201Z",
+    "createdBy": "<user>",
+    "createdByType": "User",
+    "lastModifiedAt": "2026-12-30T23:52:46.9445308Z",
+    "lastModifiedBy": "<user>",
+    "lastModifiedByType": "User"
+  },
+  "type": "Microsoft.Authorization/policySetDefinitions",
+  "version": "1.0.0",
+  "versions": [
+    "1.0.0"
+  ]
+}
+## assignment (top)
+{
+  "definitionVersion": "1.*.*",
+  "displayName": "T1-11 Guardrails (audit)",
+  "enforcementMode": "Default",
+  "id": "/providers/Microsoft.Management/managementGroups/t111-ravensworth/providers/Microsoft.Authorization/policyAssignments/t111-audit",
+  "instanceId": "<id>",
+  "metadata": {
+    "createdBy": "<id>",
+    "createdOn": "2026-12-30T20:14:41.2354291Z",
+    "updatedBy": "<id>",
+    "updatedOn": "2026-12-30T23:52:47.7421883Z"
+  },
+  "name": "t111-audit",
+  "parameters": {
+    "effect": {
+      "value": "Audit"
+    },
+    "locations": {
+      "value": [
+        "swedencentral",
+        "westeurope"
+      ]
+    },
+    "models": {
+      "value": [
+        "azureml://registries/azure-openai/models/gpt-4.1-mini/"
+      ]
+    },
+    "names": {
+      "value": [
+        "gpt-4.1-mini"
+      ]
+    }
+  },
+  "policyDefinitionId": "/providers/Microsoft.Management/managementGroups/t111-ravensworth/providers/Microsoft.Authorization/policySetDefinitions/t111-guardrails",
+  "scope": "/providers/Microsoft.Management/managementGroups/t111-ravensworth",
+  "systemData": {
+    "createdAt": "2026-12-30T20:14:41.1364144Z",
+    "createdBy": "<user>",
+    "createdByType": "User",
+    "lastModifiedAt": "2026-12-30T23:52:47.6476594Z",
+    "lastModifiedBy": "<user>",
+    "lastModifiedByType": "User"
+  },
+  "type": "Microsoft.Authorization/policyAssignments"
+}
+## assignment t111-enforce
+{
+  "definitionVersion": "1.*.*",
+  "displayName": "T1-11 Guardrails (landing zone)",
+  "enforcementMode": "Default",
+  "id": "/subscriptions/<subscription-id>/resourcegroups/rg-t111-landing/providers/Microsoft.Authorization/policyAssignments/t111-enforce",
+  "instanceId": "<id>",
+  "metadata": {
+    "createdBy": "<id>",
+    "createdOn": "2026-12-30T20:23:40.4154775Z",
+    "updatedBy": "<id>",
+    "updatedOn": "2026-12-30T23:53:30.3654626Z"
+  },
+  "name": "t111-enforce",
+  "nonComplianceMessages": [
+    {
+      "message": "T1-11 guardrail. Ask the platform team for a dated exemption."
+    }
+  ],
+  "parameters": {
+    "effect": {
+      "value": "Deny"
+    },
+    "locations": {
+      "value": [
+        "swedencentral",
+        "westeurope"
+      ]
+    },
+    "models": {
+      "value": [
+        "azureml://registries/azure-openai/models/gpt-4.1-mini/"
+      ]
+    },
+    "names": {
+      "value": [
+        "gpt-4.1-mini"
+      ]
+    }
+  },
+  "policyDefinitionId": "/providers/Microsoft.Management/managementGroups/t111-ravensworth/providers/Microsoft.Authorization/policySetDefinitions/t111-guardrails",
+  "resourceGroup": "rg-t111-landing",
+  "scope": "/subscriptions/<subscription-id>/resourcegroups/rg-t111-landing",
+  "systemData": {
+    "createdAt": "2026-12-30T20:23:40.3194529Z",
+    "createdBy": "<user>",
+    "createdByType": "User",
+    "lastModifiedAt": "2026-12-30T23:53:29.9770618Z",
+    "lastModifiedBy": "<user>",
+    "lastModifiedByType": "User"
+  },
+  "type": "Microsoft.Authorization/policyAssignments"
+}
+## assignment t111-tag
+{
+  "definitionVersion": "1.*.*",
+  "displayName": "T1-11 Inherit costCenter tag",
+  "enforcementMode": "Default",
+  "id": "/subscriptions/<subscription-id>/resourcegroups/rg-t111-landing/providers/Microsoft.Authorization/policyAssignments/t111-tag",
+  "identity": {
+    "principalId": "<id>",
+    "tenantId": "<tenant-id>",
+    "type": "SystemAssigned"
+  },
+  "instanceId": "<id>",
+  "location": "swedencentral",
+  "metadata": {
+    "createdBy": "<id>",
+    "createdOn": "2026-12-30T20:23:42.1769095Z",
+    "updatedBy": "<id>",
+    "updatedOn": "2026-12-30T23:53:30.3356577Z"
+  },
+  "name": "t111-tag",
+  "parameters": {
+    "tagName": {
+      "value": "costCenter"
+    }
+  },
+  "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/<id>",
+  "resourceGroup": "rg-t111-landing",
+  "scope": "/subscriptions/<subscription-id>/resourcegroups/rg-t111-landing",
+  "systemData": {
+    "createdAt": "2026-12-30T20:23:40.2935092Z",
+    "createdBy": "<user>",
+    "createdByType": "User",
+    "lastModifiedAt": "2026-12-30T23:53:29.7825003Z",
+    "lastModifiedBy": "<user>",
+    "lastModifiedByType": "User"
+  },
+  "type": "Microsoft.Authorization/policyAssignments"
+}
+## assignment t111-sqlaudit
+{
+  "definitionVersion": "1.*.*",
+  "displayName": "T1-11 Turn on SQL auditing",
+  "enforcementMode": "Default",
+  "id": "/subscriptions/<subscription-id>/resourcegroups/rg-t111-landing/providers/Microsoft.Authorization/policyAssignments/t111-sqlaudit",
+  "identity": {
+    "principalId": "<id>",
+    "tenantId": "<tenant-id>",
+    "type": "SystemAssigned"
+  },
+  "instanceId": "<id>",
+  "location": "swedencentral",
+  "metadata": {
+    "createdBy": "<id>",
+    "createdOn": "2026-12-30T20:23:42.2682516Z",
+    "updatedBy": "<id>",
+    "updatedOn": "2026-12-30T23:53:30.3617244Z"
+  },
+  "name": "t111-sqlaudit",
+  "parameters": {
+    "logAnalyticsWorkspaceId": {
+      "value": "/subscriptions/<subscription-id>/resourceGroups/rg-t111-landing/providers/Microsoft.OperationalInsights/workspaces/t111-logs-vvlyh6jitjmii"
+    }
+  },
+  "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/<id>",
+  "resourceGroup": "rg-t111-landing",
+  "scope": "/subscriptions/<subscription-id>/resourcegroups/rg-t111-landing",
+  "systemData": {
+    "createdAt": "2026-12-30T20:23:40.2664099Z",
+    "createdBy": "<user>",
+    "createdByType": "User",
+    "lastModifiedAt": "2026-12-30T23:53:29.7767159Z",
+    "lastModifiedBy": "<user>",
+    "lastModifiedByType": "User"
+  },
+  "type": "Microsoft.Authorization/policyAssignments"
+}
+## exemption
+[
+  {
+    "description": "Waiver: the old site still serves files from this account.",
+    "displayName": "T1-11 Old website files, public until moved",
+    "exemptionCategory": "Waiver",
+    "expiresOn": "2027-01-13T00:00:00+00:00",
+    "id": "/subscriptions/<subscription-id>/resourcegroups/rg-t111-landing/providers/Microsoft.Storage/storageAccounts/t111oldvvlyh6jitjmii/providers/Microsoft.Authorization/policyExemptions/t111-old-website",
+    "name": "t111-old-website",
+    "policyAssignmentId": "/subscriptions/<subscription-id>/resourceGroups/rg-t111-landing/providers/Microsoft.Authorization/policyAssignments/t111-enforce",
+    "policyDefinitionReferenceIds": [
+      "storageNoPublic"
+    ],
+    "resourceGroup": "rg-t111-landing",
+    "systemData": {
+      "createdAt": "2026-12-30T20:23:41.0225861Z",
+      "createdBy": "<user>",
+      "createdByType": "User",
+      "lastModifiedAt": "2026-12-30T23:53:31.4163994Z",
+      "lastModifiedBy": "<user>",
+      "lastModifiedByType": "User"
+    },
+    "type": "Microsoft.Authorization/policyExemptions"
+  }
+]
+## lock
+[
+  {
+    "id": "/subscriptions/<subscription-id>/resourcegroups/rg-t111-landing/providers/Microsoft.OperationalInsights/workspaces/t111-logs-vvlyh6jitjmii/providers/Microsoft.Authorization/locks/t111-keep-logs",
+    "level": "CanNotDelete",
+    "name": "t111-keep-logs",
+    "notes": "T1-11: remove before teardown.",
+    "owners": null,
+    "resourceGroup": "rg-t111-landing",
+    "type": "Microsoft.Authorization/locks"
+  }
+]
+## remediations
+[
+  {
+    "correlationId": "<id>",
+    "createdOn": "2026-12-30T20:39:02.683699+00:00",
+    "deploymentStatus": {
+      "failedDeployments": 0,
+      "successfulDeployments": 1,
+      "totalDeployments": 1
+    },
+    "failureThreshold": null,
+    "filters": null,
+    "id": "/subscriptions/<subscription-id>/resourcegroups/rg-t111-landing/providers/microsoft.policyinsights/remediations/t111-sqlaudit-fix",
+    "lastUpdatedOn": "2026-12-30T20:41:24.393165+00:00",
+    "name": "t111-sqlaudit-fix",
+    "parallelDeployments": null,
+    "policyAssignmentId": "/subscriptions/<subscription-id>/resourcegroups/rg-t111-landing/providers/microsoft.authorization/policyassignments/t111-sqlaudit",
+    "policyDefinitionReferenceId": null,
+    "provisioningState": "Succeeded",
+    "resourceCount": null,
+    "resourceDiscoveryMode": "ExistingNonCompliant",
+    "resourceGroup": "rg-t111-landing",
+    "statusMessage": null,
+    "systemData": {
+      "createdAt": "2026-12-30T20:39:02.296623+00:00",
+      "createdBy": "<user>",
+      "createdByType": "User",
+      "lastModifiedAt": "2026-12-30T20:39:02.296623+00:00",
+      "lastModifiedBy": "<user>",
+      "lastModifiedByType": "User"
+    },
+    "type": "Microsoft.PolicyInsights/remediations"
+  },
+  {
+    "correlationId": "<id>",
+    "createdOn": "2026-12-30T20:39:00.755200+00:00",
+    "deploymentStatus": {
+      "failedDeployments": 0,
+      "successfulDeployments": 4,
+      "totalDeployments": 4
+    },
+    "failureThreshold": null,
+    "filters": null,
+    "id": "/subscriptions/<subscription-id>/resourcegroups/rg-t111-landing/providers/microsoft.policyinsights/remediations/t111-tag-fix",
+    "lastUpdatedOn": "2026-12-30T20:39:24.584169+00:00",
+    "name": "t111-tag-fix",
+    "parallelDeployments": null,
+    "policyAssignmentId": "/subscriptions/<subscription-id>/resourcegroups/rg-t111-landing/providers/microsoft.authorization/policyassignments/t111-tag",
+    "policyDefinitionReferenceId": null,
+    "provisioningState": "Succeeded",
+    "resourceCount": null,
+    "resourceDiscoveryMode": "ExistingNonCompliant",
+    "resourceGroup": "rg-t111-landing",
+    "statusMessage": null,
+    "systemData": {
+      "createdAt": "2026-12-30T20:39:00.288827+00:00",
+      "createdBy": "<user>",
+      "createdByType": "User",
+      "lastModifiedAt": "2026-12-30T20:39:00.288827+00:00",
+      "lastModifiedBy": "<user>",
+      "lastModifiedByType": "User"
+    },
+    "type": "Microsoft.PolicyInsights/remediations"
+  }
+]
+## resources
+[
+  {
+    "location": "swedencentral",
+    "name": "t111-sql-vvlyh6jitjmii",
+    "tags": {
+      "costCenter": "CC-1000"
+    },
+    "type": "Microsoft.Sql/servers"
+  },
+  {
+    "location": "swedencentral",
+    "name": "t111-logs-vvlyh6jitjmii",
+    "tags": {
+      "costCenter": "CC-1000"
+    },
+    "type": "Microsoft.OperationalInsights/workspaces"
+  },
+  {
+    "location": "swedencentral",
+    "name": "t111oldvvlyh6jitjmii",
+    "tags": {
+      "costCenter": "CC-1000"
+    },
+    "type": "Microsoft.Storage/storageAccounts"
+  },
+  {
+    "location": "swedencentral",
+    "name": "t111-ai-vvlyh6jitjmii",
+    "tags": {
+      "costCenter": "CC-1000"
+    },
+    "type": "Microsoft.CognitiveServices/accounts"
+  },
+  {
+    "location": "swedencentral",
+    "name": "t111-sql-vvlyh6jitjmii/master",
+    "tags": null,
+    "type": "Microsoft.Sql/servers/databases"
+  }
+]
+## compliance (t111 assignments)
+A              Rule                State
+-------------  ------------------  ------------
+t111-audit     sqlauditing         Compliant
+t111-sqlaudit                      Compliant
+t111-enforce   sqlauditing         Compliant
+t111-audit     allowedlocations    Compliant
+t111-enforce   allowedlocations    Compliant
+t111-tag                           Compliant
+t111-audit     allowedlocations    Compliant
+t111-audit     storagenopublic     NonCompliant
+t111-enforce   allowedlocations    Compliant
+t111-enforce   storagenopublic     Exempt
+t111-tag                           Compliant
+t111-audit     allowedlocations    Compliant
+t111-enforce   allowedlocations    Compliant
+t111-tag                           Compliant
+t111-audit     ownertag            NonCompliant
+t111-enforce   ownertag            NonCompliant
+t111-audit     approvedmodelnames  NonCompliant
+t111-enforce   approvedmodelnames  NonCompliant
+t111-audit     allowedlocations    Compliant
+t111-enforce   allowedlocations    Compliant
+t111-tag                           Compliant

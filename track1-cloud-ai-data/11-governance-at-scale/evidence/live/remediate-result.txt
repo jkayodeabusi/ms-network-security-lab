@@ -1,0 +1,5 @@
+# az policy remediation list · 2026-12-30T20:42Z
+Task               State      Succeeded    Failed    Total
+-----------------  ---------  -----------  --------  -------
+t111-sqlaudit-fix  Succeeded  1            0         1
+t111-tag-fix       Succeeded  4            0         4

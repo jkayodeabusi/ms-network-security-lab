@@ -1,0 +1,10 @@
+# teardown.ps1  · 2026-12-31T01:03Z · exit 255
+Left over (both should be empty):
+az : ].name was unexpected at this time.
+At <labs>\11-governance-at-scale\scripts\teardown.ps1:26 char:1
++ az account management-group list --query "[?starts_with(name,'t111')] ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (].name was unexpected at this time.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+<labs>\11-governance-at-scale>  "C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin\\..\python.exe" -IBm azure.cli account management-group list --query [?starts_with(name,'t111')].name -o tsv

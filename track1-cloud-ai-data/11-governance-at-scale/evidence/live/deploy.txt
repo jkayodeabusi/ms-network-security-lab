@@ -1,0 +1,4 @@
+# deploy.ps1  · 2026-12-30T20:24Z · exit 0
+WARNING: A new Bicep release is available: v0.50.24. Upgrade now by running "az bicep upgrade".
+WARNING: A new Bicep release is available: v0.50.24. Upgrade now by running "az bicep upgrade".
+Deployed. Give new assignments 15 minutes, then run remediate.ps1, try-bad.ps1 and verify.ps1.

@@ -1,0 +1,3 @@
+# built-in approved-models rule · compliance results · 2026-12-31T00:43Z
+
+(no rows = never evaluated)

@@ -1,0 +1,61 @@
+ERROR: (RequestDisallowedByPolicy) Resource 't111-try' was disallowed by policy. Reasons: 'T1-11 guardrail. Ask the platform team for a dated exemption.'. See error details for policy resource IDs.
+Code: RequestDisallowedByPolicy
+Message: Resource 't111-try' was disallowed by policy. Reasons: 'T1-11 guardrail. Ask the platform team for a dated exemption.'. See error details for policy resource IDs.
+Target: t111-try
+Additional Information:Type: PolicyViolation
+Info: {
+    "evaluationDetails": {
+        "evaluatedExpressions": [
+            {
+                "result": "True",
+                "expressionKind": "Field",
+                "expression": "type",
+                "path": "type",
+                "expressionValue": "Microsoft.CognitiveServices/accounts/deployments",
+                "targetValue": "Microsoft.CognitiveServices/accounts/deployments",
+                "operator": "Equals"
+            },
+            {
+                "result": "True",
+                "expressionKind": "Field",
+                "expression": "Microsoft.CognitiveServices/accounts/deployments/model.name",
+                "path": "properties.model.name",
+                "expressionValue": "gpt-5.4-mini",
+                "targetValue": [
+                    "gpt-4.1-mini"
+                ],
+                "operator": "NotIn"
+            }
+        ],
+        "reason": "T1-11 guardrail. Ask the platform team for a dated exemption."
+    },
+    "policyDefinitionId": "/providers/Microsoft.Management/managementGroups/t111-ravensworth/providers/Microsoft.Authorization/policyDefinitions/t111-model-names",
+    "policySetDefinitionId": "/providers/Microsoft.Management/managementGroups/t111-ravensworth/providers/Microsoft.Authorization/policySetDefinitions/t111-guardrails",
+    "policyDefinitionReferenceId": "approvedModelNames",
+    "policySetDefinitionName": "t111-guardrails",
+    "policySetDefinitionDisplayName": "T1-11 Guardrails",
+    "policySetDefinitionVersion": "1.0.0",
+    "policyDefinitionName": "t111-model-names",
+    "policyDefinitionDisplayName": "T1-11 Only approved AI model names",
+    "policyDefinitionVersion": "1.0.0",
+    "policyDefinitionEffect": "Deny",
+    "policyAssignmentId": "/subscriptions/<subscription-id>/resourcegroups/rg-t111-landing/providers/Microsoft.Authorization/policyAssignments/t111-enforce",
+    "policyAssignmentName": "t111-enforce",
+    "policyAssignmentDisplayName": "T1-11 Guardrails (landing zone)",
+    "policyAssignmentScope": "/subscriptions/<subscription-id>/resourcegroups/rg-t111-landing",
+    "policyAssignmentParameters": {
+        "effect": "Deny",
+        "locations": [
+            "swedencentral",
+            "westeurope"
+        ],
+        "models": [
+            "azureml://registries/azure-openai/models/gpt-4.1-mini/"
+        ],
+        "names": [
+            "gpt-4.1-mini"
+        ]
+    },
+    "policyExemptionIds": [],
+    "policyEnrollmentIds": []
+}

@@ -1,0 +1,9 @@
+# read-back · 2026-12-31T01:04Z
+resource group rg-t111-landing exists: false
+t111 policy assignments on the subscription: 0
+soft-deleted t111 AI accounts: 0
+management groups:
+t111-ravensworth: no access (group gone, or role removed)
+t111-landingzones: no access (group gone, or role removed)
+t111-corp: no access (group gone, or role removed)
+t111 entries in 'management-group entities list': 0

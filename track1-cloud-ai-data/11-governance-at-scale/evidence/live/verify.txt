@@ -1,0 +1,12 @@
+# verify.ps1  · 2026-12-30T21:32Z · exit 0
+PASS  Step 2  subscription sits under the Corp group
+PASS  Step 4  initiative holds 6 rules
+PASS  Step 5  top group assignment is Audit
+PASS  Step 6  landing zone effect is Deny (is: Deny)
+PASS  Step 7  resources without costCenter: 0
+PASS  Step 8  SQL auditing: Enabled
+PASS  Step 9  exemption ends 2027-01-13T00:00:00+00:00
+PASS  Step 10  delete lock on the log workspace
+PASS  Compliance  non-compliant resources reported: 4 (scan can lag 30 minutes)
+
+0 FAIL
