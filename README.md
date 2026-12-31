@@ -56,7 +56,7 @@ Episodes marked *Coming soon* get their lab folder when the episode is built.
 | T1·25 | Building a Cost-Effective SIEM with Microsoft Sentinel | E · Detect and respond | — | — | Coming soon |
 | T1·26 | [Automating Incident Response with Defender XDR, Sentinel Playbooks and Security Copilot](track1-cloud-ai-data/26-automated-response/) | E · Detect and respond | An Azure subscription and a mailbox | — | **Run live 2026-12-30**: attack, break-it and restore; attack disruption, Security Copilot and Perception explained only |
 | T1·26 | Automating Incident Response with Defender XDR, Sentinel Playbooks and Security Copilot | E · Detect and respond | — | — | Coming soon |
-| T1·27 | ARCH 5 · Designing a Modern SOC with Microsoft Sentinel and Defender XDR | E · Detect and respond | — | — | Coming soon |
+| T1·27 | [ARCH 5 · Designing a Modern SOC with Microsoft Sentinel and Defender XDR](track1-cloud-ai-data/27-modern-soc-design/) | E · Detect and respond | — | — | **Design only**: nothing deployed |
 | T1·28 | CAPSTONE · Designing a Ransomware-Resilient Zero Trust Reference Architecture on Microsoft | E · Detect and respond | — | — | Coming soon |
 
 Every lab has an `architecture/` folder: a Mermaid diagram with trust boundaries, a solution report, an ADR, threat
