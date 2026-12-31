@@ -1,0 +1,6 @@
+2026-12-30T22:09:44Z | High | Microsoft Defender for Cloud test alert (not a threat).
+2026-12-30T22:16:43Z | Informational | Privileged container detected
+2026-12-30T22:16:43Z | Informational | Privileged container detected
+2026-12-30T22:16:43Z | Informational | Privileged container detected
+2026-12-30T22:16:43Z | Informational | Privileged container detected
+2026-12-30T22:22:34Z | Informational | Container with a sensitive volume mount detected

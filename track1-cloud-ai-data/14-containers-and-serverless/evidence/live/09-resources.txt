@@ -1,0 +1,19 @@
+Name                                                       Sku
+---------------------------------------------------------  ------------
+ca-t114-front
+cae-t114
+t114acrxxxxxx                                              Premium
+aks-t114                                                   Base
+logic-t114-ticket
+id-t114-model
+id-t114-front
+pe-t114acrxxxxxx.nic.<id>
+privatelink.azurecr.io
+privatelink.azurecr.io/link
+pe-t114acrxxxxxx
+vnet-t114
+log-t114-defender
+t114modelxxxxxx                                            Standard_LRS
+t114funcxxxxxx                                             Standard_LRS
+plan-t114                                                  FC1
+func-t114-xxxxxx

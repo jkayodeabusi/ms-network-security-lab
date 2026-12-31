@@ -42,7 +42,7 @@ Episodes marked *Coming soon* get their lab folder when the episode is built.
 | T1·11 | Governing Azure Subscriptions at Scale with Management Groups and Azure Policy | C · Platform, workloads and AI apps | — | — | Coming soon |
 | T1·12 | Securing Azure Storage, SQL and Key Vault with Entra Auth and Microsoft Defender | C · Platform, workloads and AI apps | — | — | Coming soon |
 | T1·13 | Securing Azure VMs with Bastion, Defender for Servers and Immutable Backups | C · Platform, workloads and AI apps | — | — | Coming soon |
-| T1·14 | Securing AKS, Container Apps and Azure Functions with Defender for Containers | C · Platform, workloads and AI apps | — | — | Coming soon |
+| T1·14 | [Securing AKS, Container Apps and Azure Functions with Defender for Containers](track1-cloud-ai-data/14-containers-and-serverless/) | C · Platform, workloads and AI apps | Azure test subscription; AKS nodes and Defender for Containers are paid | — | Run live 2026-12-30; image findings and gated deployment not shown; architecture pack to come |
 | T1·15 | Securing an Azure AI App with AI Gateway, Prompt Shields and Defender for AI | C · Platform, workloads and AI apps | — | — | Coming soon |
 | T1·16 | ARCH 3 · Designing Azure Workload Security Baselines with MCSB and Threat Modelling | C · Platform, workloads and AI apps | — | — | Coming soon |
 | T1·17 | [Classifying Sensitive Data with Microsoft Purview Sensitivity Labels](track1-cloud-ai-data/17-sensitivity-labels/) | D · Data security and Microsoft 365 | Microsoft 365 E5 (trial is fine), dev or trial tenant | — | **Partly run live 2026-12-30**: 14 PASS, 0 FAIL; exact data match and simulation results not done |

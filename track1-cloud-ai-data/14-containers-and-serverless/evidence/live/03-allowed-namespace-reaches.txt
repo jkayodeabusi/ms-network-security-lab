@@ -1,0 +1,3 @@
+200 REACHED
+pod "probe" deleted from probe-ok namespace
+namespace "probe-ok" deleted

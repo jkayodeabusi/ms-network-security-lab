@@ -1,0 +1,60 @@
+# Step 3 · the model server: its own namespace, workload identity, no privileges, locked-down network.
+apiVersion: v1
+kind: Namespace
+metadata: { name: model }
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: model-server
+  namespace: model
+  annotations: { azure.workload.identity/client-id: "{{CLIENT_ID}}" }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: model-server, namespace: model }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: model-server } }
+  template:
+    metadata:
+      labels: { app: model-server, azure.workload.identity/use: "true" }
+    spec:
+      serviceAccountName: model-server
+      initContainers:
+        - name: fetch-weights   # no key, no secret: the pod's own identity reads the blob
+          image: {{REGISTRY}}/tools/azure-cli:latest
+          command: ["/bin/bash", "-c"]
+          args:
+            - >
+              for i in $(seq 1 20); do
+              az login --service-principal -u "$AZURE_CLIENT_ID" -t "$AZURE_TENANT_ID" --federated-token "$(cat $AZURE_FEDERATED_TOKEN_FILE)" -o none &&
+              az storage blob download --account-name {{STORAGE}} -c weights -n model-weights.txt -f /weights/model-weights.txt --auth-mode login -o none && exit 0;
+              sleep 15; done; exit 1
+          volumeMounts: [{ name: weights, mountPath: /weights }]
+      containers:
+        - name: server
+          image: {{REGISTRY}}/base/python:3.12
+          command: ["python3", "-m", "http.server", "8080", "--directory", "/weights"]
+          ports: [{ containerPort: 8080 }]
+          securityContext: { allowPrivilegeEscalation: false, capabilities: { drop: ["ALL"] } }
+          volumeMounts: [{ name: weights, mountPath: /weights }]
+      volumes: [{ name: weights, emptyDir: {} }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: model-server, namespace: model }
+spec:
+  selector: { app: model-server }
+  ports: [{ port: 8080 }]
+---
+# Only pods in namespaces labelled tier=frontend may call the model server.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: model-server-ingress, namespace: model }
+spec:
+  podSelector: { matchLabels: { app: model-server } }
+  policyTypes: ["Ingress"]
+  ingress:
+    - from: [{ namespaceSelector: { matchLabels: { tier: frontend } } }]
+      ports: [{ port: 8080 }]

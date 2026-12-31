@@ -1,0 +1,350 @@
+{
+  "registry": {
+    "adminUser": false,
+    "policies": {
+      "azureAdAuthenticationAsArmPolicy": {
+        "status": "enabled"
+      },
+      "exportPolicy": {
+        "status": "enabled"
+      },
+      "quarantinePolicy": {
+        "status": "disabled"
+      },
+      "retentionPolicy": {
+        "days": 7,
+        "lastUpdatedTime": "2026-12-30T21:55:52.657815+00:00",
+        "status": "disabled"
+      },
+      "softDeletePolicy": {
+        "lastUpdatedTime": "2026-12-30T21:55:52.657856+00:00",
+        "retentionDays": 7,
+        "status": "disabled"
+      },
+      "trustPolicy": {
+        "status": "disabled",
+        "type": "Notary"
+      }
+    },
+    "publicNetworkAccess": "Disabled",
+    "sku": "Premium"
+  },
+  "defenderContainersPlan": {
+    "deprecated": null,
+    "enablementTime": "2026-12-30T20:03:04.224995+00:00",
+    "extensions": [
+      {
+        "additionalExtensionProperties": null,
+        "isEnabled": "True",
+        "name": "ContainerRegistriesVulnerabilityAssessments",
+        "operationStatus": null
+      },
+      {
+        "additionalExtensionProperties": null,
+        "isEnabled": "True",
+        "name": "AgentlessDiscoveryForKubernetes",
+        "operationStatus": null
+      },
+      {
+        "additionalExtensionProperties": null,
+        "isEnabled": "False",
+        "name": "AgentlessVmScanning",
+        "operationStatus": null
+      },
+      {
+        "additionalExtensionProperties": {
+          "AntiMalwareEnabled": "True",
+          "AutoProvisioning": "True",
+          "InstallationMethod": "AKSAddon",
+          "SecurityGatingEnabled": "True"
+        },
+        "isEnabled": "True",
+        "name": "ContainerSensor",
+        "operationStatus": null
+      },
+      {
+        "additionalExtensionProperties": null,
+        "isEnabled": "False",
+        "name": "ContainerIntegrityContribution",
+        "operationStatus": null
+      }
+    ],
+    "freeTrialRemainingTime": "29 days, 19:56:00",
+    "id": "/subscriptions/<guid>/providers/Microsoft.Security/pricings/Containers",
+    "name": "Containers",
+    "pricingTier": "Standard",
+    "replacedBy": null,
+    "subPlan": null,
+    "type": "Microsoft.Security/pricings"
+  },
+  "policyAssignments": [
+    {
+      "definition": "/providers/Microsoft.Authorization/policyDefinitions/<guid>",
+      "displayName": "T1-14 Images from our registry only",
+      "name": "t114-allowed-images",
+      "parameters": {
+        "allowedContainerImagesRegex": {
+          "value": "^(t114acrxxxxxx\\.azurecr\\.io|mcr\\.microsoft\\.com)/.+$"
+        },
+        "effect": {
+          "value": "Deny"
+        },
+        "excludedNamespaces": {
+          "value": [
+            "kube-system",
+            "gatekeeper-system",
+            "azure-arc",
+            "azure-extensions-usage-system",
+            "mdc",
+            "aks-command"
+          ]
+        }
+      }
+    },
+    {
+      "definition": "/providers/Microsoft.Authorization/policyDefinitions/<guid>",
+      "displayName": "T1-14 No privileged containers",
+      "name": "t114-no-privileged",
+      "parameters": {
+        "effect": {
+          "value": "Deny"
+        },
+        "excludedNamespaces": {
+          "value": [
+            "kube-system",
+            "gatekeeper-system",
+            "azure-arc",
+            "azure-extensions-usage-system",
+            "mdc",
+            "aks-command"
+          ]
+        }
+      }
+    },
+    {
+      "definition": "/providers/Microsoft.Authorization/policyDefinitions/<guid>",
+      "displayName": "T1-14 No hostPath volumes",
+      "name": "t114-volume-types",
+      "parameters": {
+        "allowedVolumeTypes": {
+          "value": [
+            "configMap",
+            "secret",
+            "projected",
+            "emptyDir",
+            "downwardAPI",
+            "persistentVolumeClaim",
+            "csi",
+            "ephemeral"
+          ]
+        },
+        "effect": {
+          "value": "Deny"
+        },
+        "excludedNamespaces": {
+          "value": [
+            "kube-system",
+            "gatekeeper-system",
+            "azure-arc",
+            "azure-extensions-usage-system",
+            "mdc",
+            "aks-command"
+          ]
+        }
+      }
+    }
+  ],
+  "containerApp": {
+    "identity": "UserAssigned",
+    "ingress": {
+      "additionalPortMappings": null,
+      "allowInsecure": false,
+      "clientCertificateMode": null,
+      "corsPolicy": null,
+      "customDomains": null,
+      "exposedPort": null,
+      "external": false,
+      "fqdn": "ca-t114-front.internal.<env-domain>.swedencentral.azurecontainerapps.io",
+      "ipSecurityRestrictions": null,
+      "stickySessions": null,
+      "targetPort": 8000,
+      "traffic": [
+        {
+          "latestRevision": true,
+          "weight": 100
+        }
+      ],
+      "transport": "Auto"
+    },
+    "registries": [
+      {
+        "identity": "/subscriptions/<guid>/resourceGroups/rg-t114-quillfern/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-t114-front",
+        "passwordSecretRef": "",
+        "server": "t114acrxxxxxx.azurecr.io",
+        "username": ""
+      }
+    ]
+  },
+  "functionAuth": {
+    "clearInboundClaimsMapping": "false",
+    "globalValidation": {
+      "requireAuthentication": true,
+      "unauthenticatedClientAction": "Return401"
+    },
+    "httpSettings": {
+      "forwardProxy": {
+        "convention": "NoProxy"
+      },
+      "requireHttps": true,
+      "routes": {
+        "apiPrefix": "/.auth"
+      }
+    },
+    "identityProviders": {
+      "apple": {
+        "enabled": true,
+        "login": {},
+        "registration": {}
+      },
+      "azureActiveDirectory": {
+        "enabled": true,
+        "login": {
+          "disableWWWAuthenticate": false
+        },
+        "registration": {
+          "clientId": "<guid>",
+          "openIdIssuer": "https://login.microsoftonline.com/<guid>/v2.0"
+        },
+        "validation": {
+          "allowedAudiences": [
+            "api://<guid>"
+          ],
+          "defaultAuthorizationPolicy": {
+            "allowedPrincipals": {}
+          },
+          "jwtClaimChecks": {}
+        }
+      },
+      "facebook": {
+        "enabled": true,
+        "login": {},
+        "registration": {}
+      },
+      "gitHub": {
+        "enabled": true,
+        "login": {},
+        "registration": {}
+      },
+      "google": {
+        "enabled": true,
+        "login": {},
+        "registration": {},
+        "validation": {}
+      },
+      "legacyMicrosoftAccount": {
+        "enabled": true,
+        "login": {},
+        "registration": {},
+        "validation": {}
+      },
+      "twitter": {
+        "enabled": true,
+        "registration": {}
+      }
+    },
+    "login": {
+      "cookieExpiration": {
+        "convention": "FixedTime",
+        "timeToExpiration": "08:00:00"
+      },
+      "nonce": {
+        "nonceExpirationInterval": "00:05:00",
+        "validateNonce": true
+      },
+      "preserveUrlFragmentsForLogins": false,
+      "routes": {},
+      "tokenStore": {
+        "azureBlobStorage": {},
+        "enabled": false,
+        "fileSystem": {},
+        "tokenRefreshExtensionHours": 72.0
+      }
+    },
+    "platform": {
+      "enabled": true,
+      "runtimeVersion": "~1"
+    },
+    "prmConfig": {
+      "disableMetadata": false,
+      "hideAuthorizationServers": false,
+      "resourceInfo": {
+        "documentationUri": {},
+        "name": {},
+        "policyUri": {},
+        "tosUri": {}
+      }
+    }
+  },
+  "functionNetwork": {
+    "defaultAction": "Deny",
+    "ftps": "Disabled",
+    "minTls": "1.2",
+    "rules": [
+      {
+        "action": "Allow",
+        "ipAddress": "<ip>",
+        "name": "allowed-caller",
+        "priority": 100,
+        "tag": "Default"
+      },
+      {
+        "action": "Deny",
+        "description": "Deny all access",
+        "ipAddress": "Any",
+        "name": "Deny all",
+        "priority": 2147483647
+      }
+    ]
+  },
+  "logicApp": {
+    "accessControl": {
+      "contents": {
+        "allowedCallerIpAddresses": [
+          {
+            "addressRange": "<ip>"
+          }
+        ]
+      },
+      "triggers": {
+        "allowedCallerIpAddresses": [
+          {
+            "addressRange": "<ip>"
+          }
+        ]
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "actions": {
+        "Reply": {
+          "inputs": {
+            "statusCode": 202
+          },
+          "runAfter": {},
+          "type": "Response"
+        }
+      },
+      "contentVersion": "1.0.0.0",
+      "triggers": {
+        "manual": {
+          "inputs": {
+            "schema": {}
+          },
+          "kind": "Http",
+          "type": "Request"
+        }
+      }
+    },
+    "identity": "SystemAssigned"
+  }
+}

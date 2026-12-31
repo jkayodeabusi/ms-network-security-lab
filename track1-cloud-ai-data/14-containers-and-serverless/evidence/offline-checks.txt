@@ -1,0 +1,100 @@
+### healthy
+=== verify ===
+
+Step Status Check                                                                  Detail                        
+---- ------ -----                                                                  ------                        
+   1 PASS   Registry: private endpoint approved                                                                  
+   1 PASS   Registry: no public network                                            Disabled                      
+   1 PASS   Registry: no admin user                                                                              
+   2 PASS   Admission policy t114-allowed-images denies                            Deny                          
+   2 PASS   The cluster refuses a privileged hostPath pod                                                        
+   2 PASS   The cluster refuses an image from a public registry                                                  
+   2 PASS   Admission policy t114-volume-types denies                              Deny                          
+   2 WARN   Defender for Containers is off                                         no scanning, no runtime alerts
+   2 MANUAL Gated deployment rule (Deny) and security gating                       portal: guide Step 2          
+   2 PASS   Admission policy t114-no-privileged denies                             Deny                          
+   3 PASS   Network policy on                                                      cilium                        
+   3 PASS   Model server is running (so it read its weights with its own identity) 1                             
+   3 PASS   Weights storage allows no account keys                                                               
+   3 PASS   API server is private                                                                                
+   3 PASS   Entra sign-in, local accounts off                                                                    
+   3 PASS   Workload identity on                                                                                 
+   4 PASS   Front end: pulls with a managed identity, no password                                                
+   4 PASS   Front end: internal ingress only                                                                     
+   5 PASS   Webhook: an anonymous call is refused                                  HTTP 401                      
+   5 PASS   Webhook: network denies by default                                     Deny                          
+   5 PASS   Webhook: sign-in required (401 without it)                                                           
+   6 PASS   Logic App trigger is limited to the allowed range                                                    
+   6 PASS   Logic App has its own identity                                                                       
+
+
+
+21 PASS, 0 FAIL, 1 WARN, 1 MANUAL
+verify exit: 0
+=== attack ===
+
+Privileged pod with the node disk -> DENIED
+admission webhook "validation.gatekeeper.sh" denied the request
+
+Image from a public registry -> DENIED
+admission webhook "validation.gatekeeper.sh" denied the request
+
+A call to the model server from an unapproved namespace -> BLOCKED
+timed out
+=== deploy -WhatIf ===
+
+# Step 0 ú Resource providers, group, admin group
+What if: Performing the operation "register providers" on target "subscription".
+
+# Step 2 ú Defender for Containers left as it is (EnableDefenderForContainers is off)
+What if: Performing the operation "deploy the lab" on target "rg-t114-quillfern".
+### broken
+=== verify ===
+
+Step Status Check                                                                  Detail                        
+---- ------ -----                                                                  ------                        
+   1 PASS   Registry: private endpoint approved                                                                  
+   1 PASS   Registry: no public network                                            Disabled                      
+   1 PASS   Registry: no admin user                                                                              
+   2 FAIL   Admission policy t114-allowed-images denies                            Disabled                      
+   2 FAIL   The cluster refuses a privileged hostPath pod                                                        
+   2 FAIL   The cluster refuses an image from a public registry                                                  
+   2 FAIL   Admission policy t114-volume-types denies                              Disabled                      
+   2 WARN   Defender for Containers is off                                         no scanning, no runtime alerts
+   2 MANUAL Gated deployment rule (Deny) and security gating                       portal: guide Step 2          
+   2 FAIL   Admission policy t114-no-privileged denies                             Disabled                      
+   3 PASS   Network policy on                                                      cilium                        
+   3 PASS   Model server is running (so it read its weights with its own identity) 1                             
+   3 PASS   Weights storage allows no account keys                                                               
+   3 PASS   API server is private                                                                                
+   3 PASS   Entra sign-in, local accounts off                                                                    
+   3 PASS   Workload identity on                                                                                 
+   4 PASS   Front end: pulls with a managed identity, no password                                                
+   4 PASS   Front end: internal ingress only                                                                     
+   5 PASS   Webhook: an anonymous call is refused                                  HTTP 401                      
+   5 PASS   Webhook: network denies by default                                     Deny                          
+   5 PASS   Webhook: sign-in required (401 without it)                                                           
+   6 PASS   Logic App trigger is limited to the allowed range                                                    
+   6 PASS   Logic App has its own identity                                                                       
+
+
+
+16 PASS, 5 FAIL, 1 WARN, 1 MANUAL
+verify exit: 1
+=== attack ===
+
+Privileged pod with the node disk -> ADMITTED
+pod/x created (server dry run)
+
+Image from a public registry -> ADMITTED
+pod/x created (server dry run)
+
+A call to the model server from an unapproved namespace -> BLOCKED
+timed out
+=== deploy -WhatIf ===
+
+# Step 0 ú Resource providers, group, admin group
+What if: Performing the operation "register providers" on target "subscription".
+
+# Step 2 ú Defender for Containers left as it is (EnableDefenderForContainers is off)
+What if: Performing the operation "deploy the lab" on target "rg-t114-quillfern".
