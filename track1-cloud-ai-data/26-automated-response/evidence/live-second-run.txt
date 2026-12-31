@@ -1,0 +1,10 @@
+Second run, after the rule fix. Signals sent 2026-12-31T03:15:20Z. All playbook runs started after that:
+2026-12-31T03:24:11.2400063Z	Succeeded	2026-12-31T03:25:48.4066511Z
+2026-12-31T03:23:57.0566888Z	Succeeded	2026-12-31T03:24:00.4242123Z
+2026-12-31T03:23:56.5528466Z	Succeeded	2026-12-31T03:23:59.4695818Z
+
+Incident comments since then:
+2026-12-31T03:25:46.6181245Z	T1-26 playbook: vm-t126-mri left connected. Decision: Leave connected. A person must follow up.
+2026-12-31T03:23:59.3800295Z	T1-26 playbook: vm-t126-ward isolated.
+2026-12-31T03:23:58.1220966Z	T1-26 playbook: sign-in sessions revoked for the account in this incident.
+Thu Dec 31 03:31:15 UTC 2026

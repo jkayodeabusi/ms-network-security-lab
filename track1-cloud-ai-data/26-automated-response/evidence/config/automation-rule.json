@@ -1,0 +1,55 @@
+{
+  "value": [
+    {
+      "etag": "<removed>"<id>\"",
+      "id": "/subscriptions/<id>/resourceGroups/rg-t126-fernleigh/providers/Microsoft.OperationalInsights/workspaces/law-t126-fernleigh/providers/Microsoft.SecurityInsights/AutomationRules/<id>",
+      "name": "<id>",
+      "properties": {
+        "actions": [
+          {
+            "actionConfiguration": {
+              "logicAppResourceId": "/subscriptions/<id>/resourceGroups/rg-t126-fernleigh/providers/Microsoft.Logic/workflows/playbook-t126-contain",
+              "tenantId": "<id>"
+            },
+            "actionType": "RunPlaybook",
+            "order": 1
+          }
+        ],
+        "createdBy": {
+          "email": "<email>",
+          "name": "John Kayode-Abusi",
+          "objectId": "<id>",
+          "userPrincipalName": "<email>"
+        },
+        "createdTimeUtc": "2026-12-31T02:35:37Z",
+        "displayName": "T1-26 Contain on a new intrusion incident",
+        "lastModifiedBy": {
+          "email": "<email>",
+          "name": "John Kayode-Abusi",
+          "objectId": "<id>",
+          "userPrincipalName": "<email>"
+        },
+        "lastModifiedTimeUtc": "2026-12-31T03:53:13Z",
+        "order": 1,
+        "triggeringLogic": {
+          "conditions": [
+            {
+              "conditionProperties": {
+                "operator": "Contains",
+                "propertyName": "IncidentRelatedAnalyticRuleIds",
+                "propertyValues": [
+                  "/subscriptions/<id>/resourceGroups/rg-t126-fernleigh/providers/Microsoft.OperationalInsights/workspaces/law-t126-fernleigh/providers/Microsoft.SecurityInsights/alertRules/<id>"
+                ]
+              },
+              "conditionType": "Property"
+            }
+          ],
+          "isEnabled": true,
+          "triggersOn": "Incidents",
+          "triggersWhen": "Created"
+        }
+      },
+      "type": "Microsoft.SecurityInsights/AutomationRules"
+    }
+  ]
+}

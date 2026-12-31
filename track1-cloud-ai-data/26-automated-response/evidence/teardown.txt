@@ -1,0 +1,6 @@
+Read back after teardown, 2026-12-31 04:45 UTC
+resource group exists: false
+test users left: 0
+soft-deleted lab workspaces: 0
+playbook identity still present: 0 (Graph says it does not exist)
+role assignments left for it: 0

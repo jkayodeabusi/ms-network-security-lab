@@ -1,0 +1,13 @@
+First live run, 2026-12-31 UTC. Three made-up signals sent at 02:50, ingested 02:56.
+The rule's query was: where ingestion_time() > ago(5m)   (query period 1 h, every 5 min)
+Result: 6 alerts, 6 playbook runs (3 at 02:58, 3 at 03:03). The rows matched two windows, because ago() in a
+scheduled rule counts from the end of the query window, not from the moment it runs.
+So: two approval emails for the MRI workstation. One answered "Leave connected"; the other run was cancelled.
+Fix: add  and ingestion_time() <= now()
+
+Incident comments:
+  02:58:33  vm-t126-ward isolated
+  02:58:40  sign-in sessions revoked
+  03:03:47  sign-in sessions revoked   (duplicate)
+  03:03:51  vm-t126-ward isolated      (duplicate)
+  03:08:10  vm-t126-mri left connected. Decision: Leave connected. A person must follow up.

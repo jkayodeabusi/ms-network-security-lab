@@ -1,0 +1,13 @@
+﻿PASS  step 1  Sentinel is on the workspace
+PASS  step 3  Analytics rule enabled
+PASS  step 5  Automation rule enabled and runs the playbook
+PASS  step 5  Playbook enabled
+PASS  step 8  Clinical devices need a human approval
+PASS  step 7  Playbook holds only: Sentinel Responder + Network Contributor on two rule lists (3 assignments)
+PASS  step 7  Exactly one Graph application permission (revoke sessions)
+PASS  step 6  Approval mail connection is authorised
+      image server heard from: ward=False mri=True
+PASS  step 9  Ward PC is cut off
+PASS  step 9  MRI workstation is still sending images
+PASS  step 9  Test user sessions revoked after the signals were sent
+0 FAIL

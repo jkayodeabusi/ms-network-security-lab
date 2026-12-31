@@ -1,0 +1,99 @@
+{
+  "value": [
+    {
+      "etag": "<removed>"<id>\"",
+      "id": "/subscriptions/<id>/resourceGroups/rg-t126-fernleigh/providers/Microsoft.OperationalInsights/workspaces/law-t126-fernleigh/providers/Microsoft.SecurityInsights/alertRules/BuiltInFusion",
+      "kind": "Fusion",
+      "name": "BuiltInFusion",
+      "properties": {
+        "alertRuleTemplateName": "<id>",
+        "description": "Microsoft Sentinel uses Fusion, a correlation engine based on scalable machine learning algorithms, to automatically detect multistage attacks by identifying combinations of anomalous behaviors and suspicious activities that are observed at various stages of the kill chain. On the basis of these discoveries, Azure Sentinel generates incidents that would otherwise be very difficult to catch. By design, these incidents are low-volume, high-fidelity, and high-severity, which is why this detection is turned ON by default.\n\nSince Fusion correlates multiple signals from various products to detect advanced multistage attacks, successful Fusion detections are presented as Fusion incidents on the Microsoft Sentinel Incidents page. This rule covers the following detections:\n- Fusion for emerging threats\n- Fusion for ransomware\n- Scenario-based Fusion detections (122 scenarios)\n\nTo enable these detections, we recommend you configure the following data connectors for best results:\n- Out-of-the-box anomaly detections\n- Microsoft Entra ID Protection\n- Azure Defender\n- Azure Defender for IoT\n- Microsoft 365 Defender\n- Microsoft Cloud App Security    \n- Microsoft Defender for Endpoint\n- Microsoft Defender for Identity\n- Microsoft Defender for Office 365\n- Scheduled analytics rules, both built-in and those created by your security analysts. Analytics rules must contain kill-chain (tactics) and entity mapping information in order to be used by Fusion.\n\nFor the full description of each detection that is supported by Fusion, go to https://aka.ms/SentinelFusion.",
+        "displayName": "Advanced Multistage Attack Detection",
+        "enabled": true,
+        "lastModifiedUtc": "2026-12-31T02:35:02.5322295Z",
+        "severity": "High",
+        "tactics": [
+          "Collection",
+          "CommandAndControl",
+          "CredentialAccess",
+          "DefenseEvasion",
+          "Discovery",
+          "Execution",
+          "Exfiltration",
+          "Impact",
+          "InitialAccess",
+          "LateralMovement",
+          "Persistence",
+          "PrivilegeEscalation"
+        ],
+        "techniques": []
+      },
+      "type": "Microsoft.SecurityInsights/alertRules"
+    },
+    {
+      "etag": "<removed>"<id>\"",
+      "id": "/subscriptions/<id>/resourceGroups/rg-t126-fernleigh/providers/Microsoft.OperationalInsights/workspaces/law-t126-fernleigh/providers/Microsoft.SecurityInsights/alertRules/<id>",
+      "kind": "Scheduled",
+      "name": "<id>",
+      "properties": {
+        "alertRuleTemplateName": null,
+        "description": "Made-up sign-in from abroad or mass file rename.",
+        "displayName": "T1-26 Intrusion signal",
+        "enabled": true,
+        "entityMappings": [
+          {
+            "entityType": "Account",
+            "fieldMappings": [
+              {
+                "columnName": "AccountName",
+                "identifier": "Name"
+              },
+              {
+                "columnName": "UpnSuffix",
+                "identifier": "UPNSuffix"
+              }
+            ]
+          },
+          {
+            "entityType": "Host",
+            "fieldMappings": [
+              {
+                "columnName": "HostName",
+                "identifier": "HostName"
+              }
+            ]
+          }
+        ],
+        "eventGroupingSettings": {
+          "aggregationKind": "AlertPerResult"
+        },
+        "incidentConfiguration": {
+          "createIncident": true,
+          "groupingConfiguration": {
+            "enabled": false,
+            "groupByAlertDetails": null,
+            "groupByCustomDetails": null,
+            "groupByEntities": null,
+            "lookbackDuration": "PT5H",
+            "matchingMethod": "AllEntities",
+            "reopenClosedIncident": false
+          }
+        },
+        "lastModifiedUtc": "2026-12-31T03:52:55.5313Z",
+        "query": "Response_CL | where ingestion_time() > ago(5m) and ingestion_time() <= now() | where Signal in (\"signin_abroad\", \"mass_rename\") | project TimeGenerated, Signal, AccountName, UpnSuffix, HostName, Detail",
+        "queryFrequency": "PT5M",
+        "queryPeriod": "PT1H",
+        "severity": "High",
+        "suppressionDuration": "PT1H",
+        "suppressionEnabled": false,
+        "tactics": [
+          "Impact"
+        ],
+        "techniques": null,
+        "triggerOperator": "GreaterThan",
+        "triggerThreshold": 0
+      },
+      "type": "Microsoft.SecurityInsights/alertRules"
+    }
+  ]
+}

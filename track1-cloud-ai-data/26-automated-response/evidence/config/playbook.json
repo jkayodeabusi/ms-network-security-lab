@@ -1,0 +1,509 @@
+{
+  "id": "/subscriptions/<id>/resourceGroups/rg-t126-fernleigh/providers/Microsoft.Logic/workflows/playbook-t126-contain",
+  "identity": {
+    "principalId": "<id>",
+    "tenantId": "<id>",
+    "type": "SystemAssigned"
+  },
+  "location": "eastus2",
+  "name": "playbook-t126-contain",
+  "properties": {
+    "accessEndpoint": "<removed>",
+    "changedTime": "2026-12-31T03:53:09.9800452Z",
+    "createdTime": "2026-12-31T02:35:33.6179558Z",
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "actions": {
+        "Accounts": {
+          "inputs": {
+            "from": "@triggerBody()?['object']?['properties']?['relatedEntities']",
+            "where": "@equals(item()?['kind'], 'Account')"
+          },
+          "runAfter": {
+            "Decision": [
+              "Succeeded"
+            ]
+          },
+          "type": "Query"
+        },
+        "Decision": {
+          "inputs": {
+            "variables": [
+              {
+                "name": "decision",
+                "type": "string",
+                "value": ""
+              }
+            ]
+          },
+          "runAfter": {},
+          "type": "InitializeVariable"
+        },
+        "For_each_account": {
+          "actions": {
+            "If_account_allowed": {
+              "actions": {
+                "Note_revoked": {
+                  "inputs": {
+                    "authentication": {
+                      "audience": "https://management.azure.com/",
+                      "type": "ManagedServiceIdentity"
+                    },
+                    "body": {
+                      "properties": {
+                        "message": "T1-26 playbook: sign-in sessions revoked for the account in this incident."
+                      }
+                    },
+                    "method": "PUT",
+                    "uri": "@{concat('https://management.azure.com', parameters('workspaceId'), '/providers/Microsoft.SecurityInsights/incidents/', triggerBody()?['object']?['name'], '/comments/', guid(), '?api-version=2024-03-01')}"
+                  },
+                  "runAfter": {
+                    "Revoke_sessions": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Http"
+                },
+                "Revoke_sessions": {
+                  "inputs": {
+                    "authentication": {
+                      "audience": "https://graph.microsoft.com",
+                      "type": "ManagedServiceIdentity"
+                    },
+                    "method": "POST",
+                    "uri": "@{concat('https://graph.microsoft.com/v1.0/users/', encodeUriComponent(outputs('Upn')), '/revokeSignInSessions')}"
+                  },
+                  "runAfter": {},
+                  "type": "Http"
+                }
+              },
+              "else": {
+                "actions": {
+                  "Note_account_skipped": {
+                    "inputs": {
+                      "authentication": {
+                        "audience": "https://management.azure.com/",
+                        "type": "ManagedServiceIdentity"
+                      },
+                      "body": {
+                        "properties": {
+                          "message": "T1-26 playbook: the account is not on the allow list. Nothing revoked."
+                        }
+                      },
+                      "method": "PUT",
+                      "uri": "@{concat('https://management.azure.com', parameters('workspaceId'), '/providers/Microsoft.SecurityInsights/incidents/', triggerBody()?['object']?['name'], '/comments/', guid(), '?api-version=2024-03-01')}"
+                    },
+                    "runAfter": {},
+                    "type": "Http"
+                  }
+                }
+              },
+              "expression": {
+                "and": [
+                  {
+                    "contains": [
+                      "@parameters('allowedUsers')",
+                      "@outputs('Upn')"
+                    ]
+                  }
+                ]
+              },
+              "runAfter": {
+                "Upn": [
+                  "Succeeded"
+                ]
+              },
+              "type": "If"
+            },
+            "Upn": {
+              "inputs": "@toLower(concat(items('For_each_account')?['properties']?['accountName'], '@', items('For_each_account')?['properties']?['upnSuffix']))",
+              "runAfter": {},
+              "type": "Compose"
+            }
+          },
+          "foreach": "@body('Accounts')",
+          "runAfter": {
+            "Accounts": [
+              "Succeeded"
+            ]
+          },
+          "runtimeConfiguration": {
+            "concurrency": {
+              "repetitions": 1
+            }
+          },
+          "type": "Foreach"
+        },
+        "For_each_device": {
+          "actions": {
+            "Device": {
+              "inputs": "@toLower(items('For_each_device')?['properties']?['hostName'])",
+              "runAfter": {},
+              "type": "Compose"
+            },
+            "If_device_known": {
+              "actions": {
+                "Default_is_isolate": {
+                  "inputs": {
+                    "name": "decision",
+                    "value": "Isolate"
+                  },
+                  "runAfter": {},
+                  "type": "SetVariable"
+                },
+                "If_clinical_ask_first": {
+                  "actions": {
+                    "Ask_a_human": {
+                      "inputs": {
+                        "body": {
+                          "Message": {
+                            "Body": "@{concat('Incident: ', triggerBody()?['object']?['properties']?['title'], '. ', outputs('Device'), ' is a clinical device. Isolating it stops it sending images. Choose Isolate only if the ward has moved the patient list elsewhere.')}",
+                            "HideHTMLMessage": false,
+                            "Importance": "High",
+                            "Options": "Isolate, Leave connected",
+                            "ShowHTMLConfirmationDialog": true,
+                            "Subject": "@{concat('Approve isolating a clinical device: ', outputs('Device'))}",
+                            "To": "@parameters('approver')"
+                          },
+                          "NotificationUrl": "@{listCallbackUrl()}"
+                        },
+                        "host": {
+                          "connection": {
+                            "name": "@parameters('$connections')['office365']['connectionId']"
+                          }
+                        },
+                        "path": "/approvalmail/$subscriptions"
+                      },
+                      "limit": {
+                        "timeout": "PT1H"
+                      },
+                      "runAfter": {
+                        "Assume_no": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "ApiConnectionWebhook"
+                    },
+                    "Assume_no": {
+                      "inputs": {
+                        "name": "decision",
+                        "value": "No answer"
+                      },
+                      "runAfter": {},
+                      "type": "SetVariable"
+                    },
+                    "Record_answer": {
+                      "inputs": {
+                        "name": "decision",
+                        "value": "@{body('Ask_a_human')?['SelectedOption']}"
+                      },
+                      "runAfter": {
+                        "Ask_a_human": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "SetVariable"
+                    }
+                  },
+                  "expression": {
+                    "and": [
+                      {
+                        "equals": [
+                          "@parameters('requireApproval')",
+                          true
+                        ]
+                      },
+                      {
+                        "contains": [
+                          "@parameters('clinicalDevices')",
+                          "@outputs('Device')"
+                        ]
+                      }
+                    ]
+                  },
+                  "runAfter": {
+                    "Default_is_isolate": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "If"
+                },
+                "If_isolate": {
+                  "actions": {
+                    "Block_inbound": {
+                      "inputs": {
+                        "authentication": {
+                          "audience": "https://management.azure.com/",
+                          "type": "ManagedServiceIdentity"
+                        },
+                        "body": {
+                          "properties": {
+                            "access": "Deny",
+                            "destinationAddressPrefix": "*",
+                            "destinationPortRange": "*",
+                            "direction": "Inbound",
+                            "priority": 100,
+                            "protocol": "*",
+                            "sourceAddressPrefix": "*",
+                            "sourcePortRange": "*"
+                          }
+                        },
+                        "method": "PUT",
+                        "uri": "@{concat('https://management.azure.com', parameters('deviceNsgs')[outputs('Device')], '/securityRules/quarantine-inbound?api-version=2024-05-01')}"
+                      },
+                      "runAfter": {
+                        "Block_outbound": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "Http"
+                    },
+                    "Block_outbound": {
+                      "inputs": {
+                        "authentication": {
+                          "audience": "https://management.azure.com/",
+                          "type": "ManagedServiceIdentity"
+                        },
+                        "body": {
+                          "properties": {
+                            "access": "Deny",
+                            "destinationAddressPrefix": "*",
+                            "destinationPortRange": "*",
+                            "direction": "Outbound",
+                            "priority": 100,
+                            "protocol": "*",
+                            "sourceAddressPrefix": "*",
+                            "sourcePortRange": "*"
+                          }
+                        },
+                        "method": "PUT",
+                        "uri": "@{concat('https://management.azure.com', parameters('deviceNsgs')[outputs('Device')], '/securityRules/quarantine-outbound?api-version=2024-05-01')}"
+                      },
+                      "runAfter": {},
+                      "type": "Http"
+                    },
+                    "Note_isolated": {
+                      "inputs": {
+                        "authentication": {
+                          "audience": "https://management.azure.com/",
+                          "type": "ManagedServiceIdentity"
+                        },
+                        "body": {
+                          "properties": {
+                            "message": "@{concat('T1-26 playbook: ', outputs('Device'), ' isolated.')}"
+                          }
+                        },
+                        "method": "PUT",
+                        "uri": "@{concat('https://management.azure.com', parameters('workspaceId'), '/providers/Microsoft.SecurityInsights/incidents/', triggerBody()?['object']?['name'], '/comments/', guid(), '?api-version=2024-03-01')}"
+                      },
+                      "runAfter": {
+                        "Block_inbound": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "Http"
+                    }
+                  },
+                  "else": {
+                    "actions": {
+                      "Note_left_connected": {
+                        "inputs": {
+                          "authentication": {
+                            "audience": "https://management.azure.com/",
+                            "type": "ManagedServiceIdentity"
+                          },
+                          "body": {
+                            "properties": {
+                              "message": "@{concat('T1-26 playbook: ', outputs('Device'), ' left connected. Decision: ', variables('decision'), '. A person must follow up.')}"
+                            }
+                          },
+                          "method": "PUT",
+                          "uri": "@{concat('https://management.azure.com', parameters('workspaceId'), '/providers/Microsoft.SecurityInsights/incidents/', triggerBody()?['object']?['name'], '/comments/', guid(), '?api-version=2024-03-01')}"
+                        },
+                        "runAfter": {},
+                        "type": "Http"
+                      }
+                    }
+                  },
+                  "expression": {
+                    "and": [
+                      {
+                        "equals": [
+                          "@variables('decision')",
+                          "Isolate"
+                        ]
+                      }
+                    ]
+                  },
+                  "runAfter": {
+                    "If_clinical_ask_first": [
+                      "Succeeded",
+                      "Skipped",
+                      "Failed",
+                      "TimedOut"
+                    ]
+                  },
+                  "type": "If"
+                }
+              },
+              "else": {
+                "actions": {
+                  "Note_device_skipped": {
+                    "inputs": {
+                      "authentication": {
+                        "audience": "https://management.azure.com/",
+                        "type": "ManagedServiceIdentity"
+                      },
+                      "body": {
+                        "properties": {
+                          "message": "T1-26 playbook: this device is not one the playbook may isolate."
+                        }
+                      },
+                      "method": "PUT",
+                      "uri": "@{concat('https://management.azure.com', parameters('workspaceId'), '/providers/Microsoft.SecurityInsights/incidents/', triggerBody()?['object']?['name'], '/comments/', guid(), '?api-version=2024-03-01')}"
+                    },
+                    "runAfter": {},
+                    "type": "Http"
+                  }
+                }
+              },
+              "expression": {
+                "and": [
+                  {
+                    "contains": [
+                      "@parameters('deviceNsgs')",
+                      "@outputs('Device')"
+                    ]
+                  }
+                ]
+              },
+              "runAfter": {
+                "Device": [
+                  "Succeeded"
+                ]
+              },
+              "type": "If"
+            }
+          },
+          "foreach": "@body('Hosts')",
+          "runAfter": {
+            "Hosts": [
+              "Succeeded"
+            ]
+          },
+          "runtimeConfiguration": {
+            "concurrency": {
+              "repetitions": 1
+            }
+          },
+          "type": "Foreach"
+        },
+        "Hosts": {
+          "inputs": {
+            "from": "@triggerBody()?['object']?['properties']?['relatedEntities']",
+            "where": "@equals(item()?['kind'], 'Host')"
+          },
+          "runAfter": {
+            "For_each_account": [
+              "Succeeded",
+              "Failed"
+            ]
+          },
+          "type": "Query"
+        }
+      },
+      "contentVersion": "1.0.0.0",
+      "outputs": {},
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "allowedUsers": {
+          "type": "Array"
+        },
+        "approver": {
+          "type": "String"
+        },
+        "clinicalDevices": {
+          "type": "Array"
+        },
+        "deviceNsgs": {
+          "type": "Object"
+        },
+        "requireApproval": {
+          "type": "Bool"
+        },
+        "workspaceId": {
+          "type": "String"
+        }
+      },
+      "triggers": {
+        "Microsoft_Sentinel_incident": {
+          "inputs": {
+            "body": {
+              "callback_url": "@{listCallbackUrl()}"
+            },
+            "host": {
+              "connection": {
+                "name": "@parameters('$connections')['azuresentinel']['connectionId']"
+              }
+            },
+            "path": "/incident-creation"
+          },
+          "type": "ApiConnectionWebhook"
+        }
+      }
+    },
+    "parameters": {
+      "$connections": {
+        "value": {
+          "azuresentinel": {
+            "connectionId": "/subscriptions/<id>/resourceGroups/rg-t126-fernleigh/providers/Microsoft.Web/connections/azuresentinel-t126",
+            "connectionName": "azuresentinel-t126",
+            "connectionProperties": {
+              "authentication": {
+                "type": "ManagedServiceIdentity"
+              }
+            },
+            "id": "/subscriptions/<id>/providers/Microsoft.Web/locations/eastus2/managedApis/azuresentinel"
+          },
+          "office365": {
+            "connectionId": "/subscriptions/<id>/resourceGroups/rg-t126-fernleigh/providers/Microsoft.Web/connections/office365-t126",
+            "connectionName": "office365-t126",
+            "id": "/subscriptions/<id>/providers/Microsoft.Web/locations/eastus2/managedApis/office365"
+          }
+        }
+      },
+      "allowedUsers": {
+        "value": [
+          "<email>"
+        ]
+      },
+      "approver": {
+        "value": "<email>"
+      },
+      "clinicalDevices": {
+        "value": [
+          "vm-t126-mri"
+        ]
+      },
+      "deviceNsgs": {
+        "value": {
+          "vm-t126-mri": "/subscriptions/<id>/resourceGroups/rg-t126-fernleigh/providers/Microsoft.Network/networkSecurityGroups/nsg-vm-t126-mri",
+          "vm-t126-ward": "/subscriptions/<id>/resourceGroups/rg-t126-fernleigh/providers/Microsoft.Network/networkSecurityGroups/nsg-vm-t126-ward"
+        }
+      },
+      "requireApproval": {
+        "value": true
+      },
+      "workspaceId": {
+        "value": "/subscriptions/<id>/resourceGroups/rg-t126-fernleigh/providers/Microsoft.OperationalInsights/workspaces/law-t126-fernleigh"
+      }
+    },
+    "provisioningState": "Succeeded",
+    "state": "Enabled",
+    "version": "08584029176955072983"
+  },
+  "type": "Microsoft.Logic/workflows"
+}

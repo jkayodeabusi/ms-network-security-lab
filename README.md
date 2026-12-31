@@ -54,6 +54,7 @@ Episodes marked *Coming soon* get their lab folder when the episode is built.
 | T1·23 | ARCH 4 · Designing a Data Protection Architecture with Microsoft Purview | D · Data security and Microsoft 365 | — | — | Coming soon |
 | T1·24 | Managing Multicloud Exposure Across Azure, AWS and GCP with Defender for Cloud | E · Detect and respond | — | — | Coming soon |
 | T1·25 | Building a Cost-Effective SIEM with Microsoft Sentinel | E · Detect and respond | — | — | Coming soon |
+| T1·26 | [Automating Incident Response with Defender XDR, Sentinel Playbooks and Security Copilot](track1-cloud-ai-data/26-automated-response/) | E · Detect and respond | An Azure subscription and a mailbox | — | **Run live 2026-12-30**: attack, break-it and restore; attack disruption, Security Copilot and Perception explained only |
 | T1·26 | Automating Incident Response with Defender XDR, Sentinel Playbooks and Security Copilot | E · Detect and respond | — | — | Coming soon |
 | T1·27 | ARCH 5 · Designing a Modern SOC with Microsoft Sentinel and Defender XDR | E · Detect and respond | — | — | Coming soon |
 | T1·28 | CAPSTONE · Designing a Ransomware-Resilient Zero Trust Reference Architecture on Microsoft | E · Detect and respond | — | — | Coming soon |

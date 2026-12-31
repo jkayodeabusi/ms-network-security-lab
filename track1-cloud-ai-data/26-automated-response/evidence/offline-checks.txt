@@ -1,0 +1,4 @@
+Offline checks, 2026-12-31. Nothing was deployed.
+bicep build main.bicep: OK (one lint warning: literal VM admin user name)
+PowerShell parse, 6 scripts: 0 errors
+contain.json: generated from gen.py, valid JSON
