@@ -1,0 +1,8 @@
+Firewall logs: 50 GB a day, kept 730 days (USD a month, once full)
+
+Tier      Ingest Retention Total
+----      ------ --------- -----
+Analytics   7140      3840 10980
+Lake         225       140   365
+
+

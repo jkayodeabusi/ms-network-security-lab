@@ -1,0 +1,24 @@
+CommonSecurityLog 45
+FirewallAlerts_CL 3
+Syslog 3
+DeviceGateway_CL 8
+AzureActivity 28
+Heartbeat 29
+SecurityAlert 4
+== SecurityAlert | summarize Alerts=count() by AlertName, ProductName
+T1-25 High-severity firewall event | Azure Sentinel | 4
+== SecurityIncident | summarize arg_max(TimeGenerated, *) by IncidentNumber | project IncidentNumber, Title, Severity, Status
+3 | T1-25 High-severity firewall event | High | New
+4 | T1-25 High-severity firewall event | High | New
+1 | T1-25 High-severity firewall event | High | New
+2 | T1-25 High-severity firewall event | High | New
+== CommonSecurityLog | summarize Rows=count(), Latest=max(TimeGenerated)
+45 | 2026-12-31T01:43:04.48027Z
+WARNING: Unable to encode the output with cp1252 encoding. Unsupported characters are discarded.
+{
+    "plan":  "Auxiliary",
+    "retentionInDays":  null,
+    "totalRetentionInDays":  730,
+    "lastPlanModifiedDate":  "2026-12-31T01:41:39.4676364Z",
+    "provisioningState":  "Succeeded"
+}

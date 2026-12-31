@@ -1,0 +1,14 @@
+CommonSecurityLog 24
+FirewallAlerts_CL 2
+Syslog 2
+DeviceGateway_CL 6
+AzureActivity 28
+Heartbeat 22
+SecurityAlert 3
+== CommonSecurityLog | summarize Rows=count() by DeviceVendor, DeviceProduct, Activity, LogSeverity, DeviceAction
+Northgate | EdgeFW | Traffic allowed | 3 | allow | 21
+ |  |  |  |  | 1
+Northgate | EdgeFW | Large outbound transfer | 8 | allow | 2
+== FirewallAlerts_CL | project DeviceVendor, SourceIP, DestinationIP, DestinationPort, LogSeverity, Activity
+Northgate | 10.20.4.77 | 198.51.100.23 | 443 | 8 | Large outbound transfer
+Northgate | 10.20.4.77 | 198.51.100.23 | 443 | 8 | Large outbound transfer

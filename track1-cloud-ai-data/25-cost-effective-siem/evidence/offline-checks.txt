@@ -1,0 +1,5 @@
+2026-12-30, offline only (nothing deployed)
+az bicep build bicep/main.bicep (Bicep 0.49.2): exit 0, two lint warnings (literal admin user name)
+scripts/test-offline.ps1: 0 FAIL
+  8 scripts parse; cost sums (analytics 10980, lake 365 USD a month); verify.ps1 against a pretend Azure:
+  healthy 0 FAIL, two-year analytics mistake 1 FAIL

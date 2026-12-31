@@ -1,0 +1,13 @@
+PASS  1  Daily cap set
+PASS  1  Sentinel enabled
+PASS  2  Content hub solution installed (portal step)
+PASS  3  Severity 7+ split to FirewallAlerts_CL
+PASS  7  Firewall logs in the data lake tier
+PASS  7  Firewall logs kept two years
+PASS  7  Alert slice stays in analytics
+PASS  8  Analytics rule enabled
+PASS  8  Cap-reached alert exists
+PASS  9  Syslog has rows
+PASS  9  FirewallAlerts_CL has rows
+PASS  9  DeviceGateway_CL has rows
+0 FAIL

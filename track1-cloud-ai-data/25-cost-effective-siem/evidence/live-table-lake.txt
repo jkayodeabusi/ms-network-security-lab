@@ -1,0 +1,7 @@
+{
+    "plan":  "Auxiliary",
+    "retentionInDays":  null,
+    "totalRetentionInDays":  730,
+    "lastPlanModifiedDate":  "2026-12-31T01:41:39.4676364Z",
+    "provisioningState":  "Succeeded"
+}
