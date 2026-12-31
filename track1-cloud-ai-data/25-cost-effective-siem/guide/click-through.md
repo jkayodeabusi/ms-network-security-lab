@@ -1,13 +1,15 @@
 # T1·25 click-through
 
-The same build in the portals. Each step names the code that does it. **Screenshots from the live run of 2026-12-30
-cover steps 2, 7 (before the fix) and 8.** Other steps have none yet, so their menu names follow Microsoft Learn.
+The same build in the portals. Each step names the code that does it. The screenshots are from the live run of
+2026-12-30. Step 4 has none: the Windows server was not built.
 
 ## Step 1 · Workspace, Sentinel, cap and role (`bicep/modules/workspace.bicep`)
 1. Azure portal: search **Log Analytics workspaces** > **Create**: `law-t125-fernleigh` in `rg-t125-fernleigh`, East US 2.
 2. Search **Microsoft Sentinel** > **Create** > pick the workspace > **Add**.
 3. Workspace > **Usage and estimated costs** > **Daily cap** > On, 1 GB.
 4. Resource group > **Access control (IAM)** > **Add role assignment** > **Microsoft Sentinel Reader** > yourself.
+
+![Daily cap on, 1 GB a day](img/01a-daily-cap.png)
 
 ## Step 2 · Defender portal and Content hub (portal only here)
 1. security.microsoft.com > **System** > **Settings** > **Microsoft Sentinel** > **Connect a workspace** (new
@@ -26,6 +28,12 @@ cover steps 2, 7 (before the fix) and 8.** Other steps have none yet, so their m
 3. **Syslog via AMA**: same, facilities `auth`, `authpriv`, `daemon`, level Warning. Never the same facility as CEF.
 4. The split to `FirewallAlerts_CL` is a second data flow with a transformation: code only in this lab.
 
+After the deployment, both connectors show in Sentinel and the rule lists two CEF data flows:
+
+![Data connectors in the lab workspace](img/03a-data-connectors.png)
+
+![dcr-t125-linux data sources](img/03b-collection-rule.png)
+
 ## Step 4 · Windows security events (optional, `EnableWindowsVm`)
 Sentinel > **Data connectors** > **Windows Security Events via AMA** > rule > pick the server > **Custom** > XPath
 `Security!*[System[(EventID=4624 or EventID=4625 or EventID=4672 or EventID=4720)]]`.
@@ -35,9 +43,13 @@ For many servers, Windows Event Forwarding collects on one and the agent reads `
 Azure portal: **Monitor** > **Activity log** > **Export Activity Logs** > **Add diagnostic setting** > Administrative,
 Security, Policy > send to the workspace.
 
+![The t125-activity diagnostic setting](img/05a-activity-export.png)
+
 ## Step 6 · Custom table (`workspace.bicep`, `collection.bicep`, `send-logs.ps1`)
 Workspace > **Tables** > **Create** > **New custom log (Direct Ingest)** > `DeviceGateway_CL` with columns
 `TimeGenerated`, `DeviceId`, `Ward`, `Event`. Give yourself **Monitoring Metrics Publisher** on its rule.
+
+![The two custom tables](img/06a-custom-tables.png)
 
 ## Step 7 · Tiers and retention (`scripts/set-tier.ps1`)
 Defender portal > **Microsoft Sentinel** > **Configuration** > **Tables** > `CommonSecurityLog` > **Data retention
@@ -47,7 +59,10 @@ The expensive design, before the fix:
 
 ![CommonSecurityLog in the analytics tier for 2 years](img/07a-analytics-two-years.png)
 
-In the live run the change was made with `set-tier.ps1`, and this page still said Analytics minutes later.
+In the live run the change was made with `set-tier.ps1`. The Defender page still said Analytics minutes later; the
+Azure portal (workspace > **Tables**) showed the lake plan:
+
+![CommonSecurityLog on Auxiliary / Lake for 2 years](img/07b-lake-plan.png)
 
 ## Step 8 · Rule and cap alert (`detection.bicep`)
 1. Sentinel > **Analytics** > **Create** > **Scheduled query rule** on `FirewallAlerts_CL`, every 5 minutes.
@@ -66,3 +81,7 @@ The other incidents in this list come from earlier labs in the same tenant.
 3. Optional: add the Sentinel MCP data exploration server `https://sentinel.microsoft.com/mcp/data-exploration` to
    VS Code and ask which internal address sent the most outbound traffic. Needs Security Reader. Lake queries bill
    per GB scanned. The agent reads and proposes; a person decides.
+
+The search page (no search was run in the lab):
+
+![Audit search](img/09a-audit-search.png)

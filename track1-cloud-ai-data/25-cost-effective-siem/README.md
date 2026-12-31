@@ -6,25 +6,26 @@ rules can watch it. The daily cap stays on as an alarm, not a budget. Track 1.
 
 - [Click-through guide](guide/click-through.md)
 - [Break it](break-it.md)
+- [Architecture pack](architecture/solution-report.md), with an [interactive report](architecture/solution-report.html)
 
-**Status: run live on 2026-12-30 (pay-as-you-go test subscription), not yet torn down.** `verify.ps1` finished with
-0 FAIL ([output](evidence/live-verify.txt)).
+**Status: run live on 2026-12-30 (pay-as-you-go test subscription), then torn down** ([read back](evidence/live-teardown.txt)).
+`verify.ps1` finished with 0 FAIL ([output](evidence/live-verify.txt)). The config was exported first
+([config](evidence/live-config.json)).
 
 What the run showed:
 - CEF lines arrived parsed in `CommonSecurityLog`, and only the severity 8 lines were copied to `FirewallAlerts_CL`
   ([before the fix](evidence/live-before-fix.txt), [after](evidence/live-after-fix.txt)).
 - The analytics rule fired and raised incidents ([alerts](evidence/live-alerts.txt)).
-- The switch to the lake plan was accepted by table API `2025-07-01`
-  ([table](evidence/live-table-lake.txt)); `2023-09-01` and `2025-02-01` refused it. Rows kept arriving afterwards.
+- Table API `2025-07-01` accepted the switch to the lake plan; `2023-09-01` and `2025-02-01` refused it. The Azure
+  portal then showed [Auxiliary / Lake, 2 years](guide/img/07b-lake-plan.png), and rows kept arriving.
 
 Not proven or not run:
 - The Defender **Tables** page still listed `CommonSecurityLog` as Analytics minutes after the switch. Why is not
-  confirmed; this tenant may not be onboarded to the Sentinel data lake.
+  confirmed.
 - No lake query, Sentinel MCP beat, Purview Audit search or Windows server.
 - Only the Common Event Format solution was installed from Content hub.
 - The daily cap was never reached, so its alert has not fired.
 - The dollar figures below are calculated from list prices for a made-up volume, not billed.
-- No architecture pack, script or teleprompter yet.
 
 > **COST** (list prices, East US 2, 2026-12-30)
 > - Run in a **test subscription**. Two days of lab data is a few MB, so ingestion costs cents.

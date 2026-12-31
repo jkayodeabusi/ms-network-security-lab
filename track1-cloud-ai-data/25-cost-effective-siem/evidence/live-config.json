@@ -1,0 +1,2067 @@
+{
+ "resources": {
+  "value": [
+   {
+    "id": "/subscriptions/<id>/resourceGroups/rg-t125-fernleigh/providers/Microsoft.OperationalInsights/workspaces/law-t125-fernleigh",
+    "location": "eastus2",
+    "name": "law-t125-fernleigh",
+    "type": "Microsoft.OperationalInsights/workspaces"
+   },
+   {
+    "id": "/subscriptions/<id>/resourceGroups/rg-t125-fernleigh/providers/Microsoft.OperationsManagement/solutions/SecurityInsights(law-t125-fernleigh)",
+    "location": "eastus2",
+    "name": "SecurityInsights(law-t125-fernleigh)",
+    "plan": {
+     "name": "SecurityInsights(law-t125-fernleigh)",
+     "product": "OMSGallery/SecurityInsights",
+     "promotionCode": "",
+     "publisher": "Microsoft"
+    },
+    "tags": {},
+    "type": "Microsoft.OperationsManagement/solutions"
+   },
+   {
+    "id": "/subscriptions/<id>/resourceGroups/rg-t125-fernleigh/providers/Microsoft.Insights/dataCollectionRules/dcr-t125-devices",
+    "kind": "Direct",
+    "location": "eastus2",
+    "name": "dcr-t125-devices",
+    "systemData": {
+     "createdAt": "2026-12-31T01:08:19.9852339Z",
+     "createdBy": "<user>",
+     "createdByType": "User",
+     "lastModifiedAt": "2026-12-31T01:08:19.9852339Z",
+     "lastModifiedBy": "<user>",
+     "lastModifiedByType": "User"
+    },
+    "type": "Microsoft.Insights/dataCollectionRules"
+   },
+   {
+    "id": "/subscriptions/<id>/resourceGroups/rg-t125-fernleigh/providers/Microsoft.Insights/dataCollectionRules/dcr-t125-linux",
+    "kind": "Linux",
+    "location": "eastus2",
+    "name": "dcr-t125-linux",
+    "systemData": {
+     "createdAt": "2026-12-31T01:08:20.1558741Z",
+     "createdBy": "<user>",
+     "createdByType": "User",
+     "lastModifiedAt": "2026-12-31T01:08:20.1558741Z",
+     "lastModifiedBy": "<user>",
+     "lastModifiedByType": "User"
+    },
+    "type": "Microsoft.Insights/dataCollectionRules"
+   },
+   {
+    "id": "/subscriptions/<id>/resourceGroups/rg-t125-fernleigh/providers/Microsoft.Insights/scheduledqueryrules/alert-t125-daily-cap",
+    "location": "eastus2",
+    "name": "alert-t125-daily-cap",
+    "systemData": {
+     "createdAt": "2026-12-31T01:08:29.5024676Z",
+     "createdBy": "<user>",
+     "createdByType": "User",
+     "lastModifiedAt": "2026-12-31T01:08:29.5024676Z",
+     "lastModifiedBy": "<user>",
+     "lastModifiedByType": "User"
+    },
+    "type": "Microsoft.Insights/scheduledqueryrules"
+   },
+   {
+    "id": "/subscriptions/<id>/resourceGroups/rg-t125-fernleigh/providers/Microsoft.Network/networkSecurityGroups/nsg-t125",
+    "location": "eastus2",
+    "name": "nsg-t125",
+    "type": "Microsoft.Network/networkSecurityGroups"
+   },
+   {
+    "id": "/subscriptions/<id>/resourceGroups/rg-t125-fernleigh/providers/Microsoft.Network/publicIPAddresses/pip-t125-linux",
+    "location": "eastus2",
+    "name": "pip-t125-linux",
+    "sku": {
+     "name": "Standard"
+    },
+    "type": "Microsoft.Network/publicIPAddresses"
+   },
+   {
+    "id": "/subscriptions/<id>/resourceGroups/rg-t125-fernleigh/providers/Microsoft.Network/virtualNetworks/vnet-t125",
+    "location": "eastus2",
+    "name": "vnet-t125",
+    "type": "Microsoft.Network/virtualNetworks"
+   },
+   {
+    "id": "/subscriptions/<id>/resourceGroups/rg-t125-fernleigh/providers/Microsoft.Network/networkInterfaces/nic-t125-linux",
+    "location": "eastus2",
+    "name": "nic-t125-linux",
+    "type": "Microsoft.Network/networkInterfaces"
+   },
+   {
+    "id": "/subscriptions/<id>/resourceGroups/rg-t125-fernleigh/providers/Microsoft.Compute/virtualMachines/vm-t125-fwd",
+    "identity": {
+     "principalId": "<id>",
+     "tenantId": "<id>",
+     "type": "SystemAssigned"
+    },
+    "location": "eastus2",
+    "name": "vm-t125-fwd",
+    "type": "Microsoft.Compute/virtualMachines"
+   },
+   {
+    "id": "/subscriptions/<id>/resourceGroups/RG-T125-FERNLEIGH/providers/Microsoft.Compute/disks/vm-t125-fwd_disk1_30e12399113648f3b17df30fbe754004",
+    "location": "eastus2",
+    "managedBy": "/subscriptions/<id>/resourceGroups/rg-t125-fernleigh/providers/Microsoft.Compute/virtualMachines/vm-t125-fwd",
+    "name": "vm-t125-fwd_disk1_30e12399113648f3b17df30fbe754004",
+    "sku": {
+     "name": "StandardSSD_LRS",
+     "tier": "Standard"
+    },
+    "type": "Microsoft.Compute/disks"
+   },
+   {
+    "id": "/subscriptions/<id>/resourceGroups/rg-t125-fernleigh/providers/Microsoft.Compute/virtualMachines/vm-t125-fwd/extensions/AzureMonitorLinuxAgent",
+    "location": "eastus2",
+    "name": "vm-t125-fwd/AzureMonitorLinuxAgent",
+    "type": "Microsoft.Compute/virtualMachines/extensions"
+   }
+  ]
+ },
+ "workspace": {
+  "etag": "\"<id>\"",
+  "id": "/subscriptions/<id>/resourceGroups/rg-t125-fernleigh/providers/Microsoft.OperationalInsights/workspaces/law-t125-fernleigh",
+  "location": "eastus2",
+  "name": "law-t125-fernleigh",
+  "properties": {
+   "createdDate": "2026-12-31T01:04:30.9008061Z",
+   "customerId": "<id>",
+   "features": {
+    "enableLogAccessUsingOnlyResourcePermissions": true,
+    "legacy": 0,
+    "searchVersion": 1,
+    "unifiedSentinelBillingOnly": true
+   },
+   "modifiedDate": "2026-12-31T01:07:21.5444923Z",
+   "provisioningState": "Succeeded",
+   "publicNetworkAccessForIngestion": "Enabled",
+   "publicNetworkAccessForQuery": "Enabled",
+   "retentionInDays": 90,
+   "sku": {
+    "lastSkuUpdate": "2026-12-31T01:04:30.9008061Z",
+    "name": "PerGB2018"
+   },
+   "workspaceCapping": {
+    "dailyQuotaGb": 1.0,
+    "dataIngestionStatus": "RespectQuota",
+    "quotaNextResetTime": "2026-12-31T14:00:00Z"
+   }
+  },
+  "type": "Microsoft.OperationalInsights/workspaces"
+ },
+ "dcrs": {
+  "value": [
+   {
+    "etag": "\"<id>\"",
+    "id": "/subscriptions/<id>/resourceGroups/rg-t125-fernleigh/providers/Microsoft.Insights/dataCollectionRules/dcr-t125-devices",
+    "kind": "Direct",
+    "location": "eastus2",
+    "name": "dcr-t125-devices",
+    "properties": {
+     "dataFlows": [
+      {
+       "destinations": [
+        "siem"
+       ],
+       "outputStream": "Custom-DeviceGateway_CL",
+       "streams": [
+        "Custom-DeviceGateway_CL"
+       ],
+       "transformKql": "source"
+      }
+     ],
+     "destinations": {
+      "logAnalytics": [
+       {
+        "name": "siem",
+        "workspaceId": "<id>",
+        "workspaceResourceId": "/subscriptions/<id>/resourceGroups/rg-t125-fernleigh/providers/Microsoft.OperationalInsights/workspaces/law-t125-fernleigh"
+       }
+      ]
+     },
+     "endpoints": {
+      "logsIngestion": "https://dcr-t125-devices-calk-eastus2.logs.z1.ingest.monitor.azure.com",
+      "metricsIngestion": "https://dcr-t125-devices-9k44-eastus2.metrics.z1.ingest.monitor.azure.com"
+     },
+     "immutableId": "dcr-df42e96f54f8452691ebdba004458f28",
+     "provisioningState": "Succeeded",
+     "streamDeclarations": {
+      "Custom-DeviceGateway_CL": {
+       "columns": [
+        {
+         "name": "TimeGenerated",
+         "type": "datetime"
+        },
+        {
+         "name": "DeviceId",
+         "type": "string"
+        },
+        {
+         "name": "Ward",
+         "type": "string"
+        },
+        {
+         "name": "Event",
+         "type": "string"
+        }
+       ]
+      }
+     }
+    },
+    "systemData": {
+     "createdAt": "2026-12-31T01:08:19.9852339Z",
+     "createdBy": "<user>",
+     "createdByType": "User",
+     "lastModifiedAt": "2026-12-31T01:08:19.9852339Z",
+     "lastModifiedBy": "<user>",
+     "lastModifiedByType": "User"
+    },
+    "type": "Microsoft.Insights/dataCollectionRules"
+   },
+   {
+    "etag": "\"<id>\"",
+    "id": "/subscriptions/<id>/resourceGroups/rg-t125-fernleigh/providers/Microsoft.Insights/dataCollectionRules/dcr-t125-linux",
+    "kind": "Linux",
+    "location": "eastus2",
+    "name": "dcr-t125-linux",
+    "properties": {
+     "dataFlows": [
+      {
+       "destinations": [
+        "siem"
+       ],
+       "streams": [
+        "Microsoft-CommonSecurityLog"
+       ]
+      },
+      {
+       "destinations": [
+        "siem"
+       ],
+       "outputStream": "Custom-FirewallAlerts_CL",
+       "streams": [
+        "Microsoft-CommonSecurityLog"
+       ],
+       "transformKql": "source | where toint(LogSeverity) >= 7 | project TimeGenerated, DeviceVendor, DeviceAction, SourceIP, DestinationIP, DestinationPort, LogSeverity, Activity"
+      },
+      {
+       "destinations": [
+        "siem"
+       ],
+       "streams": [
+        "Microsoft-Syslog"
+       ]
+      }
+     ],
+     "dataSources": {
+      "syslog": [
+       {
+        "facilityNames": [
+         "local4"
+        ],
+        "logLevels": [
+         "Info",
+         "Notice",
+         "Warning",
+         "Error",
+         "Critical",
+         "Alert",
+         "Emergency"
+        ],
+        "name": "cef",
+        "streams": [
+         "Microsoft-CommonSecurityLog"
+        ]
+       },
+       {
+        "facilityNames": [
+         "auth",
+         "authpriv",
+         "daemon"
+        ],
+        "logLevels": [
+         "Warning",
+         "Error",
+         "Critical",
+         "Alert",
+         "Emergency"
+        ],
+        "name": "syslog",
+        "streams": [
+         "Microsoft-Syslog"
+        ]
+       }
+      ]
+     },
+     "destinations": {
+      "logAnalytics": [
+       {
+        "name": "siem",
+        "workspaceId": "<id>",
+        "workspaceResourceId": "/subscriptions/<id>/resourceGroups/rg-t125-fernleigh/providers/Microsoft.OperationalInsights/workspaces/law-t125-fernleigh"
+       }
+      ]
+     },
+     "immutableId": "dcr-30f14142b6294448b9f5fdf17750639f",
+     "provisioningState": "Succeeded"
+    },
+    "systemData": {
+     "createdAt": "2026-12-31T01:08:20.1558741Z",
+     "createdBy": "<user>",
+     "createdByType": "User",
+     "lastModifiedAt": "2026-12-31T01:08:20.1558741Z",
+     "lastModifiedBy": "<user>",
+     "lastModifiedByType": "User"
+    },
+    "type": "Microsoft.Insights/dataCollectionRules"
+   }
+  ]
+ },
+ "rules": {
+  "value": [
+   {
+    "etag": "\"<id>\"",
+    "id": "/subscriptions/<id>/resourceGroups/rg-t125-fernleigh/providers/Microsoft.OperationalInsights/workspaces/law-t125-fernleigh/providers/Microsoft.SecurityInsights/alertRules/BuiltInFusion",
+    "kind": "Fusion",
+    "name": "BuiltInFusion",
+    "properties": {
+     "alertRuleTemplateName": "<id>",
+     "description": "Microsoft Sentinel uses Fusion, a correlation engine based on scalable machine learning algorithms, to automatically detect multistage attacks by identifying combinations of anomalous behaviors and suspicious activities that are observed at various stages of the kill chain. On the basis of these discoveries, Azure Sentinel generates incidents that would otherwise be very difficult to catch. By design, these incidents are low-volume, high-fidelity, and high-severity, which is why this detection is turned ON by default.\n\nSince Fusion correlates multiple signals from various products to detect advanced multistage attacks, successful Fusion detections are presented as Fusion incidents on the Microsoft Sentinel Incidents page. This rule covers the following detections:\n- Fusion for emerging threats\n- Fusion for ransomware\n- Scenario-based Fusion detections (122 scenarios)\n\nTo enable these detections, we recommend you configure the following data connectors for best results:\n- Out-of-the-box anomaly detections\n- Microsoft Entra ID Protection\n- Azure Defender\n- Azure Defender for IoT\n- Microsoft 365 Defender\n- Microsoft Cloud App Security    \n- Microsoft Defender for Endpoint\n- Microsoft Defender for Identity\n- Microsoft Defender for Office 365\n- Scheduled analytics rules, both built-in and those created by your security analysts. Analytics rules must contain kill-chain (tactics) and entity mapping information in order to be used by Fusion.\n\nFor the full description of each detection that is supported by Fusion, go to https://aka.ms/SentinelFusion.",
+     "displayName": "Advanced Multistage Attack Detection",
+     "enabled": true,
+     "lastModifiedUtc": "2026-12-31T01:07:57.5039391Z",
+     "severity": "High",
+     "tactics": [
+      "Collection",
+      "CommandAndControl",
+      "CredentialAccess",
+      "DefenseEvasion",
+      "Discovery",
+      "Execution",
+      "Exfiltration",
+      "Impact",
+      "InitialAccess",
+      "LateralMovement",
+      "Persistence",
+      "PrivilegeEscalation"
+     ],
+     "techniques": []
+    },
+    "type": "Microsoft.SecurityInsights/alertRules"
+   },
+   {
+    "etag": "\"<id>\"",
+    "id": "/subscriptions/<id>/resourceGroups/rg-t125-fernleigh/providers/Microsoft.OperationalInsights/workspaces/law-t125-fernleigh/providers/Microsoft.SecurityInsights/alertRules/<id>",
+    "kind": "Scheduled",
+    "name": "<id>",
+    "properties": {
+     "alertRuleTemplateName": null,
+     "description": "Runs on the severity 7+ slice kept in the analytics tier.",
+     "displayName": "T1-25 High-severity firewall event",
+     "enabled": true,
+     "entityMappings": [
+      {
+       "entityType": "IP",
+       "fieldMappings": [
+        {
+         "columnName": "DestinationIP",
+         "identifier": "Address"
+        }
+       ]
+      }
+     ],
+     "incidentConfiguration": {
+      "createIncident": true,
+      "groupingConfiguration": {
+       "enabled": false,
+       "groupByAlertDetails": null,
+       "groupByCustomDetails": null,
+       "groupByEntities": [],
+       "lookbackDuration": "PT5M",
+       "matchingMethod": "AllEntities",
+       "reopenClosedIncident": false
+      }
+     },
+     "lastModifiedUtc": "2026-12-31T01:08:29.0512838Z",
+     "query": "FirewallAlerts_CL | summarize Events = count() by SourceIP, DestinationIP, Activity",
+     "queryFrequency": "PT5M",
+     "queryPeriod": "PT15M",
+     "severity": "High",
+     "suppressionDuration": "PT1H",
+     "suppressionEnabled": false,
+     "tactics": [
+      "Exfiltration"
+     ],
+     "techniques": null,
+     "triggerOperator": "GreaterThan",
+     "triggerThreshold": 0
+    },
+    "type": "Microsoft.SecurityInsights/alertRules"
+   }
+  ]
+ },
+ "capalert": {
+  "id": "/subscriptions/<id>/resourceGroups/rg-t125-fernleigh/providers/microsoft.insights/scheduledqueryrules/alert-t125-daily-cap",
+  "location": "eastus2",
+  "name": "alert-t125-daily-cap",
+  "properties": {
+   "createdWithApiVersion": "2023-12-01",
+   "criteria": {
+    "allOf": [
+     {
+      "operator": "GreaterThan",
+      "query": "_LogOperation | where Category == \"Ingestion\" and Detail has \"OverQuota\"",
+      "threshold": 0.0,
+      "timeAggregation": "Count"
+     }
+    ]
+   },
+   "displayName": "T1-25 Daily cap reached: security logs are being dropped",
+   "enabled": true,
+   "evaluationFrequency": "PT5M",
+   "scopes": [
+    "/subscriptions/<id>/resourceGroups/rg-t125-fernleigh/providers/Microsoft.OperationalInsights/workspaces/law-t125-fernleigh"
+   ],
+   "severity": 1,
+   "skipQueryValidation": true,
+   "windowSize": "PT5M"
+  },
+  "systemData": {
+   "createdAt": "2026-12-31T01:08:29.5024676Z",
+   "createdBy": "<user>",
+   "createdByType": "User",
+   "lastModifiedAt": "2026-12-31T01:08:29.5024676Z",
+   "lastModifiedBy": "<user>",
+   "lastModifiedByType": "User"
+  },
+  "type": "Microsoft.Insights/scheduledQueryRules"
+ },
+ "activity": {
+  "value": [
+   {
+    "id": "/subscriptions/<id>/providers/microsoft.insights/diagnosticSettings/t125-activity",
+    "location": "global",
+    "name": "t125-activity",
+    "properties": {
+     "logs": [
+      {
+       "category": "Administrative",
+       "categoryGroup": null,
+       "enabled": true
+      },
+      {
+       "category": "Security",
+       "categoryGroup": null,
+       "enabled": true
+      },
+      {
+       "category": "Policy",
+       "categoryGroup": null,
+       "enabled": true
+      },
+      {
+       "category": "ServiceHealth",
+       "categoryGroup": null,
+       "enabled": false
+      },
+      {
+       "category": "Alert",
+       "categoryGroup": null,
+       "enabled": false
+      },
+      {
+       "category": "Recommendation",
+       "categoryGroup": null,
+       "enabled": false
+      },
+      {
+       "category": "Autoscale",
+       "categoryGroup": null,
+       "enabled": false
+      },
+      {
+       "category": "ResourceHealth",
+       "categoryGroup": null,
+       "enabled": false
+      }
+     ],
+     "workspaceId": "/subscriptions/<id>/resourceGroups/rg-t125-fernleigh/providers/Microsoft.OperationalInsights/workspaces/law-t125-fernleigh"
+    },
+    "type": "Microsoft.Insights/diagnosticSettings"
+   }
+  ]
+ },
+ "table-CommonSecurityLog": {
+  "id": "/subscriptions/<id>/resourceGroups/rg-t125-fernleigh/providers/Microsoft.OperationalInsights/workspaces/law-t125-fernleigh/tables/CommonSecurityLog",
+  "name": "CommonSecurityLog",
+  "properties": {
+   "lastPlanModifiedDate": "2026-12-31T01:41:39.4676364Z",
+   "plan": "Auxiliary",
+   "provisioningState": "Succeeded",
+   "schema": {
+    "displayName": "CommonSecurityLog",
+    "isLakeAllowed": true,
+    "isTroubleshootingAllowed": true,
+    "name": "CommonSecurityLog",
+    "solutions": [
+     "Security",
+     "SecurityInsights"
+    ],
+    "standardColumns": [
+     {
+      "displayName": "TenantId",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "TenantId",
+      "type": "guid"
+     },
+     {
+      "description": "Event collection time in UTC.",
+      "displayName": "TimeGenerated",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "TimeGenerated",
+      "type": "datetime"
+     },
+     {
+      "description": "String that together with device product and version definitions, uniquely identifies the type of sending device.",
+      "displayName": "DeviceVendor",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceVendor",
+      "type": "string"
+     },
+     {
+      "description": "String that together with device product and version definitions, uniquely identifies the type of sending device.",
+      "displayName": "DeviceProduct",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceProduct",
+      "type": "string"
+     },
+     {
+      "description": "String that together with device product and version definitions, uniquely identifies the type of sending device.",
+      "displayName": "DeviceVersion",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceVersion",
+      "type": "string"
+     },
+     {
+      "description": "String or integer that serves as a unique identifier per event type.",
+      "displayName": "DeviceEventClassID",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceEventClassID",
+      "type": "string"
+     },
+     {
+      "description": "A string that represents a human-readable and understandable description of the event.",
+      "displayName": "Activity",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "Activity",
+      "type": "string"
+     },
+     {
+      "description": "A string or integer that describes the importance of the event. Valid string values:Unknown,Low,Medium,High,Very-High Valid integer values are:0-3= Low,4-6= Medium,7-8= High,9-10= Very-High.",
+      "displayName": "LogSeverity",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "LogSeverity",
+      "type": "string"
+     },
+     {
+      "description": "A non-mapped version of LogSeverity. For example: Warning/Critical/Info insted of the normilized Low/Medium/High in the LogSeverity Field",
+      "displayName": "OriginalLogSeverity",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "OriginalLogSeverity",
+      "type": "string"
+     },
+     {
+      "description": "A placeholder for additional fields. Fields are logged as key-value pairs.",
+      "displayName": "AdditionalExtensions",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "AdditionalExtensions",
+      "type": "string"
+     },
+     {
+      "description": "The action mentioned in the event.",
+      "displayName": "DeviceAction",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceAction",
+      "type": "string"
+     },
+     {
+      "description": "The protocol used in the application, such as HTTP, HTTPS, SSHv2, Telnet, POP, IMPA, IMAPS, and so on.",
+      "displayName": "ApplicationProtocol",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "ApplicationProtocol",
+      "type": "string"
+     },
+     {
+      "description": "A count associated with the event, showing how many times the same event was observed.",
+      "displayName": "EventCount",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "EventCount",
+      "type": "int"
+     },
+     {
+      "description": "The DNS part of the fully-qualified domain name (FQDN).",
+      "displayName": "DestinationDnsDomain",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DestinationDnsDomain",
+      "type": "string"
+     },
+     {
+      "description": "The service that is targeted by the event. For example:sshd.",
+      "displayName": "DestinationServiceName",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DestinationServiceName",
+      "type": "string"
+     },
+     {
+      "description": "Identifies the translated destination referred to by the event in an IP network, as an IPv4 IP address.",
+      "displayName": "DestinationTranslatedAddress",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DestinationTranslatedAddress",
+      "type": "string"
+     },
+     {
+      "description": "Port after translation, such as a firewall Valid port numbers:0-65535.",
+      "displayName": "DestinationTranslatedPort",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DestinationTranslatedPort",
+      "type": "int"
+     },
+     {
+      "description": "Any information about the direction the observed communication has taken. Valid values:0= Inbound, 1= Outbound.",
+      "displayName": "CommunicationDirection",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "CommunicationDirection",
+      "type": "string"
+     },
+     {
+      "description": "The DNS domain part of the full qualified domain name (FQDN).",
+      "displayName": "DeviceDnsDomain",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceDnsDomain",
+      "type": "string"
+     },
+     {
+      "description": "A name that uniquely identifies the device generating the event.",
+      "displayName": "DeviceExternalID",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceExternalID",
+      "type": "string"
+     },
+     {
+      "description": "The facility generating the event. For example: auth or local1.",
+      "displayName": "DeviceFacility",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceFacility",
+      "type": "string"
+     },
+     {
+      "description": "The interface on which the packet or data entered the device. For example: ethernet1/2.",
+      "displayName": "DeviceInboundInterface",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceInboundInterface",
+      "type": "string"
+     },
+     {
+      "description": "The Windows domain of the device address.",
+      "displayName": "DeviceNtDomain",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceNtDomain",
+      "type": "string"
+     },
+     {
+      "description": "Interface on which the packet or data left the device.",
+      "displayName": "DeviceOutboundInterface",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceOutboundInterface",
+      "type": "string"
+     },
+     {
+      "description": "Unique identifier for the payload associated with the event.",
+      "displayName": "DevicePayloadId",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DevicePayloadId",
+      "type": "string"
+     },
+     {
+      "description": "Process name associated with the event. For example: in UNIX, the process generating the syslog entry.",
+      "displayName": "ProcessName",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "ProcessName",
+      "type": "string"
+     },
+     {
+      "description": "Identifies the translated device address that the event refers to, in an IP network. The format is an Ipv4 address.",
+      "displayName": "DeviceTranslatedAddress",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceTranslatedAddress",
+      "type": "string"
+     },
+     {
+      "description": "The destination that the event refers to in an IP network. The format should be an FQDN associated with the destination node, when a node is available. For example:host.domain.comorhost.",
+      "displayName": "DestinationHostName",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DestinationHostName",
+      "type": "string"
+     },
+     {
+      "description": "The destination MAC address (FQDN).",
+      "displayName": "DestinationMACAddress",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DestinationMACAddress",
+      "type": "string"
+     },
+     {
+      "description": "The Windows domain name of the destination address.",
+      "displayName": "DestinationNTDomain",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DestinationNTDomain",
+      "type": "string"
+     },
+     {
+      "description": "The ID of the destination process associated with the event.",
+      "displayName": "DestinationProcessId",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DestinationProcessId",
+      "type": "int"
+     },
+     {
+      "description": "Defines the destination use's privileges. Valid values:Admninistrator,User,Guest.",
+      "displayName": "DestinationUserPrivileges",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DestinationUserPrivileges",
+      "type": "string"
+     },
+     {
+      "description": "The name of the events destination process, such astelnetdorsshd.",
+      "displayName": "DestinationProcessName",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DestinationProcessName",
+      "type": "string"
+     },
+     {
+      "description": "Destination port. Valid values:0-65535.",
+      "displayName": "DestinationPort",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DestinationPort",
+      "type": "int"
+     },
+     {
+      "description": "The destination IpV4 address that the event refers to in an IP network.",
+      "displayName": "DestinationIP",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DestinationIP",
+      "type": "string"
+     },
+     {
+      "description": "Timezone of the device generating the event.",
+      "displayName": "DeviceTimeZone",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceTimeZone",
+      "type": "string"
+     },
+     {
+      "description": "Identifies the destination user by ID. For example: in Unix, the root user is generally associated with the user ID 0.",
+      "displayName": "DestinationUserID",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DestinationUserID",
+      "type": "string"
+     },
+     {
+      "description": "Identifies the destination user by name.",
+      "displayName": "DestinationUserName",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DestinationUserName",
+      "type": "string"
+     },
+     {
+      "description": "The IPv4 address of the device generating the event.",
+      "displayName": "DeviceAddress",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceAddress",
+      "type": "string"
+     },
+     {
+      "description": "The FQDN associated with the device node, when a node is available. For example:host.domain.comorhost.",
+      "displayName": "DeviceName",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceName",
+      "type": "string"
+     },
+     {
+      "description": "The MAC address of the device generating the event.",
+      "displayName": "DeviceMacAddress",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceMacAddress",
+      "type": "string"
+     },
+     {
+      "description": "Defines the ID of the process on the device generating the event.",
+      "displayName": "ProcessID",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "ProcessID",
+      "type": "int"
+     },
+     {
+      "description": "The time at which the activity related to the event ended.",
+      "displayName": "EndTime",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "EndTime",
+      "type": "datetime"
+     },
+     {
+      "description": "Soon to be a deprecated field. Will be replaced by ExtID.",
+      "displayName": "ExternalID",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "ExternalID",
+      "type": "int"
+     },
+     {
+      "description": "An ID used by the originating device (will replace legacy ExternalID). Typically, these values have increasing values that are each associated with an event.",
+      "displayName": "ExtID",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "ExtID",
+      "type": "string"
+     },
+     {
+      "description": "Time when the file was created.",
+      "displayName": "FileCreateTime",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "FileCreateTime",
+      "type": "string"
+     },
+     {
+      "description": "Hash of a file.",
+      "displayName": "FileHash",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "FileHash",
+      "type": "string"
+     },
+     {
+      "description": "An ID associated with a file, such as the inode.",
+      "displayName": "FileID",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "FileID",
+      "type": "string"
+     },
+     {
+      "description": "Time when the file was last modified.",
+      "displayName": "FileModificationTime",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "FileModificationTime",
+      "type": "string"
+     },
+     {
+      "description": "Full path to the file, including the filename. For example:C:\\ProgramFiles\\WindowsNT\\Accessories\\wordpad.exeor/usr/bin/zip.",
+      "displayName": "FilePath",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "FilePath",
+      "type": "string"
+     },
+     {
+      "description": "The file's permissions. For example: '2,1,1'.",
+      "displayName": "FilePermission",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "FilePermission",
+      "type": "string"
+     },
+     {
+      "description": "File type, such as pipe, socket, and so on.",
+      "displayName": "FileType",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "FileType",
+      "type": "string"
+     },
+     {
+      "description": "The file's name, without the path.",
+      "displayName": "FileName",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "FileName",
+      "type": "string"
+     },
+     {
+      "description": "The size of the file in bytes.",
+      "displayName": "FileSize",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "FileSize",
+      "type": "int"
+     },
+     {
+      "description": "Number of bytes transferred inbound.",
+      "displayName": "ReceivedBytes",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "ReceivedBytes",
+      "type": "long"
+     },
+     {
+      "description": "A message that gives more details about the event.",
+      "displayName": "Message",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "Message",
+      "type": "string"
+     },
+     {
+      "description": "Time when the old file was created.",
+      "displayName": "OldFileCreateTime",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "OldFileCreateTime",
+      "type": "string"
+     },
+     {
+      "description": "Hash of the old file.",
+      "displayName": "OldFileHash",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "OldFileHash",
+      "type": "string"
+     },
+     {
+      "description": "And ID associated with the old file, such as the inode.",
+      "displayName": "OldFileID",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "OldFileID",
+      "type": "string"
+     },
+     {
+      "description": "Time when the old file was last modified.",
+      "displayName": "OldFileModificationTime",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "OldFileModificationTime",
+      "type": "string"
+     },
+     {
+      "description": "Name of the old file.",
+      "displayName": "OldFileName",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "OldFileName",
+      "type": "string"
+     },
+     {
+      "description": "Full path to the old file, including the filename. For example:C:\\ProgramFiles\\WindowsNT\\Accessories\\wordpad.exeor/usr/bin/zip.",
+      "displayName": "OldFilePath",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "OldFilePath",
+      "type": "string"
+     },
+     {
+      "description": "Permissions of the old file. For example: '2,1,1'.",
+      "displayName": "OldFilePermission",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "OldFilePermission",
+      "type": "string"
+     },
+     {
+      "description": "The size of the old file in bytes.",
+      "displayName": "OldFileSize",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "OldFileSize",
+      "type": "int"
+     },
+     {
+      "description": "File type of the old file, such as a pipe, socket, and so on.",
+      "displayName": "OldFileType",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "OldFileType",
+      "type": "string"
+     },
+     {
+      "description": "Number of bytes transferred outbound.",
+      "displayName": "SentBytes",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "SentBytes",
+      "type": "long"
+     },
+     {
+      "description": "Displays the outcome, usually as success or failure.",
+      "displayName": "EventOutcome",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "EventOutcome",
+      "type": "string"
+     },
+     {
+      "description": "Transport protocol that identifies the Layer-4 protocol used. Possible values include protocol names, such asTCPorUDP.",
+      "displayName": "Protocol",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "Protocol",
+      "type": "string"
+     },
+     {
+      "description": "The reason an audit event was generated. For example 'bad password' or 'unknown user'. This could also be an error or return code. Example: '0x1234'.",
+      "displayName": "Reason",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "Reason",
+      "type": "string"
+     },
+     {
+      "description": "The URL accessed for an HTTP request, including the protocol. For example:http://www/secure.com.",
+      "displayName": "RequestURL",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "RequestURL",
+      "type": "string"
+     },
+     {
+      "description": "The user agent associated with the request.",
+      "displayName": "RequestClientApplication",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "RequestClientApplication",
+      "type": "string"
+     },
+     {
+      "description": "Describes the content from which the request originated, such as the HTTP Referrer.",
+      "displayName": "RequestContext",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "RequestContext",
+      "type": "string"
+     },
+     {
+      "description": "Cookies associated with the request.",
+      "displayName": "RequestCookies",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "RequestCookies",
+      "type": "string"
+     },
+     {
+      "description": "The method used to access a URL. Valid values include methods such asPOST,GET, and so on.",
+      "displayName": "RequestMethod",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "RequestMethod",
+      "type": "string"
+     },
+     {
+      "description": "The time at which the event related to the activity was received. Different then the 'Timegenerated' field, which is when the event was recieved in the log collector machine.",
+      "displayName": "ReceiptTime",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "ReceiptTime",
+      "type": "string"
+     },
+     {
+      "description": "Identifies the source that event refers to in an IP network. Format should be a fully qualified domain name (DQDN) associated with the source node, when a node is available. For example:hostorhost.domain.com.",
+      "displayName": "SourceHostName",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "SourceHostName",
+      "type": "string"
+     },
+     {
+      "description": "Source MAC address.",
+      "displayName": "SourceMACAddress",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "SourceMACAddress",
+      "type": "string"
+     },
+     {
+      "description": "The Windows domain name for the source address.",
+      "displayName": "SourceNTDomain",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "SourceNTDomain",
+      "type": "string"
+     },
+     {
+      "description": "The DNS domain part of the complete FQDN.",
+      "displayName": "SourceDnsDomain",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "SourceDnsDomain",
+      "type": "string"
+     },
+     {
+      "description": "The service responsible for generating the event.",
+      "displayName": "SourceServiceName",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "SourceServiceName",
+      "type": "string"
+     },
+     {
+      "description": "Identifies the translated source that the event refers to in an IP network.",
+      "displayName": "SourceTranslatedAddress",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "SourceTranslatedAddress",
+      "type": "string"
+     },
+     {
+      "description": "Source port after translation, such as a firewall. Valid port numbers are0-65535.",
+      "displayName": "SourceTranslatedPort",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "SourceTranslatedPort",
+      "type": "int"
+     },
+     {
+      "description": "The ID of the source process associated with the event.",
+      "displayName": "SourceProcessId",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "SourceProcessId",
+      "type": "int"
+     },
+     {
+      "description": "The source user's privileges. Valid values include:Administrator,User,Guest.",
+      "displayName": "SourceUserPrivileges",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "SourceUserPrivileges",
+      "type": "string"
+     },
+     {
+      "description": "The name of the event's source process.",
+      "displayName": "SourceProcessName",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "SourceProcessName",
+      "type": "string"
+     },
+     {
+      "description": "The source port number. Valid port numbers are0-65535.",
+      "displayName": "SourcePort",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "SourcePort",
+      "type": "int"
+     },
+     {
+      "description": "The source that an event refers to in an IP network, as an IPv4 address.",
+      "displayName": "SourceIP",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "SourceIP",
+      "type": "string"
+     },
+     {
+      "description": "The time when the activity that the event refers to started.",
+      "displayName": "StartTime",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "StartTime",
+      "type": "datetime"
+     },
+     {
+      "description": "Identifies the source user by ID.",
+      "displayName": "SourceUserID",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "SourceUserID",
+      "type": "string"
+     },
+     {
+      "description": "Identifies the source user by name. Email addresses are also mapped into the UserName fields. The sender is a candidate to put into this field.",
+      "displayName": "SourceUserName",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "SourceUserName",
+      "type": "string"
+     },
+     {
+      "description": "Event type. Value values include: 0: base event, 1: aggregated, 2: correlation event, 3: action event. Note: This event can be omitted for base events.",
+      "displayName": "EventType",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "EventType",
+      "type": "int"
+     },
+     {
+      "description": "Represents the category assigned by the originating device. Devices often use their own categorization schema to classify event. Example: '/Monitor/Disk/Read'.",
+      "displayName": "DeviceEventCategory",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceEventCategory",
+      "type": "string"
+     },
+     {
+      "description": "One of four IPv6 address fields available to map fields that do not apply to any other in this dictionary.",
+      "displayName": "DeviceCustomIPv6Address1",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomIPv6Address1",
+      "type": "string"
+     },
+     {
+      "description": "All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.",
+      "displayName": "DeviceCustomIPv6Address1Label",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomIPv6Address1Label",
+      "type": "string"
+     },
+     {
+      "description": "One of four IPv6 address fields available to map fields that do not apply to any other in this dictionary.",
+      "displayName": "DeviceCustomIPv6Address2",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomIPv6Address2",
+      "type": "string"
+     },
+     {
+      "description": "All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.",
+      "displayName": "DeviceCustomIPv6Address2Label",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomIPv6Address2Label",
+      "type": "string"
+     },
+     {
+      "description": "One of four IPv6 address fields available to map fields that do not apply to any other in this dictionary.",
+      "displayName": "DeviceCustomIPv6Address3",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomIPv6Address3",
+      "type": "string"
+     },
+     {
+      "description": "All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.",
+      "displayName": "DeviceCustomIPv6Address3Label",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomIPv6Address3Label",
+      "type": "string"
+     },
+     {
+      "description": "One of four IPv6 address fields available to map fields that do not apply to any other in this dictionary.",
+      "displayName": "DeviceCustomIPv6Address4",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomIPv6Address4",
+      "type": "string"
+     },
+     {
+      "description": "All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.",
+      "displayName": "DeviceCustomIPv6Address4Label",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomIPv6Address4Label",
+      "type": "string"
+     },
+     {
+      "description": "One of four floating point fields available to map fields that do not apply to any other in this dictionary.",
+      "displayName": "DeviceCustomFloatingPoint1",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomFloatingPoint1",
+      "type": "real"
+     },
+     {
+      "description": "All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.",
+      "displayName": "DeviceCustomFloatingPoint1Label",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomFloatingPoint1Label",
+      "type": "string"
+     },
+     {
+      "description": "One of four floating point fields available to map fields that do not apply to any other in this dictionary.",
+      "displayName": "DeviceCustomFloatingPoint2",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomFloatingPoint2",
+      "type": "real"
+     },
+     {
+      "description": "All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.",
+      "displayName": "DeviceCustomFloatingPoint2Label",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomFloatingPoint2Label",
+      "type": "string"
+     },
+     {
+      "description": "One of four floating point fields available to map fields that do not apply to any other in this dictionary.",
+      "displayName": "DeviceCustomFloatingPoint3",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomFloatingPoint3",
+      "type": "real"
+     },
+     {
+      "description": "All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.",
+      "displayName": "DeviceCustomFloatingPoint3Label",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomFloatingPoint3Label",
+      "type": "string"
+     },
+     {
+      "description": "One of four floating point fields available to map fields that do not apply to any other in this dictionary.",
+      "displayName": "DeviceCustomFloatingPoint4",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomFloatingPoint4",
+      "type": "real"
+     },
+     {
+      "description": "All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.",
+      "displayName": "DeviceCustomFloatingPoint4Label",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomFloatingPoint4Label",
+      "type": "string"
+     },
+     {
+      "description": "Soon to be a deprecated field. Will be replaced by FieldDeviceCustomNumber1.",
+      "displayName": "DeviceCustomNumber1",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomNumber1",
+      "type": "int"
+     },
+     {
+      "description": "One of three number fields available to map fields that do not apply to any other in this dictionary (will replace legacy DeviceCustomNumber1). Use sparingly and seek a more specific, dictionary supplied field when possible.",
+      "displayName": "FieldDeviceCustomNumber1",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "FieldDeviceCustomNumber1",
+      "type": "long"
+     },
+     {
+      "description": "All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.",
+      "displayName": "DeviceCustomNumber1Label",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomNumber1Label",
+      "type": "string"
+     },
+     {
+      "description": "Soon to be a deprecated field. Will be replaced by FieldDeviceCustomNumber2.",
+      "displayName": "DeviceCustomNumber2",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomNumber2",
+      "type": "int"
+     },
+     {
+      "description": "One of three number fields available to map fields that do not apply to any other in this dictionary (will replace legacy DeviceCustomNumber2). Use sparingly and seek a more specific, dictionary supplied field when possible.",
+      "displayName": "FieldDeviceCustomNumber2",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "FieldDeviceCustomNumber2",
+      "type": "long"
+     },
+     {
+      "description": "All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.",
+      "displayName": "DeviceCustomNumber2Label",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomNumber2Label",
+      "type": "string"
+     },
+     {
+      "description": "Soon to be a deprecated field. Will be replaced by FieldDeviceCustomNumber3.",
+      "displayName": "DeviceCustomNumber3",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomNumber3",
+      "type": "int"
+     },
+     {
+      "description": "One of three number fields available to map fields that do not apply to any other in this dictionary (will replace legacy DeviceCustomNumber3). Use sparingly and seek a more specific, dictionary supplied field when possible.",
+      "displayName": "FieldDeviceCustomNumber3",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "FieldDeviceCustomNumber3",
+      "type": "long"
+     },
+     {
+      "description": "All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.",
+      "displayName": "DeviceCustomNumber3Label",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomNumber3Label",
+      "type": "string"
+     },
+     {
+      "description": "One of six strings available to map fields that do not apply to any other in this dictionary. Use sparingly and seek a more specific, dictionary supplied field when possible.",
+      "displayName": "DeviceCustomString1",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomString1",
+      "type": "string"
+     },
+     {
+      "description": "All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.",
+      "displayName": "DeviceCustomString1Label",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomString1Label",
+      "type": "string"
+     },
+     {
+      "description": "One of six strings available to map fields that do not apply to any other in this dictionary. Use sparingly and seek a more specific, dictionary supplied field when possible.",
+      "displayName": "DeviceCustomString2",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomString2",
+      "type": "string"
+     },
+     {
+      "description": "All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.",
+      "displayName": "DeviceCustomString2Label",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomString2Label",
+      "type": "string"
+     },
+     {
+      "description": "One of six strings available to map fields that do not apply to any other in this dictionary. Use sparingly and seek a more specific, dictionary supplied field when possible.",
+      "displayName": "DeviceCustomString3",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomString3",
+      "type": "string"
+     },
+     {
+      "description": "All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.",
+      "displayName": "DeviceCustomString3Label",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomString3Label",
+      "type": "string"
+     },
+     {
+      "description": "One of six strings available to map fields that do not apply to any other in this dictionary. Use sparingly and seek a more specific, dictionary supplied field when possible.",
+      "displayName": "DeviceCustomString4",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomString4",
+      "type": "string"
+     },
+     {
+      "description": "All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.",
+      "displayName": "DeviceCustomString4Label",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomString4Label",
+      "type": "string"
+     },
+     {
+      "description": "One of six strings available to map fields that do not apply to any other in this dictionary. Use sparingly and seek a more specific, dictionary supplied field when possible.",
+      "displayName": "DeviceCustomString5",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomString5",
+      "type": "string"
+     },
+     {
+      "description": "All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.",
+      "displayName": "DeviceCustomString5Label",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomString5Label",
+      "type": "string"
+     },
+     {
+      "description": "One of six strings available to map fields that do not apply to any other in this dictionary. Use sparingly and seek a more specific, dictionary supplied field when possible.",
+      "displayName": "DeviceCustomString6",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomString6",
+      "type": "string"
+     },
+     {
+      "description": "All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.",
+      "displayName": "DeviceCustomString6Label",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomString6Label",
+      "type": "string"
+     },
+     {
+      "description": "One of two timestamp fields available to map fields that do not apply to any other in this dictionary. Use sparingly and seek a more specific, dictionary supplied field when possible.",
+      "displayName": "DeviceCustomDate1",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomDate1",
+      "type": "string"
+     },
+     {
+      "description": "All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.",
+      "displayName": "DeviceCustomDate1Label",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomDate1Label",
+      "type": "string"
+     },
+     {
+      "description": "One of two timestamp fields available to map fields that do not apply to any other in this dictionary. Use sparingly and seek a more specific, dictionary supplied field when possible.",
+      "displayName": "DeviceCustomDate2",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomDate2",
+      "type": "string"
+     },
+     {
+      "description": "All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.",
+      "displayName": "DeviceCustomDate2Label",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "DeviceCustomDate2Label",
+      "type": "string"
+     },
+     {
+      "description": "A timestamp field available to map a timestamp that does not apply to any other defined timestamp field in this dictionary. Use all flex fields sparingly and seek a more specific, dictionary supplied field when possible. These fields are typically reserved for customer use and should not be set by vendors unless necessary.",
+      "displayName": "FlexDate1",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "FlexDate1",
+      "type": "string"
+     },
+     {
+      "description": "The label field is a string and describes the purpose of the flex field.",
+      "displayName": "FlexDate1Label",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "FlexDate1Label",
+      "type": "string"
+     },
+     {
+      "description": "Number fields available to map Int data that does not apply to any other field in this dictionary.",
+      "displayName": "FlexNumber1",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "FlexNumber1",
+      "type": "int"
+     },
+     {
+      "description": "The label that describes the value in FlexNumber1",
+      "displayName": "FlexNumber1Label",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "FlexNumber1Label",
+      "type": "string"
+     },
+     {
+      "description": "Number fields available to map Int data that does not apply to any other field in this dictionary.",
+      "displayName": "FlexNumber2",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "FlexNumber2",
+      "type": "int"
+     },
+     {
+      "description": "The label that describes the value in FlexNumber2",
+      "displayName": "FlexNumber2Label",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "FlexNumber2Label",
+      "type": "string"
+     },
+     {
+      "description": "One of four floating point fields available to map fields that do not apply to any other in this dictionary. Use sparingly and seek a more specific, dictionary supplied field when possible. These fields are typically reserved for customer use and should not be set by vendors unless necessary.",
+      "displayName": "FlexString1",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "FlexString1",
+      "type": "string"
+     },
+     {
+      "description": "The label field is a string and describes the purpose of the flex field.",
+      "displayName": "FlexString1Label",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "FlexString1Label",
+      "type": "string"
+     },
+     {
+      "description": "One of four floating point fields available to map fields that do not apply to any other in this dictionary. Use sparingly and seek a more specific, dictionary supplied field when possible. These fields are typically reserved for customer use and should not be set by vendors unless necessary.",
+      "displayName": "FlexString2",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "FlexString2",
+      "type": "string"
+     },
+     {
+      "description": "The label field is a string and describes the purpose of the flex field.",
+      "displayName": "FlexString2Label",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "FlexString2Label",
+      "type": "string"
+     },
+     {
+      "description": "The remote IP address, derived from the event's direction value, if possible.",
+      "displayName": "RemoteIP",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "RemoteIP",
+      "type": "string"
+     },
+     {
+      "description": "The remote port, derived from the event's direction value, if possible.",
+      "displayName": "RemotePort",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "RemotePort",
+      "type": "string"
+     },
+     {
+      "description": "If one of the IP in the message was correlate with the current TI feed we have it will show up here.",
+      "displayName": "MaliciousIP",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "MaliciousIP",
+      "type": "string"
+     },
+     {
+      "description": "The threat severity of the MaliciousIP according to our TI feed at the time of the record ingestion.",
+      "displayName": "ThreatSeverity",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "ThreatSeverity",
+      "type": "int"
+     },
+     {
+      "description": "The threat type of the MaliciousIP according to our TI feed.",
+      "displayName": "IndicatorThreatType",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "IndicatorThreatType",
+      "type": "string"
+     },
+     {
+      "description": "The threat description of the MaliciousIP according to our TI feed.",
+      "displayName": "ThreatDescription",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "ThreatDescription",
+      "type": "string"
+     },
+     {
+      "description": "The threat confidence of the MaliciousIP according to our TI feed.",
+      "displayName": "ThreatConfidence",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "ThreatConfidence",
+      "type": "string"
+     },
+     {
+      "description": "Link to the report of the TI feed.",
+      "displayName": "ReportReferenceLink",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "ReportReferenceLink",
+      "type": "string"
+     },
+     {
+      "description": "The Longitude of the MaliciousIP according to the GEO information at the time of the record ingestion.",
+      "displayName": "MaliciousIPLongitude",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "MaliciousIPLongitude",
+      "type": "real"
+     },
+     {
+      "description": "The Latitude of the MaliciousIP according to the GEO information at the time of the record ingestion.",
+      "displayName": "MaliciousIPLatitude",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "MaliciousIPLatitude",
+      "type": "real"
+     },
+     {
+      "description": "The country of the MaliciousIP according to the GEO information at the time of the record ingestion.",
+      "displayName": "MaliciousIPCountry",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "MaliciousIPCountry",
+      "type": "string"
+     },
+     {
+      "description": "Host, from Syslog.",
+      "displayName": "Computer",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "Computer",
+      "type": "string"
+     },
+     {
+      "description": "Hard coded- 'OpsManager'.",
+      "displayName": "SourceSystem",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "SourceSystem",
+      "type": "string"
+     },
+     {
+      "description": "A mapped version ofDeviceAction, such asDenied>Deny.",
+      "displayName": "SimplifiedDeviceAction",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "SimplifiedDeviceAction",
+      "type": "string"
+     },
+     {
+      "description": "The hostname of the collector machine running the agent.",
+      "displayName": "CollectorHostName",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "CollectorHostName",
+      "type": "string"
+     }
+    ],
+    "tableSubType": "Any",
+    "tableType": "Microsoft"
+   },
+   "totalRetentionInDays": 730,
+   "totalRetentionInDaysAsDefault": false
+  }
+ },
+ "table-FirewallAlerts_CL": {
+  "id": "/subscriptions/<id>/resourceGroups/rg-t125-fernleigh/providers/Microsoft.OperationalInsights/workspaces/law-t125-fernleigh/tables/FirewallAlerts_CL",
+  "name": "FirewallAlerts_CL",
+  "properties": {
+   "archiveRetentionInDays": 275,
+   "lastPlanModifiedDate": "2026-12-31T01:07:53.3568822Z",
+   "plan": "Analytics",
+   "provisioningState": "Succeeded",
+   "retentionInDays": 90,
+   "retentionInDaysAsDefault": false,
+   "schema": {
+    "columns": [
+     {
+      "isDefaultDisplay": false,
+      "isHidden": false,
+      "name": "TimeGenerated",
+      "type": "dateTime"
+     },
+     {
+      "isDefaultDisplay": false,
+      "isHidden": false,
+      "name": "DeviceVendor",
+      "type": "string"
+     },
+     {
+      "isDefaultDisplay": false,
+      "isHidden": false,
+      "name": "DeviceAction",
+      "type": "string"
+     },
+     {
+      "isDefaultDisplay": false,
+      "isHidden": false,
+      "name": "SourceIP",
+      "type": "string"
+     },
+     {
+      "isDefaultDisplay": false,
+      "isHidden": false,
+      "name": "DestinationIP",
+      "type": "string"
+     },
+     {
+      "isDefaultDisplay": false,
+      "isHidden": false,
+      "name": "DestinationPort",
+      "type": "int"
+     },
+     {
+      "isDefaultDisplay": false,
+      "isHidden": false,
+      "name": "LogSeverity",
+      "type": "string"
+     },
+     {
+      "isDefaultDisplay": false,
+      "isHidden": false,
+      "name": "Activity",
+      "type": "string"
+     }
+    ],
+    "isLakeAllowed": true,
+    "isTroubleshootingAllowed": true,
+    "name": "FirewallAlerts_CL",
+    "solutions": [
+     "LogManagement"
+    ],
+    "standardColumns": [
+     {
+      "isDefaultDisplay": false,
+      "isHidden": false,
+      "name": "TenantId",
+      "type": "guid"
+     }
+    ],
+    "tableSubType": "DataCollectionRuleBased",
+    "tableType": "CustomLog"
+   },
+   "totalRetentionInDays": 365,
+   "totalRetentionInDaysAsDefault": false
+  },
+  "systemData": {
+   "createdAt": "2026-12-31T01:07:53.3571113Z"
+  }
+ },
+ "table-DeviceGateway_CL": {
+  "id": "/subscriptions/<id>/resourceGroups/rg-t125-fernleigh/providers/Microsoft.OperationalInsights/workspaces/law-t125-fernleigh/tables/DeviceGateway_CL",
+  "name": "DeviceGateway_CL",
+  "properties": {
+   "archiveRetentionInDays": 275,
+   "lastPlanModifiedDate": "2026-12-31T01:07:53.3203148Z",
+   "plan": "Analytics",
+   "provisioningState": "Succeeded",
+   "retentionInDays": 90,
+   "retentionInDaysAsDefault": false,
+   "schema": {
+    "columns": [
+     {
+      "isDefaultDisplay": false,
+      "isHidden": false,
+      "name": "TimeGenerated",
+      "type": "dateTime"
+     },
+     {
+      "isDefaultDisplay": false,
+      "isHidden": false,
+      "name": "DeviceId",
+      "type": "string"
+     },
+     {
+      "isDefaultDisplay": false,
+      "isHidden": false,
+      "name": "Ward",
+      "type": "string"
+     },
+     {
+      "isDefaultDisplay": false,
+      "isHidden": false,
+      "name": "Event",
+      "type": "string"
+     }
+    ],
+    "isLakeAllowed": true,
+    "isTroubleshootingAllowed": true,
+    "name": "DeviceGateway_CL",
+    "solutions": [
+     "LogManagement"
+    ],
+    "standardColumns": [
+     {
+      "isDefaultDisplay": false,
+      "isHidden": false,
+      "name": "TenantId",
+      "type": "guid"
+     }
+    ],
+    "tableSubType": "DataCollectionRuleBased",
+    "tableType": "CustomLog"
+   },
+   "totalRetentionInDays": 365,
+   "totalRetentionInDaysAsDefault": false
+  },
+  "systemData": {
+   "createdAt": "2026-12-31T01:07:53.3205073Z"
+  }
+ },
+ "table-Syslog": {
+  "id": "/subscriptions/<id>/resourceGroups/rg-t125-fernleigh/providers/Microsoft.OperationalInsights/workspaces/law-t125-fernleigh/tables/Syslog",
+  "name": "Syslog",
+  "properties": {
+   "archiveRetentionInDays": 0,
+   "plan": "Analytics",
+   "provisioningState": "Succeeded",
+   "retentionInDays": 90,
+   "retentionInDaysAsDefault": true,
+   "schema": {
+    "displayName": "Syslog",
+    "isLakeAllowed": true,
+    "isTroubleshootingAllowed": false,
+    "name": "Syslog",
+    "solutions": [
+     "LogManagement"
+    ],
+    "standardColumns": [
+     {
+      "description": "ID of the workspace that stores this record",
+      "isDefaultDisplay": true,
+      "isHidden": true,
+      "name": "TenantId",
+      "type": "guid"
+     },
+     {
+      "description": "Type of agent the data was collected from. For syslog the value is typically Linux.",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "SourceSystem",
+      "type": "string"
+     },
+     {
+      "description": "Date and time the record was created.",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "TimeGenerated",
+      "type": "datetime"
+     },
+     {
+      "description": "ID of the management group for System Center Operations Manager agents.",
+      "isDefaultDisplay": true,
+      "isHidden": true,
+      "name": "MG",
+      "type": "guid"
+     },
+     {
+      "isDefaultDisplay": true,
+      "isHidden": true,
+      "name": "TimeCollected",
+      "type": "datetime"
+     },
+     {
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "ManagementGroupName",
+      "type": "string"
+     },
+     {
+      "description": "Computer from which the event originated.",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "Computer",
+      "type": "string"
+     },
+     {
+      "description": "Date and time that the event was generated.",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "EventTime",
+      "type": "datetime"
+     },
+     {
+      "description": "The part of the system that generated the message.",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "Facility",
+      "type": "string"
+     },
+     {
+      "description": "Name of the system from which the message originated.",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "HostName",
+      "type": "string"
+     },
+     {
+      "description": "Severity level of the event.",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "SeverityLevel",
+      "type": "string"
+     },
+     {
+      "description": "Text of the message.",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "SyslogMessage",
+      "type": "string"
+     },
+     {
+      "description": "ID of the process that generated the message.",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "ProcessID",
+      "type": "int"
+     },
+     {
+      "description": "IP address of the system from which the message originated. Depending on network configuration/topology, this may have a blank or placeholder value, especially when the message originates from a remote device.",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "HostIP",
+      "type": "string"
+     },
+     {
+      "description": "Name of the process that generated the message.",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "ProcessName",
+      "type": "string"
+     },
+     {
+      "description": "Name of the system on which the collector agent is installed.",
+      "isDefaultDisplay": true,
+      "isHidden": false,
+      "name": "CollectorHostName",
+      "type": "string"
+     }
+    ],
+    "tableSubType": "Any",
+    "tableType": "Microsoft"
+   },
+   "totalRetentionInDays": 90,
+   "totalRetentionInDaysAsDefault": true
+  }
+ }
+}

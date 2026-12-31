@@ -1,0 +1,5 @@
+# read back after teardown (UTC 2026-12-31 02:17)
+group exists: false
+subscription diagnostic settings named t125-activity: 0
+workspaces named law-t125*: 0
+soft-deleted: 0
