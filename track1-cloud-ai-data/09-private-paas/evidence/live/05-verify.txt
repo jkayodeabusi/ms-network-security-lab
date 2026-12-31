@@ -1,0 +1,32 @@
+
+Step Status Check                                                                           Detail
+---- ------ -----                                                                           ------
+   1 PASS   Storage: public network access is off                                           Disabled
+   1 PASS   Storage: no anonymous reads, no shared keys
+   1 PASS   SQL: public network access is off
+   1 PASS   Key Vault: public network access is off
+   2 PASS   Private endpoint pe-blob is approved
+   2 PASS   Private endpoint pe-sql is approved
+   2 PASS   Private endpoint pe-vault is approved
+   3 PASS   privatelink.blob.core.windows.net is linked to the company network
+   3 PASS   privatelink.database.windows.net is linked to the company network
+   3 PASS   privatelink.vaultcore.azure.net is linked to the company network
+   3 PASS   stt109<suffix>.blob.core.windows.net resolves private inside the network   10.20.2.5
+   3 PASS   sql-t109-<suffix>.database.windows.net resolves private inside the network 10.20.2.6
+   3 PASS   kv-t109-<suffix>.vault.azure.net resolves private inside the network       10.20.2.4
+   3 PASS   The company can still read its records                                          HTTP 200
+   3 PASS   SQL answers on 1433
+   4 PASS   Someone else's storage account is refused from the company subnet               HTTP 403
+   5 PASS   Private Link service approves nobody automatically
+   5 PASS   The hospital connection is approved
+   5 PASS   The hospital gets a score from 10.20.1.4
+   6 PASS   Perimeter: Storage is associated, Enforced
+   6 PASS   Perimeter: Key Vault is associated, Enforced
+   7 PASS   The search shared private link is approved                                      Approved
+   7 PASS   The indexer read the records                                                    success, 1 document(s)
+   8 MANUAL On-premises name resolution                                                     EnableResolver is off
+   9 PASS   From outside, the records are refused                                           HTTP 403
+
+
+
+24 PASS � 0 FAIL � 1 MANUAL

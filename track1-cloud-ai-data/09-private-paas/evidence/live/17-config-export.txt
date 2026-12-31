@@ -1,0 +1,98 @@
+## resources
+Name                                                        Location
+----------------------------------------------------------  -------------
+vm-t109-probe_OsDisk_1_a0c5379e8be14173af998832a3471820     swedencentral
+vm-t109-api_OsDisk_1_30fcd168c8794c3287d13de1d0263555       swedencentral
+vm-t109-hospital_OsDisk_1_d496f14d3ad54cb3aed0f8758977afe0  swedencentral
+vm-t109-probe                                               swedencentral
+vm-t109-api                                                 swedencentral
+vm-t109-hospital                                            swedencentral
+kv-t109-<suffix>                                       swedencentral
+lbi-t109-score                                              swedencentral
+nat-t109                                                    swedencentral
+nat-t109-hospital                                           swedencentral
+pe-vault.nic.<id>           swedencentral
+pe-blob.nic.<id>            swedencentral
+pe-sql.nic.<id>             swedencentral
+nic-vm-t109-probe                                           swedencentral
+nic-vm-t109-api                                             swedencentral
+pls-t109-score.nic.<id>     swedencentral
+nic-vm-t109-hospital                                        swedencentral
+pe-hospital-score.nic.<id>  swedencentral
+nsp-t109                                                    swedencentral
+privatelink.vaultcore.azure.net                             global
+privatelink.blob.core.windows.net                           global
+privatelink.database.windows.net                            global
+privatelink.blob.core.windows.net/link-company              global
+privatelink.vaultcore.azure.net/link-company                global
+privatelink.database.windows.net/link-company               global
+pe-vault                                                    swedencentral
+pe-blob                                                     swedencentral
+pe-sql                                                      swedencentral
+pe-hospital-score                                           swedencentral
+pls-t109-score                                              swedencentral
+pip-nat-t109                                                swedencentral
+pip-nat-t109-hospital                                       swedencentral
+sep-t109-own-storage                                        swedencentral
+vnet-t109-company                                           swedencentral
+vnet-t109-hospital                                          swedencentral
+srch-t109-<suffix>                                     swedencentral
+sql-t109-<suffix>                                      swedencentral
+sql-t109-<suffix>/master                               swedencentral
+sql-t109-<suffix>/sqldb-scores                         swedencentral
+stt109<suffix>                                         swedencentral
+stother<suffix>                                        swedencentral
+
+## storage
+[
+  {
+    "anonymous": false,
+    "defaultAction": "Allow",
+    "name": "stother<suffix>",
+    "publicNetworkAccess": null,
+    "sharedKey": false
+  },
+  {
+    "anonymous": false,
+    "defaultAction": "Deny",
+    "name": "stt109<suffix>",
+    "publicNetworkAccess": "Disabled",
+    "sharedKey": false
+  }
+]
+## private endpoints
+Name               Group      Status
+-----------------  ---------  --------
+pe-blob            blob       Approved
+pe-hospital-score             Approved
+pe-sql             sqlServer  Approved
+pe-vault           vault      Approved
+## dns zone links
+privatelink.blob.core.windows.net link-company
+privatelink.database.windows.net link-company
+privatelink.vaultcore.azure.net link-company
+## service endpoint policy
+[
+  {
+    "allows": [
+      "/subscriptions/<id>/resourceGroups/rg-t109-oakvane/providers/Microsoft.Storage/storageAccounts/stt109<suffix>"
+    ],
+    "name": "own-accounts-only"
+  }
+]
+## private link service
+{
+  "autoApproval": 0,
+  "connections": [
+    "Approved"
+  ],
+  "visibility": 1
+}
+## search
+[
+  {
+    "ipRules": 1,
+    "localAuthOff": true,
+    "sku": "basic"
+  }
+]

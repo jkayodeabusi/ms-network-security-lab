@@ -1,0 +1,18 @@
+## from vm-t109-hospital (without the service endpoint policy)
+Enable succeeded:
+[stdout]
+   PublicAccessNotPermitted  Public access is not permitted on this storage account.
+RequestId:<id>
+Time:2026-12-30T20:25:47.9105147Z
+HTTP 409
+[stderr]
+
+## from vm-t109-probe (with the service endpoint policy)
+Enable succeeded:
+[stdout]
+   AuthorizationFailure  This request is not authorized to perform this operation.
+RequestId:<id>
+Time:2026-12-30T20:26:16.3427228Z
+HTTP 403
+[stderr]
+

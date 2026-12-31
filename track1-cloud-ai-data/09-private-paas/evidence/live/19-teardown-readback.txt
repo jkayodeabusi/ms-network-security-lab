@@ -1,0 +1,6 @@
+## read-back after teardown
+resource group exists: false
+t109 resources left in the subscription: 0
+t109 soft-deleted vaults: 0
+t109 role assignments left: 0
+Sweden Central cores in use: 5

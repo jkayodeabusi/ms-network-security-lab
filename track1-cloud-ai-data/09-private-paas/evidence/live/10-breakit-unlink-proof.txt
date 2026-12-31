@@ -1,0 +1,9 @@
+From where you are sitting:
+  stt109<suffix>.blob.core.windows.net  ->  <public ip>
+  sql-t109-<suffix>.database.windows.net  ->  <public ip>
+  kv-t109-<suffix>.vault.azure.net  ->  <public ip>
+From inside the company network:
+  kv-t109-<suffix>.vault.azure.net  ->  10.20.2.4  (private)
+  sql-t109-<suffix>.database.windows.net  ->  10.20.2.6  (private)
+  stt109<suffix>.blob.core.windows.net  ->  <public ip>  (PUBLIC)
+  blob read: HTTP 403 � SQL port: open � someone else's storage: HTTP 403

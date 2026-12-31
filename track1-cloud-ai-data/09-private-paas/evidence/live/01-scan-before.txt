@@ -1,0 +1,5 @@
+OPEN  HTTP 200  anyone can read the records
+record_id,age_band,postcode_area,condition_code
+MADE-UP-0001,40-49,ZZ1,X00
+MADE-UP-0002,60-69,ZZ2,X11
+

@@ -1,0 +1,85 @@
+T1·09 offline checks, 2026-12-30. Nothing was deployed.
+
+## az bicep build (2 lint warnings: literal VM admin name)
+build OK
+
+## parse
+PASS approve-hospital.ps1
+PASS break-it.ps1
+PASS common.ps1
+PASS config.psd1
+PASS deploy.ps1
+PASS index.ps1
+PASS proof.ps1
+PASS scan.ps1
+PASS teardown.ps1
+PASS verify.ps1
+exit 0
+
+## mock
+
+Step Status Check                                                              Detail               
+---- ------ -----                                                              ------               
+   1 PASS   Storage: public network access is off                              Disabled             
+   1 PASS   Storage: no anonymous reads, no shared keys                                             
+   1 PASS   SQL: public network access is off                                                       
+   1 PASS   Key Vault: public network access is off                                                 
+   2 PASS   Private endpoint pe-blob is approved                                                    
+   2 PASS   Private endpoint pe-sql is approved                                                     
+   2 PASS   Private endpoint pe-vault is approved                                                   
+   3 PASS   privatelink.blob.core.windows.net is linked to the company network                      
+   3 PASS   privatelink.database.windows.net is linked to the company network                       
+   3 PASS   privatelink.vaultcore.azure.net is linked to the company network                        
+   3 PASS   stmock.blob.core.windows.net resolves private inside the network   10.20.2.4            
+   3 PASS   sqlmock.database.windows.net resolves private inside the network   10.20.2.5            
+   3 PASS   kvmock.vault.azure.net resolves private inside the network         10.20.2.6            
+   3 PASS   The company can still read its records                             HTTP 200             
+   3 PASS   SQL answers on 1433                                                                     
+   4 PASS   Someone else's storage account is refused from the company subnet  HTTP 403             
+   5 PASS   Private Link service approves nobody automatically                                      
+   5 PASS   The hospital connection is approved                                                     
+   5 PASS   The hospital gets a score from 10.20.1.5                                                
+   6 PASS   Perimeter: Storage is associated, Enforced                                              
+   6 PASS   Perimeter: Key Vault is associated, Enforced                                            
+   7 MANUAL AI Search over a shared private link                               EnableSearch is off  
+   8 MANUAL On-premises name resolution                                        EnableResolver is off
+   9 PASS   From outside, the records are refused                              HTTP 409             
+
+
+
+22 PASS · 0 FAIL · 2 MANUAL
+exit 0
+
+## mock -Broken
+
+Step Status Check                                                              Detail               
+---- ------ -----                                                              ------               
+   1 PASS   Storage: public network access is off                              Disabled             
+   1 PASS   Storage: no anonymous reads, no shared keys                                             
+   1 PASS   SQL: public network access is off                                                       
+   1 PASS   Key Vault: public network access is off                                                 
+   2 PASS   Private endpoint pe-blob is approved                                                    
+   2 PASS   Private endpoint pe-sql is approved                                                     
+   2 PASS   Private endpoint pe-vault is approved                                                   
+   3 FAIL   privatelink.blob.core.windows.net is linked to the company network                      
+   3 PASS   privatelink.database.windows.net is linked to the company network                       
+   3 PASS   privatelink.vaultcore.azure.net is linked to the company network                        
+   3 FAIL   stmock.blob.core.windows.net resolves private inside the network   20.0.0.9             
+   3 PASS   sqlmock.database.windows.net resolves private inside the network   10.20.2.5            
+   3 PASS   kvmock.vault.azure.net resolves private inside the network         10.20.2.6            
+   3 FAIL   The company can still read its records                             HTTP 403             
+   3 PASS   SQL answers on 1433                                                                     
+   4 PASS   Someone else's storage account is refused from the company subnet  HTTP 403             
+   5 PASS   Private Link service approves nobody automatically                                      
+   5 PASS   The hospital connection is approved                                                     
+   5 PASS   The hospital gets a score from 10.20.1.5                                                
+   6 PASS   Perimeter: Storage is associated, Enforced                                              
+   6 PASS   Perimeter: Key Vault is associated, Enforced                                            
+   7 MANUAL AI Search over a shared private link                               EnableSearch is off  
+   8 MANUAL On-premises name resolution                                        EnableResolver is off
+   9 PASS   From outside, the records are refused                              HTTP 409             
+
+
+
+19 PASS · 3 FAIL · 2 MANUAL
+exit 1

@@ -1,0 +1,1 @@
+Indexer: success � documents: 1 � failed: 0

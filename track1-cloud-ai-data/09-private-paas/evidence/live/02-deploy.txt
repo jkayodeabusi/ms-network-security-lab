@@ -1,0 +1,1 @@
+Deployed. Next: .\approve-hospital.ps1, then .\index.ps1 (if EnableSearch), then .\verify.ps1
